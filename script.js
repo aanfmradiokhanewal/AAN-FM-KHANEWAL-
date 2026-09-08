@@ -151,22 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       DESI MONTH START DATES
-       
-       Traditional Punjab approximate dates:
-       
-       Chet       14 March
-       Vaisakh    14 April
-       Jeth       15 May
-       Harh       15 June
-       Sawan      16 July
-       Bhadon     16 August
-       Assu       15 September
-       Kattak     15 October
-       Magghar    14 November
-       Poh        14 December
-       Magh       13 January
-       Phagan     12 February
+       DESI MONTH DATE
     ===================================================== */
 
     function getDesiDate(date) {
@@ -180,13 +165,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const day =
             date.getDate();
 
-
         let desiMonthIndex;
         let desiDay;
         let desiYear;
 
 
-        /* January */
+        /* JANUARY */
 
         if (month === 0) {
 
@@ -197,8 +181,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 desiYear = year - 1468;
 
             } else {
-
-                desiMonthIndex = 9;
 
                 const previousDate =
                     new Date(
@@ -212,7 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* February */
+        /* FEBRUARY */
 
         else if (month === 1) {
 
@@ -236,7 +218,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* March */
+        /* MARCH */
 
         else if (month === 2) {
 
@@ -260,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* April */
+        /* APRIL */
 
         else if (month === 3) {
 
@@ -284,7 +266,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* May */
+        /* MAY */
 
         else if (month === 4) {
 
@@ -308,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* June */
+        /* JUNE */
 
         else if (month === 5) {
 
@@ -332,7 +314,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* July */
+        /* JULY */
 
         else if (month === 6) {
 
@@ -356,7 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* August */
+        /* AUGUST */
 
         else if (month === 7) {
 
@@ -375,7 +357,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* September */
+        /* SEPTEMBER */
 
         else if (month === 8) {
 
@@ -394,7 +376,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* October */
+        /* OCTOBER */
 
         else if (month === 9) {
 
@@ -413,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* November */
+        /* NOVEMBER */
 
         else if (month === 10) {
 
@@ -432,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* December */
+        /* DECEMBER */
 
         else {
 
@@ -468,8 +450,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const now =
             new Date();
 
-
-        /* DIGITAL CLOCK */
 
         const hours =
             now.getHours();
@@ -650,92 +630,93 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================================== */
 
     const fpcSchedule = {
+const fpcSchedule = {
 
-        0: [
-            ["06:00 AM – 09:00 AM", "RJ Parviaz Ahmad", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
-            ["12:00 PM – 02:00 PM", "B-2-B", ""],
-            ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial", ""],
-            ["04:00 PM – 06:00 PM", "RJ Hussain Raaz", ""],
-            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
-            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
-            ["10:00 PM – 12:00 AM", "RJ Tahir Warsi", "Shabe-Ghazal"]
-        ],
+    0: [
+        ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
+        ["12:00 PM – 02:00 PM", "B-2-B", ""],
+        ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial", ""],
+        ["04:00 PM – 06:00 PM", "RJ Hussain Raaz", ""],
+        ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
+        ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
+        ["10:00 PM – 12:00 AM", "RJ Tahir Warsi", "Shabe-Ghazal"]
+    ],
 
-        1: [
-            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "B-2-B", ""],
-            ["12:00 PM – 02:00 PM", "RJ Maher Akmal Sial", ""],
-            ["02:00 PM – 04:00 PM", "B-2-B", ""],
-            ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad", ""],
-            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
-            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
-            ["10:00 PM – 12:00 AM", "Love Beats With RJ Nazi Naz", ""]
-        ],
+    1: [
+        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "B-2-B", ""],
+        ["12:00 PM – 02:00 PM", "RJ Maher Akmal Sial", ""],
+        ["02:00 PM – 04:00 PM", "B-2-B", ""],
+        ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad", ""],
+        ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
+        ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
+        ["10:00 PM – 12:00 AM", "Love Beats With RJ Nazi Naz", ""]
+    ],
 
-        2: [
-            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "B-2-B", ""],
-            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
-            ["02:00 PM – 04:00 PM", "B-2-B", ""],
-            ["04:00 PM – 06:00 PM", "RJ Khasta Gull", ""],
-            ["06:00 PM – 08:00 PM", "B-2-B", ""],
-            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
-            ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi", ""]
-        ],
+    2: [
+        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "B-2-B", ""],
+        ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
+        ["02:00 PM – 04:00 PM", "B-2-B", ""],
+        ["04:00 PM – 06:00 PM", "RJ Khasta Gull", ""],
+        ["06:00 PM – 08:00 PM", "B-2-B", ""],
+        ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
+        ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi", ""]
+    ],
 
-        3: [
-            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "B-2-B", ""],
-            ["12:00 PM – 02:00 PM", "RJ Ghulam Nabi", ""],
-            ["02:00 PM – 04:00 PM", "B-2-B", ""],
-            ["04:00 PM – 06:00 PM", "B-2-B", ""],
-            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
-            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
-            ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
-        ],
+    3: [
+        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "B-2-B", ""],
+        ["12:00 PM – 02:00 PM", "RJ Ghulam Nabi", ""],
+        ["02:00 PM – 04:00 PM", "B-2-B", ""],
+        ["04:00 PM – 06:00 PM", "B-2-B", ""],
+        ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
+        ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
+        ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
+    ],
 
-        4: [
-            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial", ""],
-            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
-            ["02:00 PM – 04:00 PM", "B-2-B", ""],
-            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
-            ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi", ""],
-            ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen", ""],
-            ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
-        ],
+    4: [
+        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial", ""],
+        ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
+        ["02:00 PM – 04:00 PM", "B-2-B", ""],
+        ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
+        ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi", ""],
+        ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen", ""],
+        ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
+    ],
 
-        5: [
-            ["06:00 AM – 09:00 AM", "RJ Parviaz Ahmad", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "B-2-B", ""],
-            ["12:00 PM – 02:00 PM", "B-2-B", ""],
-            ["02:00 PM – 04:00 PM", "B-2-B", ""],
-            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
-            ["06:00 PM – 08:00 PM", "RJ Hussain Raaz", ""],
-            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
-            ["10:00 PM – 12:00 AM", "RJ Khalid Mirza", "Chalo Humjan Hojain"]
-        ],
+    5: [
+        ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "B-2-B", ""],
+        ["12:00 PM – 02:00 PM", "B-2-B", ""],
+        ["02:00 PM – 04:00 PM", "B-2-B", ""],
+        ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
+        ["06:00 PM – 08:00 PM", "RJ Hussain Raaz", ""],
+        ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
+        ["10:00 PM – 12:00 AM", "RJ Khalid Mirza", "Chalo Humjan Hojain"]
+    ],
 
-        6: [
-            ["06:00 AM – 09:00 AM", "RJ Parviaz Ahmad", "Good Morning Pakistan"],
-            ["09:00 AM – 10:00 AM", "B-2-B", ""],
-            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
-            ["12:00 PM – 02:00 PM", "B-2-B", ""],
-            ["02:00 PM – 04:00 PM", "RJ Muskan Khan", ""],
-            ["04:00 PM – 06:00 PM", "RJ Tabbasum", ""],
-            ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial", ""],
-            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
-            ["10:00 PM – 12:00 AM", "RJ Parviaz Ahmad", "Haar Hamelan"]
-        ]
+    6: [
+        ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
+        ["09:00 AM – 10:00 AM", "B-2-B", ""],
+        ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
+        ["12:00 PM – 02:00 PM", "B-2-B", ""],
+        ["02:00 PM – 04:00 PM", "RJ Muskan Khan", ""],
+        ["04:00 PM – 06:00 PM", "RJ Tabbasum", ""],
+        ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial", ""],
+        ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
+        ["10:00 PM – 12:00 AM", "RJ Kashi Baloch", ""]
+    ]
 
-    };
+};
 
 
     /* =====================================================
@@ -797,10 +778,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             );
 
-
         const hijri =
             getHijriDate(date);
-
 
         const desi =
             getDesiDate(date);
@@ -864,14 +843,18 @@ document.addEventListener("DOMContentLoaded", function () {
             calendarDate.getMonth();
 
 
-        calendarMonth.textContent =
-            calendarDate.toLocaleDateString(
-                "en-PK",
-                {
-                    month: "long",
-                    year: "numeric"
-                }
-            );
+        if (calendarMonth) {
+
+            calendarMonth.textContent =
+                calendarDate.toLocaleDateString(
+                    "en-PK",
+                    {
+                        month: "long",
+                        year: "numeric"
+                    }
+                );
+
+        }
 
 
         calendarDays.innerHTML =
@@ -988,9 +971,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             thisDate
                         );
 
-
                     renderFPCalendar();
-
 
                     showDailyPrograms(
                         selectedDate
@@ -1130,8 +1111,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       PREVIOUS MONTH
-       AUGUST ←
+       PREVIOUS / NEXT MONTH
+       AUGUST ↔ SEPTEMBER 2026
     ===================================================== */
 
     if (prevMonth) {
@@ -1140,25 +1121,19 @@ document.addEventListener("DOMContentLoaded", function () {
             "click",
             function () {
 
-                if (
-                    calendarDate.getMonth() === 7
-                ) {
-
-                    calendarDate =
-                        new Date(
-                            2026,
-                            7,
-                            1
-                        );
-
-                }
-
+                calendarDate =
+                    new Date(
+                        2026,
+                        7,
+                        1
+                    );
 
                 selectedDate =
                     new Date(
-                        calendarDate
+                        2026,
+                        7,
+                        1
                     );
-
 
                 renderFPCalendar();
 
@@ -1172,42 +1147,31 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =====================================================
-       NEXT MONTH
-       SEPTEMBER →
-    ===================================================== */
-
     if (nextMonth) {
 
         nextMonth.addEventListener(
             "click",
             function () {
 
-                if (
-                    calendarDate.getMonth() === 7
-                ) {
-
-                    calendarDate =
-                        new Date(
-                            2026,
-                            8,
-                            1
-                        );
-
-                    selectedDate =
-                        new Date(
-                            2026,
-                            8,
-                            1
-                        );
-
-                    renderFPCalendar();
-
-                    showDailyPrograms(
-                        selectedDate
+                calendarDate =
+                    new Date(
+                        2026,
+                        8,
+                        1
                     );
 
-                }
+                selectedDate =
+                    new Date(
+                        2026,
+                        8,
+                        1
+                    );
+
+                renderFPCalendar();
+
+                showDailyPrograms(
+                    selectedDate
+                );
 
             }
         );
@@ -1224,7 +1188,6 @@ document.addEventListener("DOMContentLoaded", function () {
     showDailyPrograms(
         selectedDate
     );
-
 
     /* =====================================================
        MAIN WEBSITE SLIDER
@@ -2494,57 +2457,127 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 document.addEventListener("DOMContentLoaded", function () {
 
-    const player = document.getElementById("radioPlayer");
     const playButton = document.getElementById("playButton");
-    const volume = document.getElementById("volumeSlider");
-    const status = document.getElementById("playerStatus");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const playerStatus = document.getElementById("playerStatus");
 
-    if (!player || !playButton || !volume || !status) return;
+    if (!playButton || !volumeSlider || !playerStatus) {
+        return;
+    }
 
-    player.src = "https://uk15freenew.listen2myradio.com/live.mp3?typeportmount=s1_28857_stream_747516428";
-    player.volume = 1;
+    const radioPlayer = new Audio();
+
+    radioPlayer.preload = "none";
+    radioPlayer.volume = Number(volumeSlider.value || 1);
+
+    /*
+       AAN FM 91.60 KHANEWAL
+       Current Listen2MyRadio stream
+    */
+
+    const streamURL =
+        "https://uk15freenew.listen2myradio.com/live.mp3?typeportmount=s1_28857_stream_747516428";
+
+    let isPlaying = false;
 
     playButton.addEventListener("click", function () {
 
-        if (player.paused) {
+        if (!isPlaying) {
 
-            status.textContent = "Connecting...";
+            playerStatus.textContent =
+                "🔄 Connecting to AAN FM...";
 
-            player.play().catch(function () {
-                status.textContent = "❌ Unable to play stream";
-            });
+            radioPlayer.src = streamURL;
+
+            radioPlayer.play()
+                .then(function () {
+
+                    isPlaying = true;
+
+                    playButton.textContent =
+                        "⏸ Stop Live";
+
+                    playerStatus.textContent =
+                        "🔴 LIVE — AAN FM 91.60 KHANEWAL";
+
+                })
+                .catch(function () {
+
+                    isPlaying = false;
+
+                    playButton.textContent =
+                        "▶ Listen Live";
+
+                    playerStatus.textContent =
+                        "⚠️ Stream unavailable";
+
+                });
 
         } else {
 
-            player.pause();
+            radioPlayer.pause();
+
+            radioPlayer.removeAttribute("src");
+
+            radioPlayer.load();
+
+            isPlaying = false;
+
+            playButton.textContent =
+                "▶ Listen Live";
+
+            playerStatus.textContent =
+                "Ready to Play";
 
         }
 
     });
 
-    player.addEventListener("playing", function () {
-        playButton.textContent = "⏸ Pause";
-        status.textContent = "🔴 LIVE";
+    volumeSlider.addEventListener("input", function () {
+
+        radioPlayer.volume =
+            Number(this.value);
+
     });
 
-    player.addEventListener("waiting", function () {
-        status.textContent = "⏳ Buffering...";
+    radioPlayer.addEventListener("playing", function () {
+
+        isPlaying = true;
+
+        playButton.textContent =
+            "⏸ Stop Live";
+
+        playerStatus.textContent =
+            "🔴 LIVE — AAN FM 91.60 KHANEWAL";
+
     });
 
-    player.addEventListener("pause", function () {
-        playButton.textContent = "▶ Listen Live";
-        status.textContent = "Paused";
+    radioPlayer.addEventListener("waiting", function () {
+
+        playerStatus.textContent =
+            "⏳ Buffering...";
+
     });
 
-    player.addEventListener("stalled", function () {
-        status.textContent = "⏳ Reconnecting...";
+    radioPlayer.addEventListener("stalled", function () {
+
+        playerStatus.textContent =
+            "🔄 Reconnecting...";
+
     });
 
-    player.addEventListener("error", function () {
-        playButton.textContent = "▶ Listen Live";
-        status.textContent = "❌ Stream unavailable";
-    });
+    radioPlayer.addEventListener("error", function () {
 
+        isPlaying = false;
+
+        playButton.textContent =
+            "▶ Listen Live";
+
+        playerStatus.textContent =
+            "⚠️ Stream temporarily unavailable";
+
+    });
+})
     volume.addEventListener("input", function () {
         player.volume = Number(this.value);
     });
