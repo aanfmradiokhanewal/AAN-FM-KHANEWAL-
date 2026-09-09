@@ -5,11 +5,6 @@ document.addEventListener("DOMContentLoaded", function () {
        LIVE CLOCK + DATE + DESI CALENDAR + FPC
     ===================================================== */
 
-
-    /* =====================================================
-       HIJRI MONTHS
-    ===================================================== */
-
     const hijriMonths = [
         "محرم",
         "صفر",
@@ -32,14 +27,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function gregorianToJulianDay(year, month, day) {
 
-        const a =
-            Math.floor((14 - month) / 12);
-
-        const y =
-            year + 4800 - a;
-
-        const m =
-            month + 12 * a - 3;
+        const a = Math.floor((14 - month) / 12);
+        const y = year + 4800 - a;
+        const m = month + 12 * a - 3;
 
         return (
             day +
@@ -59,14 +49,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function julianDayToIslamic(jd) {
 
-        let l =
-            jd - 1948440 + 10632;
+        let l = jd - 1948440 + 10632;
 
-        const n =
-            Math.floor((l - 1) / 10631);
+        const n = Math.floor((l - 1) / 10631);
 
-        l =
-            l - 10631 * n + 354;
+        l = l - 10631 * n + 354;
 
         const j =
             Math.floor((10985 - l) / 5316) *
@@ -131,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       TRADITIONAL DESI / BIKRAMI MONTHS
+       DESI / BIKRAMI MONTHS
     ===================================================== */
 
     const desiMonths = [
@@ -151,26 +138,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       DESI MONTH DATE
+       DESI DATE
     ===================================================== */
 
     function getDesiDate(date) {
 
-        const year =
-            date.getFullYear();
-
-        const month =
-            date.getMonth();
-
-        const day =
-            date.getDate();
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const day = date.getDate();
 
         let desiMonthIndex;
         let desiDay;
         let desiYear;
 
-
-        /* JANUARY */
 
         if (month === 0) {
 
@@ -182,21 +162,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* FEBRUARY */
-
-        else if (month === 1) {
+        } else if (month === 1) {
 
             if (day >= 12) {
 
@@ -206,21 +178,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* MARCH */
-
-        else if (month === 2) {
+        } else if (month === 2) {
 
             if (day >= 14) {
 
@@ -230,21 +194,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* APRIL */
-
-        else if (month === 3) {
+        } else if (month === 3) {
 
             if (day >= 14) {
 
@@ -254,21 +210,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* MAY */
-
-        else if (month === 4) {
+        } else if (month === 4) {
 
             if (day >= 15) {
 
@@ -278,21 +226,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* JUNE */
-
-        else if (month === 5) {
+        } else if (month === 5) {
 
             if (day >= 15) {
 
@@ -302,21 +242,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* JULY */
-
-        else if (month === 6) {
+        } else if (month === 6) {
 
             if (day >= 16) {
 
@@ -326,21 +258,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                const previousDate =
-                    new Date(
-                        year,
-                        month,
-                        0
-                    );
+                return getDesiDate(
+                    new Date(year, month, 0)
+                );
 
-                return getDesiDate(previousDate);
             }
-        }
 
-
-        /* AUGUST */
-
-        else if (month === 7) {
+        } else if (month === 7) {
 
             if (day >= 16) {
 
@@ -353,13 +277,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 desiMonthIndex = 4;
                 desiDay = day + 16;
                 desiYear = year - 1468;
+
             }
-        }
 
-
-        /* SEPTEMBER */
-
-        else if (month === 8) {
+        } else if (month === 8) {
 
             if (day >= 15) {
 
@@ -372,13 +293,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 desiMonthIndex = 5;
                 desiDay = day + 16;
                 desiYear = year - 1468;
+
             }
-        }
 
-
-        /* OCTOBER */
-
-        else if (month === 9) {
+        } else if (month === 9) {
 
             if (day >= 15) {
 
@@ -391,13 +309,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 desiMonthIndex = 6;
                 desiDay = day + 16;
                 desiYear = year - 1468;
+
             }
-        }
 
-
-        /* NOVEMBER */
-
-        else if (month === 10) {
+        } else if (month === 10) {
 
             if (day >= 14) {
 
@@ -410,13 +325,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 desiMonthIndex = 7;
                 desiDay = day + 17;
                 desiYear = year - 1468;
+
             }
-        }
 
-
-        /* DECEMBER */
-
-        else {
+        } else {
 
             if (day >= 14) {
 
@@ -429,7 +341,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 desiMonthIndex = 8;
                 desiDay = day + 16;
                 desiYear = year - 1468;
+
             }
+
         }
 
 
@@ -447,34 +361,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function updateTime() {
 
-        const now =
-            new Date();
+        const now = new Date();
 
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
 
-        const hours =
-            now.getHours();
-
-        const minutes =
-            now.getMinutes();
-
-        const seconds =
-            now.getSeconds();
-
-
-        let displayHour =
-            hours % 12;
-
+        let displayHour = hours % 12;
 
         if (displayHour === 0) {
             displayHour = 12;
         }
 
-
         const ampm =
-            hours >= 12
-                ? "PM"
-                : "AM";
-
+            hours >= 12 ? "PM" : "AM";
 
         const timeString =
             String(displayHour).padStart(2, "0") +
@@ -487,16 +387,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         const digitalClock =
-            document.getElementById(
-                "digitalClock"
-            );
-
+            document.getElementById("digitalClock");
 
         if (digitalClock) {
-
             digitalClock.textContent =
                 timeString;
-
         }
 
 
@@ -549,10 +444,7 @@ document.addEventListener("DOMContentLoaded", function () {
         /* ENGLISH DATE */
 
         const englishElement =
-            document.getElementById(
-                "englishDate"
-            );
-
+            document.getElementById("englishDate");
 
         if (englishElement) {
 
@@ -574,10 +466,7 @@ document.addEventListener("DOMContentLoaded", function () {
         /* HIJRI DATE */
 
         const islamicElement =
-            document.getElementById(
-                "islamicDate"
-            );
-
+            document.getElementById("islamicDate");
 
         if (islamicElement) {
 
@@ -591,16 +480,12 @@ document.addEventListener("DOMContentLoaded", function () {
         /* DESI DATE */
 
         const desiElement =
-            document.getElementById(
-                "desiDate"
-            );
-
+            document.getElementById("desiDate");
 
         if (desiElement) {
 
             const desi =
                 getDesiDate(now);
-
 
             desiElement.textContent =
                 "🌾 " +
@@ -630,97 +515,96 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================================== */
 
     const fpcSchedule = {
-const fpcSchedule = {
 
-    0: [
-        ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
-        ["12:00 PM – 02:00 PM", "B-2-B", ""],
-        ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial", ""],
-        ["04:00 PM – 06:00 PM", "RJ Hussain Raaz", ""],
-        ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
-        ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
-        ["10:00 PM – 12:00 AM", "RJ Tahir Warsi", "Shabe-Ghazal"]
-    ],
+        0: [
+            ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
+            ["12:00 PM – 02:00 PM", "B-2-B", ""],
+            ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial", ""],
+            ["04:00 PM – 06:00 PM", "RJ Hussain Raaz", ""],
+            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
+            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
+            ["10:00 PM – 12:00 AM", "RJ Tahir Warsi", "Shabe-Ghazal"]
+        ],
 
-    1: [
-        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "B-2-B", ""],
-        ["12:00 PM – 02:00 PM", "RJ Maher Akmal Sial", ""],
-        ["02:00 PM – 04:00 PM", "B-2-B", ""],
-        ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad", ""],
-        ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
-        ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
-        ["10:00 PM – 12:00 AM", "Love Beats With RJ Nazi Naz", ""]
-    ],
+        1: [
+            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "B-2-B", ""],
+            ["12:00 PM – 02:00 PM", "RJ Maher Akmal Sial", ""],
+            ["02:00 PM – 04:00 PM", "B-2-B", ""],
+            ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad", ""],
+            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
+            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
+            ["10:00 PM – 12:00 AM", "Love Beats With RJ Nazi Naz", ""]
+        ],
 
-    2: [
-        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "B-2-B", ""],
-        ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
-        ["02:00 PM – 04:00 PM", "B-2-B", ""],
-        ["04:00 PM – 06:00 PM", "RJ Khasta Gull", ""],
-        ["06:00 PM – 08:00 PM", "B-2-B", ""],
-        ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
-        ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi", ""]
-    ],
+        2: [
+            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "B-2-B", ""],
+            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
+            ["02:00 PM – 04:00 PM", "B-2-B", ""],
+            ["04:00 PM – 06:00 PM", "RJ Khasta Gull", ""],
+            ["06:00 PM – 08:00 PM", "B-2-B", ""],
+            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari", ""],
+            ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi", ""]
+        ],
 
-    3: [
-        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "B-2-B", ""],
-        ["12:00 PM – 02:00 PM", "RJ Ghulam Nabi", ""],
-        ["02:00 PM – 04:00 PM", "B-2-B", ""],
-        ["04:00 PM – 06:00 PM", "B-2-B", ""],
-        ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
-        ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
-        ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
-    ],
+        3: [
+            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "B-2-B", ""],
+            ["12:00 PM – 02:00 PM", "RJ Ghulam Nabi", ""],
+            ["02:00 PM – 04:00 PM", "B-2-B", ""],
+            ["04:00 PM – 06:00 PM", "B-2-B", ""],
+            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez", "Mehfil Sajna Di"],
+            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
+            ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
+        ],
 
-    4: [
-        ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial", ""],
-        ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
-        ["02:00 PM – 04:00 PM", "B-2-B", ""],
-        ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
-        ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi", ""],
-        ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen", ""],
-        ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
-    ],
+        4: [
+            ["06:00 AM – 09:00 AM", "Shafqat Bukhari", "Good Morning Pakistan"],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial", ""],
+            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad", ""],
+            ["02:00 PM – 04:00 PM", "B-2-B", ""],
+            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
+            ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi", ""],
+            ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen", ""],
+            ["10:00 PM – 12:00 AM", "Shafqat Bukhari", "Raat Baat Karti Hai"]
+        ],
 
-    5: [
-        ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "B-2-B", ""],
-        ["12:00 PM – 02:00 PM", "B-2-B", ""],
-        ["02:00 PM – 04:00 PM", "B-2-B", ""],
-        ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
-        ["06:00 PM – 08:00 PM", "RJ Hussain Raaz", ""],
-        ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
-        ["10:00 PM – 12:00 AM", "RJ Khalid Mirza", "Chalo Humjan Hojain"]
-    ],
+        5: [
+            ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "B-2-B", ""],
+            ["12:00 PM – 02:00 PM", "B-2-B", ""],
+            ["02:00 PM – 04:00 PM", "B-2-B", ""],
+            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid", ""],
+            ["06:00 PM – 08:00 PM", "RJ Hussain Raaz", ""],
+            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani", ""],
+            ["10:00 PM – 12:00 AM", "RJ Khalid Mirza", "Chalo Humjan Hojain"]
+        ],
 
-    6: [
-        ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
-        ["09:00 AM – 10:00 AM", "B-2-B", ""],
-        ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
-        ["12:00 PM – 02:00 PM", "B-2-B", ""],
-        ["02:00 PM – 04:00 PM", "RJ Muskan Khan", ""],
-        ["04:00 PM – 06:00 PM", "RJ Tabbasum", ""],
-        ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial", ""],
-        ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
-        ["10:00 PM – 12:00 AM", "RJ Kashi Baloch", ""]
-    ]
+        6: [
+            ["06:00 AM – 09:00 AM", "Morning Mix Mela With RJ Kashi Baloch", ""],
+            ["09:00 AM – 10:00 AM", "B-2-B", ""],
+            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi", ""],
+            ["12:00 PM – 02:00 PM", "B-2-B", ""],
+            ["02:00 PM – 04:00 PM", "RJ Muskan Khan", ""],
+            ["04:00 PM – 06:00 PM", "RJ Tabbasum", ""],
+            ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial", ""],
+            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad", ""],
+            ["10:00 PM – 12:00 AM", "RJ Kashi Baloch", ""]
+        ]
 
-};
+    };
 
 
     /* =====================================================
-       CALENDAR VARIABLES
+       CALENDAR
     ===================================================== */
 
     let calendarDate =
@@ -760,10 +644,6 @@ const fpcSchedule = {
     const nextMonth =
         document.getElementById("nextMonth");
 
-
-    /* =====================================================
-       UPDATE FPC DATES
-    ===================================================== */
 
     function updateCalendarDates(date) {
 
@@ -825,10 +705,6 @@ const fpcSchedule = {
     }
 
 
-    /* =====================================================
-       RENDER FPC CALENDAR
-    ===================================================== */
-
     function renderFPCalendar() {
 
         if (!calendarDays) {
@@ -857,8 +733,7 @@ const fpcSchedule = {
         }
 
 
-        calendarDays.innerHTML =
-            "";
+        calendarDays.innerHTML = "";
 
 
         const firstDay =
@@ -876,8 +751,6 @@ const fpcSchedule = {
                 0
             ).getDate();
 
-
-        /* EMPTY DAYS */
 
         for (
             let i = 0;
@@ -898,8 +771,6 @@ const fpcSchedule = {
         }
 
 
-        /* ACTUAL DAYS */
-
         for (
             let day = 1;
             day <= daysInMonth;
@@ -909,10 +780,8 @@ const fpcSchedule = {
             const dayElement =
                 document.createElement("div");
 
-
             dayElement.className =
                 "calendar-day";
-
 
             dayElement.textContent =
                 day;
@@ -930,8 +799,6 @@ const fpcSchedule = {
                 new Date();
 
 
-            /* TODAY */
-
             if (
                 day === today.getDate() &&
                 month === today.getMonth() &&
@@ -944,8 +811,6 @@ const fpcSchedule = {
 
             }
 
-
-            /* SELECTED */
 
             if (
                 day === selectedDate.getDate() &&
@@ -960,16 +825,12 @@ const fpcSchedule = {
             }
 
 
-            /* CLICK */
-
             dayElement.addEventListener(
                 "click",
                 function () {
 
                     selectedDate =
-                        new Date(
-                            thisDate
-                        );
+                        new Date(thisDate);
 
                     renderFPCalendar();
 
@@ -994,10 +855,6 @@ const fpcSchedule = {
 
     }
 
-
-    /* =====================================================
-       SHOW DAILY FPC PROGRAMS
-    ===================================================== */
 
     function showDailyPrograms(date) {
 
@@ -1032,8 +889,7 @@ const fpcSchedule = {
         }
 
 
-        dailyProgramList.innerHTML =
-            "";
+        dailyProgramList.innerHTML = "";
 
 
         const programs =
@@ -1044,18 +900,14 @@ const fpcSchedule = {
             function (program) {
 
                 const row =
-                    document.createElement(
-                        "div"
-                    );
+                    document.createElement("div");
 
                 row.className =
                     "program-row";
 
 
                 const time =
-                    document.createElement(
-                        "div"
-                    );
+                    document.createElement("div");
 
                 time.className =
                     "program-time";
@@ -1065,9 +917,7 @@ const fpcSchedule = {
 
 
                 const name =
-                    document.createElement(
-                        "div"
-                    );
+                    document.createElement("div");
 
                 name.className =
                     "program-name";
@@ -1077,9 +927,7 @@ const fpcSchedule = {
 
 
                 const note =
-                    document.createElement(
-                        "div"
-                    );
+                    document.createElement("div");
 
                 note.className =
                     "program-note";
@@ -1111,8 +959,7 @@ const fpcSchedule = {
 
 
     /* =====================================================
-       PREVIOUS / NEXT MONTH
-       AUGUST ↔ SEPTEMBER 2026
+       MONTH BUTTONS
     ===================================================== */
 
     if (prevMonth) {
@@ -1121,19 +968,23 @@ const fpcSchedule = {
             "click",
             function () {
 
-                calendarDate =
-                    new Date(
-                        2026,
-                        7,
-                        1
-                    );
+                if (
+                    calendarDate.getMonth() === 8
+                ) {
+
+                    calendarDate =
+                        new Date(2026, 7, 1);
+
+                } else {
+
+                    calendarDate =
+                        new Date(2026, 7, 1);
+
+                }
+
 
                 selectedDate =
-                    new Date(
-                        2026,
-                        7,
-                        1
-                    );
+                    new Date(calendarDate);
 
                 renderFPCalendar();
 
@@ -1153,19 +1004,23 @@ const fpcSchedule = {
             "click",
             function () {
 
-                calendarDate =
-                    new Date(
-                        2026,
-                        8,
-                        1
-                    );
+                if (
+                    calendarDate.getMonth() === 7
+                ) {
+
+                    calendarDate =
+                        new Date(2026, 8, 1);
+
+                } else {
+
+                    calendarDate =
+                        new Date(2026, 8, 1);
+
+                }
+
 
                 selectedDate =
-                    new Date(
-                        2026,
-                        8,
-                        1
-                    );
+                    new Date(calendarDate);
 
                 renderFPCalendar();
 
@@ -1179,35 +1034,28 @@ const fpcSchedule = {
     }
 
 
-    /* =====================================================
-       START FPC
-    ===================================================== */
-
     renderFPCalendar();
 
     showDailyPrograms(
         selectedDate
     );
 
+
     /* =====================================================
        MAIN WEBSITE SLIDER
     ===================================================== */
 
     const slides =
-        document.querySelectorAll(
-            ".slide"
-        );
+        document.querySelectorAll(".slide");
 
     const dots =
-        document.querySelectorAll(
-            ".dot"
-        );
+        document.querySelectorAll(".dot");
 
 
     let currentSlide = 0;
 
 
-    function showSlide(index) {
+    function showMainSlide(index) {
 
         if (!slides.length) {
             return;
@@ -1217,9 +1065,7 @@ const fpcSchedule = {
         slides.forEach(
             function (slide) {
 
-                slide.classList.remove(
-                    "active"
-                );
+                slide.classList.remove("active");
 
             }
         );
@@ -1228,9 +1074,7 @@ const fpcSchedule = {
         dots.forEach(
             function (dot) {
 
-                dot.classList.remove(
-                    "active-dot"
-                );
+                dot.classList.remove("active-dot");
 
             }
         );
@@ -1238,25 +1082,21 @@ const fpcSchedule = {
 
         if (slides[index]) {
 
-            slides[index].classList.add(
-                "active"
-            );
+            slides[index].classList.add("active");
 
         }
 
 
         if (dots[index]) {
 
-            dots[index].classList.add(
-                "active-dot"
-            );
+            dots[index].classList.add("active-dot");
 
         }
 
     }
 
 
-    showSlide(
+    showMainSlide(
         currentSlide
     );
 
@@ -1269,8 +1109,7 @@ const fpcSchedule = {
                 currentSlide++;
 
                 if (
-                    currentSlide >=
-                    slides.length
+                    currentSlide >= slides.length
                 ) {
 
                     currentSlide = 0;
@@ -1278,7 +1117,7 @@ const fpcSchedule = {
                 }
 
 
-                showSlide(
+                showMainSlide(
                     currentSlide
                 );
 
@@ -1299,7 +1138,7 @@ const fpcSchedule = {
                     currentSlide =
                         index;
 
-                    showSlide(
+                    showMainSlide(
                         currentSlide
                     );
 
@@ -1315,9 +1154,7 @@ const fpcSchedule = {
     ===================================================== */
 
     const topButton =
-        document.getElementById(
-            "topBtn"
-        );
+        document.getElementById("topBtn");
 
 
     if (topButton) {
@@ -1326,9 +1163,7 @@ const fpcSchedule = {
             "scroll",
             function () {
 
-                if (
-                    window.scrollY > 400
-                ) {
+                if (window.scrollY > 400) {
 
                     topButton.style.display =
                         "block";
@@ -1364,9 +1199,7 @@ const fpcSchedule = {
     ===================================================== */
 
     const loader =
-        document.getElementById(
-            "loader"
-        );
+        document.getElementById("loader");
 
 
     if (loader) {
@@ -1399,467 +1232,75 @@ const fpcSchedule = {
 
 });
 
+
 /* =====================================================
-   🇵🇰 AAN FM 91.60 KHANEWAL
-   SPECIAL INDEPENDENCE DAY CAMPAIGN
+   🇵🇰 INDEPENDENCE DAY EVENT
    02 AUGUST → 14 AUGUST 2026
+
+   صرف ایک Event system
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const campaign =
-        document.getElementById("independenceCampaign");
+        document.getElementById(
+            "independenceCampaign"
+        );
 
     const slider =
-        document.getElementById("independenceSlider");
+        document.getElementById(
+            "independenceSlider"
+        );
 
     const dotsContainer =
-        document.getElementById("independenceDots");
+        document.getElementById(
+            "independenceDots"
+        );
 
-    if (!campaign || !slider || !dotsContainer) {
-        return;
-    }
-
-
-    /* =================================================
-       CAMPAIGN DATES
-    ================================================= */
-
-    const campaignStart =
-        new Date(2026, 7, 2);
-
-    const campaignEnd =
-        new Date(2026, 7, 15);
-
-
-    const now =
-        new Date();
-
-
-    /* =================================================
-       CHECK CAMPAIGN DATE
-    ================================================= */
 
     if (
-        now < campaignStart ||
-        now >= campaignEnd
+        !campaign ||
+        !slider ||
+        !dotsContainer
     ) {
 
-        campaign.style.display = "none";
-
         return;
-    }
-
-
-    /* =================================================
-       SLIDE DATA
-    ================================================= */
-
-    const campaignSlides = [
-
-        {
-            date: "02 AUGUST 2026",
-            title: "جشنِ آزادی 2026",
-            text: "آزادی کا جشن، محبتِ وطن کے ساتھ۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "03 AUGUST 2026",
-            title: "قائداعظم محمد علی جناح",
-            text: "اتحاد، ایمان اور نظم و ضبط — مضبوط پاکستان کی بنیاد۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "04 AUGUST 2026",
-            title: "علامہ محمد اقبال",
-            text: "خودی، علم، کردار اور بلند مقصد کا پیغام۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "05 AUGUST 2026",
-            title: "آزادی قربانیوں کا ثمر ہے",
-            text: "پاکستان کے قیام کے لیے دی جانے والی قربانیوں کو سلام۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "06 AUGUST 2026",
-            title: "پاکستان — ہماری پہچان",
-            text: "سبز ہلالی پرچم ہماری امید، اتحاد اور شناخت کی علامت ہے۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "07 AUGUST 2026",
-            title: "نوجوان اور پاکستان",
-            text: "آج کے نوجوان کا علم اور کردار، کل کے پاکستان کی طاقت ہے۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "08 AUGUST 2026",
-            title: "اتحاد ہماری طاقت ہے",
-            text: "ایک قوم، ایک وطن، ایک پاکستان۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "09 AUGUST 2026",
-            title: "پاکستان کے معماروں کو سلام",
-            text: "تحریکِ پاکستان کے رہنماؤں اور کارکنوں کو خراجِ تحسین۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "10 AUGUST 2026",
-            title: "آزادی کا سفر",
-            text: "منزل آزادی تھی، سفر جدوجہد اور قربانیوں کا تھا۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "11 AUGUST 2026",
-            title: "قائداعظم کا پیغام",
-            text: "مساوی حقوق، قانون کی حکمرانی اور ذمہ دار شہری — مضبوط پاکستان کی بنیاد۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "12 AUGUST 2026",
-            title: "پاکستان سے محبت",
-            text: "وطن سے محبت صرف الفاظ نہیں، اپنی ذمہ داری پوری کرنا بھی ہے۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "13 AUGUST 2026",
-            title: "جشنِ آزادی کی آمد",
-            text: "کل ہے پاکستان کا دن! اپنے دلوں کو سبز و سفید رنگ دیں۔",
-            message: "Special Independence Day Transmission"
-        },
-
-        {
-            date: "14 AUGUST 2026",
-            title: "جشنِ آزادی مبارک",
-            text: "پاکستان کی آزادی کے 79 سال مکمل ہونے پر پوری قوم کو دل کی گہرائیوں سے مبارکباد۔",
-            message: "HAPPY INDEPENDENCE DAY"
-        }
-
-    ];
-
-
-    /* =================================================
-       CREATE SLIDES
-    ================================================= */
-
-    campaignSlides.forEach(function (item, index) {
-
-        const slide =
-            document.createElement("div");
-
-        slide.className =
-            "independence-slide";
-
-
-        if (index === 0) {
-
-            slide.classList.add("active");
-
-        }
-
-
-        /* ---------- FLAGS ---------- */
-
-        const flags =
-            document.createElement("div");
-
-        flags.className =
-            "animated-flags";
-
-
-        for (let i = 0; i < 5; i++) {
-
-            const flag =
-                document.createElement("span");
-
-            flag.textContent = "🇵🇰";
-
-            flag.style.animationDelay =
-                (i * 0.25) + "s";
-
-            flags.appendChild(flag);
-
-        }
-
-
-        /* ---------- DATE ---------- */
-
-        const date =
-            document.createElement("div");
-
-        date.className =
-            "campaign-date";
-
-        date.textContent =
-            "📅 " + item.date;
-
-
-        /* ---------- FLAG ---------- */
-
-        const mainFlag =
-            document.createElement("div");
-
-        mainFlag.className =
-            "campaign-flag";
-
-        mainFlag.textContent =
-            "🇵🇰";
-
-
-        /* ---------- SPECIAL TRANSMISSION ---------- */
-
-        const transmission =
-            document.createElement("h2");
-
-        transmission.textContent =
-            item.message;
-
-
-        /* ---------- RADIO NAME ---------- */
-
-        const radioName =
-            document.createElement("h1");
-
-        radioName.textContent =
-            "AAN FM 91.60 KHANEWAL";
-
-
-        /* ---------- TITLE ---------- */
-
-        const title =
-            document.createElement("h3");
-
-        title.textContent =
-            item.title;
-
-
-        /* ---------- TEXT ---------- */
-
-        const text =
-            document.createElement("p");
-
-        text.textContent =
-            item.text;
-
-
-        /* ---------- FOOTER ---------- */
-
-        const footer =
-            document.createElement("strong");
-
-        footer.textContent =
-            "Har Dil Ki Awaaz • Happy Independence Day 🇵🇰";
-
-
-        slide.appendChild(flags);
-
-        slide.appendChild(date);
-
-        slide.appendChild(mainFlag);
-
-        slide.appendChild(transmission);
-
-        slide.appendChild(radioName);
-
-        slide.appendChild(title);
-
-        slide.appendChild(text);
-
-        slide.appendChild(footer);
-
-
-        slider.appendChild(slide);
-
-
-        /* =================================================
-           DOT
-        ================================================= */
-
-        const dot =
-            document.createElement("button");
-
-        dot.className =
-            "independence-dot";
-
-
-        if (index === 0) {
-
-            dot.classList.add("active");
-
-        }
-
-
-        dot.setAttribute(
-            "aria-label",
-            item.date
-        );
-
-
-        dot.addEventListener(
-            "click",
-            function () {
-
-                currentSlide =
-                    index;
-
-                showSlide(
-                    currentSlide
-                );
-
-            }
-        );
-
-
-        dotsContainer.appendChild(dot);
-
-    });
-
-
-    const slides =
-        slider.querySelectorAll(
-            ".independence-slide"
-        );
-
-    const dots =
-        dotsContainer.querySelectorAll(
-            ".independence-dot"
-        );
-
-
-    let currentSlide = 0;
-
-
-    /* =================================================
-       SHOW SLIDE
-    ================================================= */
-
-    function showSlide(index) {
-
-        slides.forEach(
-            function (slide) {
-
-                slide.classList.remove(
-                    "active"
-                );
-
-            }
-        );
-
-
-        dots.forEach(
-            function (dot) {
-
-                dot.classList.remove(
-                    "active"
-                );
-
-            }
-        );
-
-
-        if (slides[index]) {
-
-            slides[index].classList.add(
-                "active"
-            );
-
-        }
-
-
-        if (dots[index]) {
-
-            dots[index].classList.add(
-                "active"
-            );
-
-        }
 
     }
 
-
-    /* =================================================
-       AUTO SLIDER
-    ================================================= */
-
-    showSlide(0);
-
-
-    setInterval(function () {
-
-        currentSlide++;
-
-
-        if (
-            currentSlide >=
-            slides.length
-        ) {
-
-            currentSlide = 0;
-
-        }
-
-
-        showSlide(
-            currentSlide
-        );
-
-    }, 6000);
-
-
-});
-/* =====================================================
-   🇵🇰 AAN FM 91.60 KHANEWAL
-   INDEPENDENCE DAY CAMPAIGN
-   SMART DAILY REMAINING SLIDES
-   02 AUGUST → 14 AUGUST 2026
-===================================================== */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const campaign =
-        document.getElementById("independenceCampaign");
-
-    const slider =
-        document.getElementById("independenceSlider");
-
-    const dotsContainer =
-        document.getElementById("independenceDots");
-
-    if (!campaign || !slider || !dotsContainer) {
-        return;
-    }
-
-
-    /* =================================================
-       CAMPAIGN SETTINGS
-    ================================================= */
 
     const campaignStart =
-        new Date(2026, 7, 2, 0, 0, 0);
+        new Date(
+            2026,
+            7,
+            2,
+            0,
+            0,
+            0
+        );
+
 
     const independenceDay =
-        new Date(2026, 7, 14, 0, 0, 0);
+        new Date(
+            2026,
+            7,
+            14,
+            0,
+            0,
+            0
+        );
+
 
     const campaignEnd =
-        new Date(2026, 7, 15, 0, 0, 0);
+        new Date(
+            2026,
+            7,
+            15,
+            0,
+            0,
+            0
+        );
 
-
-    /* =================================================
-       ALL CAMPAIGN SLIDES
-    ================================================= */
 
     const campaignSlides = [
 
@@ -1944,13 +1385,10 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
 
-    /* =================================================
-       GET TODAY
-    ================================================= */
-
     function getToday() {
 
-        const now = new Date();
+        const now =
+            new Date();
 
         return new Date(
             now.getFullYear(),
@@ -1964,43 +1402,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =================================================
-       CHECK CAMPAIGN
-    ================================================= */
-
-    function checkCampaign() {
-
-        const today = getToday();
-
-        if (
-            today < campaignStart ||
-            today >= campaignEnd
-        ) {
-
-            campaign.style.display = "none";
-
-            return false;
-
-        }
-
-        campaign.style.display = "flex";
-
-        return true;
-
-    }
-
-
-    /* =================================================
-       REMAINING DAYS
-    ================================================= */
-
     function getRemainingDays() {
 
-        const today = getToday();
+        const today =
+            getToday();
 
         const difference =
             independenceDay.getTime() -
             today.getTime();
+
 
         return Math.ceil(
             difference /
@@ -2010,17 +1420,32 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =================================================
-       CLEAR OLD SLIDES
-    ================================================= */
+    function checkCampaign() {
 
-    slider.innerHTML = "";
-    dotsContainer.innerHTML = "";
+        const today =
+            getToday();
 
 
-    /* =================================================
-       CREATE ONLY REMAINING SLIDES
-    ================================================= */
+        if (
+            today < campaignStart ||
+            today >= campaignEnd
+        ) {
+
+            campaign.style.display =
+                "none";
+
+            return false;
+
+        }
+
+
+        campaign.style.display =
+            "flex";
+
+        return true;
+
+    }
+
 
     function buildCampaign() {
 
@@ -2030,254 +1455,255 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         slider.innerHTML = "";
+
         dotsContainer.innerHTML = "";
 
 
         const today =
             getToday();
 
-
         const todayDay =
             today.getDate();
 
 
-        /* ---------------------------------------------
-           FILTER:
-           TODAY → 14 AUGUST
-        --------------------------------------------- */
-
         const remainingSlides =
-            campaignSlides.filter(function (item) {
+            campaignSlides.filter(
+                function (item) {
 
-                return item.day >= todayDay;
-
-            });
-
-
-        let currentSlide = 0;
-
-
-        /* =================================================
-           CREATE SLIDES
-        ================================================= */
-
-        remainingSlides.forEach(function (item, index) {
-
-            const slide =
-                document.createElement("div");
-
-            slide.className =
-                "independence-slide";
-
-
-            if (index === 0) {
-
-                slide.classList.add("active");
-
-            }
-
-
-            /* ---------- ANIMATED FLAGS ---------- */
-
-            const flags =
-                document.createElement("div");
-
-            flags.className =
-                "animated-flags";
-
-
-            for (let i = 0; i < 5; i++) {
-
-                const flag =
-                    document.createElement("span");
-
-                flag.textContent =
-                    "🇵🇰";
-
-                flag.style.animationDelay =
-                    (i * 0.25) + "s";
-
-                flags.appendChild(flag);
-
-            }
-
-
-            /* ---------- DATE ---------- */
-
-            const date =
-                document.createElement("div");
-
-            date.className =
-                "campaign-date";
-
-            date.textContent =
-                "📅 " +
-                item.day +
-                " AUGUST 2026";
-
-
-            /* ---------- MAIN FLAG ---------- */
-
-            const mainFlag =
-                document.createElement("div");
-
-            mainFlag.className =
-                "campaign-flag";
-
-            mainFlag.textContent =
-                "🇵🇰";
-
-
-            /* ---------- SPECIAL TRANSMISSION ---------- */
-
-            const transmission =
-                document.createElement("h2");
-
-            transmission.textContent =
-                "SPECIAL INDEPENDENCE DAY TRANSMISSION";
-
-
-            /* ---------- RADIO NAME ---------- */
-
-            const radioName =
-                document.createElement("h1");
-
-            radioName.textContent =
-                "AAN FM 91.60 KHANEWAL";
-
-
-            /* ---------- TITLE ---------- */
-
-            const title =
-                document.createElement("h3");
-
-            title.textContent =
-                item.title;
-
-
-            /* ---------- TEXT ---------- */
-
-            const text =
-                document.createElement("p");
-
-            text.textContent =
-                item.text;
-
-
-            /* ---------- COUNTDOWN ---------- */
-
-            const countdown =
-                document.createElement("strong");
-
-            countdown.className =
-                "independence-countdown";
-
-
-            const remaining =
-                getRemainingDays();
-
-
-            if (remaining > 0) {
-
-                countdown.textContent =
-                    "⏳ " +
-                    remaining +
-                    " DAYS REMAINING UNTIL INDEPENDENCE DAY";
-
-            } else {
-
-                countdown.textContent =
-                    "🇵🇰 TODAY IS INDEPENDENCE DAY! 🇵🇰";
-
-            }
-
-
-            /* ---------- FOOTER ---------- */
-
-            const footer =
-                document.createElement("strong");
-
-            footer.textContent =
-                "Har Dil Ki Awaaz • Happy Independence Day 🇵🇰";
-
-
-            /* ---------- ADD ELEMENTS ---------- */
-
-            slide.appendChild(flags);
-
-            slide.appendChild(date);
-
-            slide.appendChild(mainFlag);
-
-            slide.appendChild(transmission);
-
-            slide.appendChild(radioName);
-
-            slide.appendChild(title);
-
-            slide.appendChild(text);
-
-            slide.appendChild(countdown);
-
-            slide.appendChild(footer);
-
-
-            slider.appendChild(slide);
-
-
-            /* =================================================
-               DOT
-            ================================================= */
-
-            const dot =
-                document.createElement("button");
-
-            dot.className =
-                "independence-dot";
-
-
-            if (index === 0) {
-
-                dot.classList.add("active");
-
-            }
-
-
-            dot.setAttribute(
-                "aria-label",
-                item.day +
-                " August 2026"
-            );
-
-
-            dot.addEventListener(
-                "click",
-                function () {
-
-                    currentSlide =
-                        index;
-
-                    showSlide(
-                        currentSlide
-                    );
+                    return item.day >= todayDay;
 
                 }
             );
 
 
-            dotsContainer.appendChild(dot);
-
-        });
+        let eventSlide = 0;
 
 
-        /* =================================================
-           GET CREATED ELEMENTS
-        ================================================= */
+        remainingSlides.forEach(
+            function (item, index) {
+
+                const slide =
+                    document.createElement("div");
+
+
+                slide.className =
+                    "independence-slide";
+
+
+                if (index === 0) {
+
+                    slide.classList.add(
+                        "active"
+                    );
+
+                }
+
+
+                /* FLAGS */
+
+                const flags =
+                    document.createElement("div");
+
+                flags.className =
+                    "animated-flags";
+
+
+                for (
+                    let i = 0;
+                    i < 5;
+                    i++
+                ) {
+
+                    const flag =
+                        document.createElement("span");
+
+                    flag.textContent =
+                        "🇵🇰";
+
+                    flag.style.animationDelay =
+                        (i * 0.25) + "s";
+
+                    flags.appendChild(
+                        flag
+                    );
+
+                }
+
+
+                /* DATE */
+
+                const date =
+                    document.createElement("div");
+
+                date.className =
+                    "campaign-date";
+
+                date.textContent =
+                    "📅 " +
+                    item.day +
+                    " AUGUST 2026";
+
+
+                /* MAIN FLAG */
+
+                const mainFlag =
+                    document.createElement("div");
+
+                mainFlag.className =
+                    "campaign-flag";
+
+                mainFlag.textContent =
+                    "🇵🇰";
+
+
+                /* TRANSMISSION */
+
+                const transmission =
+                    document.createElement("h2");
+
+                transmission.textContent =
+                    "SPECIAL INDEPENDENCE DAY TRANSMISSION";
+
+
+                /* RADIO NAME */
+
+                const radioName =
+                    document.createElement("h1");
+
+                radioName.textContent =
+                    "AAN FM 91.60 KHANEWAL";
+
+
+                /* TITLE */
+
+                const title =
+                    document.createElement("h3");
+
+                title.textContent =
+                    item.title;
+
+
+                /* TEXT */
+
+                const text =
+                    document.createElement("p");
+
+                text.textContent =
+                    item.text;
+
+
+                /* COUNTDOWN */
+
+                const countdown =
+                    document.createElement("strong");
+
+                countdown.className =
+                    "independence-countdown";
+
+
+                const remaining =
+                    getRemainingDays();
+
+
+                if (remaining > 0) {
+
+                    countdown.textContent =
+                        "⏳ " +
+                        remaining +
+                        " DAYS REMAINING UNTIL INDEPENDENCE DAY";
+
+                } else {
+
+                    countdown.textContent =
+                        "🇵🇰 TODAY IS INDEPENDENCE DAY! 🇵🇰";
+
+                }
+
+
+                /* FOOTER */
+
+                const footer =
+                    document.createElement("strong");
+
+                footer.textContent =
+                    "Har Dil Ki Awaaz • Happy Independence Day 🇵🇰";
+
+
+                slide.appendChild(flags);
+
+                slide.appendChild(date);
+
+                slide.appendChild(mainFlag);
+
+                slide.appendChild(transmission);
+
+                slide.appendChild(radioName);
+
+                slide.appendChild(title);
+
+                slide.appendChild(text);
+
+                slide.appendChild(countdown);
+
+                slide.appendChild(footer);
+
+
+                slider.appendChild(slide);
+
+
+                /* DOT */
+
+                const dot =
+                    document.createElement("button");
+
+                dot.className =
+                    "independence-dot";
+
+
+                if (index === 0) {
+
+                    dot.classList.add(
+                        "active"
+                    );
+
+                }
+
+
+                dot.setAttribute(
+                    "aria-label",
+                    item.day +
+                    " August 2026"
+                );
+
+
+                dot.addEventListener(
+                    "click",
+                    function () {
+
+                        eventSlide =
+                            index;
+
+                        showEventSlide(
+                            eventSlide
+                        );
+
+                    }
+                );
+
+
+                dotsContainer.appendChild(
+                    dot
+                );
+
+            }
+        );
+
 
         const slides =
             slider.querySelectorAll(
                 ".independence-slide"
             );
+
 
         const dots =
             dotsContainer.querySelectorAll(
@@ -2285,28 +1711,28 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
 
-        /* =================================================
-           SHOW SLIDE
-        ================================================= */
+        function showEventSlide(index) {
 
-        function showSlide(index) {
+            slides.forEach(
+                function (slide) {
 
-            slides.forEach(function (slide) {
+                    slide.classList.remove(
+                        "active"
+                    );
 
-                slide.classList.remove(
-                    "active"
-                );
-
-            });
+                }
+            );
 
 
-            dots.forEach(function (dot) {
+            dots.forEach(
+                function (dot) {
 
-                dot.classList.remove(
-                    "active"
-                );
+                    dot.classList.remove(
+                        "active"
+                    );
 
-            });
+                }
+            );
 
 
             if (slides[index]) {
@@ -2329,260 +1755,329 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* =================================================
-           START SLIDER
-        ================================================= */
-
         if (slides.length > 0) {
 
-            showSlide(0);
+            showEventSlide(0);
 
         }
 
 
-        /* =================================================
-           AUTO SLIDE
-           6 SECONDS
-        ================================================= */
-
         if (slides.length > 1) {
 
-            setInterval(function () {
+            setInterval(
+                function () {
 
-                currentSlide++;
+                    eventSlide++;
 
-                if (
-                    currentSlide >=
-                    slides.length
-                ) {
+                    if (
+                        eventSlide >=
+                        slides.length
+                    ) {
 
-                    currentSlide = 0;
+                        eventSlide = 0;
 
-                }
+                    }
 
-                showSlide(
-                    currentSlide
-                );
+                    showEventSlide(
+                        eventSlide
+                    );
 
-            }, 6000);
+                },
+                6000
+            );
 
         }
 
     }
 
 
-    /* =================================================
-       FIRST LOAD
-    ================================================= */
-
     buildCampaign();
 
 
-    /* =================================================
-       CHECK DATE EVERY MINUTE
-       اگر رات 12 بجے تاریخ تبدیل ہو
-       تو نئی slides خود بنیں گی
-    ================================================= */
+    /* DATE CHANGE CHECK */
 
     let lastDate =
         getToday().getTime();
 
 
-    setInterval(function () {
+    setInterval(
+        function () {
 
-        const today =
-            getToday().getTime();
-
-
-        if (
-            today !== lastDate
-        ) {
-
-            lastDate =
-                today;
-
-            buildCampaign();
-
-        }
-
-    }, 30000);
+            const today =
+                getToday().getTime();
 
 
-    /* =================================================
-       COUNTDOWN UPDATE
-       EVERY MINUTE
-    ================================================= */
+            if (
+                today !== lastDate
+            ) {
 
-    setInterval(function () {
+                lastDate =
+                    today;
 
-        if (
-            !checkCampaign()
-        ) {
-
-            return;
-
-        }
-
-
-        const countdowns =
-            document.querySelectorAll(
-                ".independence-countdown"
-            );
-
-
-        const remaining =
-            getRemainingDays();
-
-
-        countdowns.forEach(function (element) {
-
-            if (remaining > 0) {
-
-                element.textContent =
-                    "⏳ " +
-                    remaining +
-                    " DAYS REMAINING UNTIL INDEPENDENCE DAY";
-
-            } else {
-
-                element.textContent =
-                    "🇵🇰 TODAY IS INDEPENDENCE DAY! 🇵🇰";
+                buildCampaign();
 
             }
 
-        });
+        },
+        30000
+    );
 
-    }, 60000);
+
+    /* COUNTDOWN */
+
+    setInterval(
+        function () {
+
+            if (!checkCampaign()) {
+                return;
+            }
+
+
+            const countdowns =
+                document.querySelectorAll(
+                    ".independence-countdown"
+                );
+
+
+            const remaining =
+                getRemainingDays();
+
+
+            countdowns.forEach(
+                function (element) {
+
+                    if (remaining > 0) {
+
+                        element.textContent =
+                            "⏳ " +
+                            remaining +
+                            " DAYS REMAINING UNTIL INDEPENDENCE DAY";
+
+                    } else {
+
+                        element.textContent =
+                            "🇵🇰 TODAY IS INDEPENDENCE DAY! 🇵🇰";
+
+                    }
+
+                }
+            );
+
+        },
+        60000
+    );
 
 });
+
+
+/* =====================================================
+   RADIO PLAYER
+   AAN FM 91.60 KHANEWAL
+===================================================== */
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    const playButton = document.getElementById("playButton");
-    const volumeSlider = document.getElementById("volumeSlider");
-    const playerStatus = document.getElementById("playerStatus");
+    const playButton =
+        document.getElementById("playButton");
 
-    if (!playButton || !volumeSlider || !playerStatus) {
+    const volumeSlider =
+        document.getElementById("volumeSlider");
+
+    const playerStatus =
+        document.getElementById("playerStatus");
+
+
+    if (
+        !playButton ||
+        !volumeSlider ||
+        !playerStatus
+    ) {
+
         return;
+
     }
 
-    const radioPlayer = new Audio();
 
-    radioPlayer.preload = "none";
-    radioPlayer.volume = Number(volumeSlider.value || 1);
+    const radioPlayer =
+        new Audio();
+
+
+    radioPlayer.preload =
+        "none";
+
+
+    radioPlayer.volume =
+        Number(
+            volumeSlider.value || 1
+        );
+
 
     /*
-       AAN FM 91.60 KHANEWAL
        Current Listen2MyRadio stream
     */
 
     const streamURL =
         "https://uk15freenew.listen2myradio.com/live.mp3?typeportmount=s1_28857_stream_747516428";
 
-    let isPlaying = false;
 
-    playButton.addEventListener("click", function () {
+    let isPlaying =
+        false;
 
-        if (!isPlaying) {
+
+    playButton.addEventListener(
+        "click",
+        function () {
+
+            if (!isPlaying) {
+
+                playerStatus.textContent =
+                    "🔄 Connecting to AAN FM...";
+
+
+                radioPlayer.src =
+                    streamURL;
+
+
+                radioPlayer.play()
+                    .then(
+                        function () {
+
+                            isPlaying =
+                                true;
+
+                            playButton.textContent =
+                                "⏸ Stop Live";
+
+                            playerStatus.textContent =
+                                "🔴 LIVE — AAN FM 91.60 KHANEWAL";
+
+                        }
+                    )
+                    .catch(
+                        function () {
+
+                            isPlaying =
+                                false;
+
+                            playButton.textContent =
+                                "▶ Listen Live";
+
+                            playerStatus.textContent =
+                                "⚠️ Stream unavailable";
+
+                        }
+                    );
+
+
+            } else {
+
+                radioPlayer.pause();
+
+                radioPlayer.removeAttribute(
+                    "src"
+                );
+
+                radioPlayer.load();
+
+
+                isPlaying =
+                    false;
+
+
+                playButton.textContent =
+                    "▶ Listen Live";
+
+
+                playerStatus.textContent =
+                    "Ready to Play";
+
+            }
+
+        }
+    );
+
+
+    /* VOLUME */
+
+    volumeSlider.addEventListener(
+        "input",
+        function () {
+
+            radioPlayer.volume =
+                Number(
+                    this.value
+                );
+
+        }
+    );
+
+
+    /* PLAYING */
+
+    radioPlayer.addEventListener(
+        "playing",
+        function () {
+
+            isPlaying =
+                true;
+
+            playButton.textContent =
+                "⏸ Stop Live";
 
             playerStatus.textContent =
-                "🔄 Connecting to AAN FM...";
+                "🔴 LIVE — AAN FM 91.60 KHANEWAL";
 
-            radioPlayer.src = streamURL;
+        }
+    );
 
-            radioPlayer.play()
-                .then(function () {
 
-                    isPlaying = true;
+    /* BUFFERING */
 
-                    playButton.textContent =
-                        "⏸ Stop Live";
+    radioPlayer.addEventListener(
+        "waiting",
+        function () {
 
-                    playerStatus.textContent =
-                        "🔴 LIVE — AAN FM 91.60 KHANEWAL";
+            playerStatus.textContent =
+                "⏳ Buffering...";
 
-                })
-                .catch(function () {
+        }
+    );
 
-                    isPlaying = false;
 
-                    playButton.textContent =
-                        "▶ Listen Live";
+    /* STALLED */
 
-                    playerStatus.textContent =
-                        "⚠️ Stream unavailable";
+    radioPlayer.addEventListener(
+        "stalled",
+        function () {
 
-                });
+            playerStatus.textContent =
+                "🔄 Reconnecting...";
 
-        } else {
+        }
+    );
 
-            radioPlayer.pause();
 
-            radioPlayer.removeAttribute("src");
+    /* ERROR */
 
-            radioPlayer.load();
+    radioPlayer.addEventListener(
+        "error",
+        function () {
 
-            isPlaying = false;
+            isPlaying =
+                false;
 
             playButton.textContent =
                 "▶ Listen Live";
 
             playerStatus.textContent =
-                "Ready to Play";
+                "⚠️ Stream temporarily unavailable";
 
         }
-
-    });
-
-    volumeSlider.addEventListener("input", function () {
-
-        radioPlayer.volume =
-            Number(this.value);
-
-    });
-
-    radioPlayer.addEventListener("playing", function () {
-
-        isPlaying = true;
-
-        playButton.textContent =
-            "⏸ Stop Live";
-
-        playerStatus.textContent =
-            "🔴 LIVE — AAN FM 91.60 KHANEWAL";
-
-    });
-
-    radioPlayer.addEventListener("waiting", function () {
-
-        playerStatus.textContent =
-            "⏳ Buffering...";
-
-    });
-
-    radioPlayer.addEventListener("stalled", function () {
-
-        playerStatus.textContent =
-            "🔄 Reconnecting...";
-
-    });
-
-    radioPlayer.addEventListener("error", function () {
-
-        isPlaying = false;
-
-        playButton.textContent =
-            "▶ Listen Live";
-
-        playerStatus.textContent =
-            "⚠️ Stream temporarily unavailable";
-
-    });
-})
-    volume.addEventListener("input", function () {
-        player.volume = Number(this.value);
-    });
+    );
 
 });
+
+
 /* =====================================================
    AAN FM 91.60
    GALLERY + RJ PROFILE FUNCTIONS
@@ -2593,9 +2088,12 @@ const rjProfiles = {
     nazi: {
         name: "RJ Nazi Naaz",
         image: "images/rj-nazi-naaz.jpg",
-        programs: ["Love Beats With"],
+        programs: [
+            "Love Beats With"
+        ],
         bio: "RJ Nazi Naaz brings entertainment, music and engaging radio moments to the listeners of AAN FM 91.60 Khanewal."
     },
+
 
     "maher-akmal": {
         name: "RJ Maher Akmal Sial",
@@ -2607,6 +2105,7 @@ const rjProfiles = {
         bio: "RJ Maher Akmal Sial is one of the voices featured on AAN FM 91.60 Khanewal."
     },
 
+
     latif: {
         name: "RJ Latif Khan Qalandrani",
         image: "images/rj-latif-khan-qalandrani.jpg",
@@ -2617,6 +2116,7 @@ const rjProfiles = {
         bio: "RJ Latif Khan Qalandrani brings his distinctive radio style to AAN FM 91.60 Khanewal."
     },
 
+
     gn: {
         name: "RJ GN Khan",
         image: "images/rj-gn-khan.jpg",
@@ -2625,6 +2125,7 @@ const rjProfiles = {
         ],
         bio: "RJ GN Khan is part of the AAN FM 91.60 Khanewal radio team."
     },
+
 
     muskaan: {
         name: "RJ Muskaan",
@@ -2635,6 +2136,7 @@ const rjProfiles = {
         bio: "RJ Muskaan is part of the AAN FM 91.60 Khanewal team."
     },
 
+
     abdul: {
         name: "RJ Abdul Razaq Zahid",
         image: "images/rj-abdul-razaq-zahid.jpg",
@@ -2643,6 +2145,7 @@ const rjProfiles = {
         ],
         bio: "RJ Abdul Razaq Zahid is one of the voices of AAN FM 91.60 Khanewal."
     },
+
 
     bilal: {
         name: "RJ Bilal Shaheen",
@@ -2653,6 +2156,7 @@ const rjProfiles = {
         bio: "RJ Bilal Shaheen is part of the AAN FM 91.60 Khanewal broadcasting team."
     },
 
+
     khasta: {
         name: "RJ Khasta Gull",
         image: "images/rj-khasta-gull.jpg",
@@ -2661,6 +2165,7 @@ const rjProfiles = {
         ],
         bio: "RJ Khasta Gull brings entertainment and radio interaction to AAN FM 91.60 Khanewal."
     },
+
 
     waseem: {
         name: "RJ Waseem Sajjad",
@@ -2671,6 +2176,7 @@ const rjProfiles = {
         bio: "RJ Waseem Sajjad is part of the AAN FM 91.60 Khanewal radio family."
     },
 
+
     hafeez: {
         name: "RJ Maher Hafeez",
         image: "images/rj-maher-hafeez.jpg",
@@ -2680,6 +2186,7 @@ const rjProfiles = {
         bio: "RJ Maher Hafeez is one of the voices bringing music and entertainment to AAN FM 91.60 Khanewal."
     },
 
+
     tahir: {
         name: "RJ Tahir Warsi",
         image: "images/rj-tahir-warsi.jpg",
@@ -2688,6 +2195,7 @@ const rjProfiles = {
         ],
         bio: "RJ Tahir Warsi presents his distinctive radio style on AAN FM 91.60 Khanewal."
     },
+
 
     saif: {
         name: "Saif ur Rehman Hashmi",
@@ -2701,127 +2209,220 @@ const rjProfiles = {
 };
 
 
-/* =========================
+/* =====================================================
    POSTER LIGHTBOX
-========================= */
+===================================================== */
 
 function openPoster(src) {
 
     const lightbox =
-        document.getElementById("posterLightbox");
+        document.getElementById(
+            "posterLightbox"
+        );
 
     const preview =
-        document.getElementById("posterPreview");
+        document.getElementById(
+            "posterPreview"
+        );
 
-    if (!lightbox || !preview) {
+
+    if (
+        !lightbox ||
+        !preview
+    ) {
+
         return;
+
     }
 
-    preview.src = src;
 
-    lightbox.style.display = "flex";
+    preview.src =
+        src;
 
-    document.body.style.overflow = "hidden";
+
+    lightbox.style.display =
+        "flex";
+
+
+    document.body.style.overflow =
+        "hidden";
+
 }
 
 
 function closePoster() {
 
     const lightbox =
-        document.getElementById("posterLightbox");
+        document.getElementById(
+            "posterLightbox"
+        );
+
 
     if (!lightbox) {
         return;
     }
 
-    lightbox.style.display = "none";
 
-    document.body.style.overflow = "";
+    lightbox.style.display =
+        "none";
+
+
+    document.body.style.overflow =
+        "";
+
 }
 
 
-/* =========================
+/* =====================================================
    RJ PROFILE
-========================= */
+===================================================== */
 
 function showRJ(id) {
 
     const data =
         rjProfiles[id];
 
+
     if (!data) {
         return;
     }
 
-    document.getElementById("rjModalImage").src =
-        data.image;
 
-    document.getElementById("rjModalName").textContent =
-        data.name;
+    const modalImage =
+        document.getElementById(
+            "rjModalImage"
+        );
 
-    document.getElementById("rjModalBio").textContent =
-        data.bio;
+    const modalName =
+        document.getElementById(
+            "rjModalName"
+        );
+
+    const modalBio =
+        document.getElementById(
+            "rjModalBio"
+        );
 
     const programs =
-        document.getElementById("rjModalPrograms");
+        document.getElementById(
+            "rjModalPrograms"
+        );
 
-    programs.innerHTML = "";
+    const modal =
+        document.getElementById(
+            "rjModal"
+        );
 
-    data.programs.forEach(function(program) {
 
-        const item =
-            document.createElement("div");
+    if (
+        !modalImage ||
+        !modalName ||
+        !modalBio ||
+        !programs ||
+        !modal
+    ) {
 
-        item.textContent =
-            "🎙️ " + program;
+        return;
 
-        item.style.margin =
-            "8px 0";
+    }
 
-        item.style.fontWeight =
-            "700";
 
-        programs.appendChild(item);
+    modalImage.src =
+        data.image;
 
-    });
 
-    document.getElementById("rjModal").style.display =
+    modalName.textContent =
+        data.name;
+
+
+    modalBio.textContent =
+        data.bio;
+
+
+    programs.innerHTML =
+        "";
+
+
+    data.programs.forEach(
+        function (program) {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.textContent =
+                "🎙️ " +
+                program;
+
+
+            item.style.margin =
+                "8px 0";
+
+
+            item.style.fontWeight =
+                "700";
+
+
+            programs.appendChild(
+                item
+            );
+
+        }
+    );
+
+
+    modal.style.display =
         "flex";
+
 
     document.body.style.overflow =
         "hidden";
+
 }
 
 
 function closeRJ() {
 
     const modal =
-        document.getElementById("rjModal");
+        document.getElementById(
+            "rjModal"
+        );
+
 
     if (!modal) {
         return;
     }
 
+
     modal.style.display =
         "none";
 
+
     document.body.style.overflow =
         "";
+
 }
 
 
-/* =========================
+/* =====================================================
    ESC KEY
-========================= */
+===================================================== */
 
-document.addEventListener("keydown", function(e) {
+document.addEventListener(
+    "keydown",
+    function (e) {
 
-    if (e.key === "Escape") {
+        if (
+            e.key === "Escape"
+        ) {
 
-        closePoster();
+            closePoster();
 
-        closeRJ();
+            closeRJ();
+
+        }
 
     }
-
-});
+);
