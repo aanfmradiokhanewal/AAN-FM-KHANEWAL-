@@ -2,7 +2,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* =====================================================
        AAN FM 91.60 KHANEWAL
-       LIVE CLOCK + DATE + DESI CALENDAR + FPC
+       LIVE CLOCK + DATE + HIJRI + DESI + FPC + EVENTS
+    ===================================================== */
+
+
+    /* =====================================================
+       HIJRI MONTHS
     ===================================================== */
 
     const hijriMonths = [
@@ -376,6 +381,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const ampm =
             hours >= 12 ? "PM" : "AM";
 
+
         const timeString =
             String(displayHour).padStart(2, "0") +
             ":" +
@@ -390,8 +396,10 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("digitalClock");
 
         if (digitalClock) {
+
             digitalClock.textContent =
                 timeString;
+
         }
 
 
@@ -511,7 +519,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* =====================================================
        FPC PROGRAM SCHEDULE
-       AUGUST + SEPTEMBER 2026
     ===================================================== */
 
     const fpcSchedule = {
@@ -604,14 +611,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       CALENDAR
+       FPC CALENDAR
     ===================================================== */
 
+    let todayDate = new Date();
+
     let calendarDate =
-        new Date(2026, 7, 1);
+        new Date(
+            todayDate.getFullYear(),
+            todayDate.getMonth(),
+            1
+        );
 
     let selectedDate =
-        new Date(2026, 7, 1);
+        new Date(todayDate);
 
 
     const calendarDays =
@@ -658,8 +671,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             );
 
+
         const hijri =
             getHijriDate(date);
+
 
         const desi =
             getDesiDate(date);
@@ -959,7 +974,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================================
-       MONTH BUTTONS
+       PREVIOUS MONTH
     ===================================================== */
 
     if (prevMonth) {
@@ -968,20 +983,12 @@ document.addEventListener("DOMContentLoaded", function () {
             "click",
             function () {
 
-                if (
-                    calendarDate.getMonth() === 8
-                ) {
-
-                    calendarDate =
-                        new Date(2026, 7, 1);
-
-                } else {
-
-                    calendarDate =
-                        new Date(2026, 7, 1);
-
-                }
-
+                calendarDate =
+                    new Date(
+                        calendarDate.getFullYear(),
+                        calendarDate.getMonth() - 1,
+                        1
+                    );
 
                 selectedDate =
                     new Date(calendarDate);
@@ -998,26 +1005,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    /* =====================================================
+       NEXT MONTH
+    ===================================================== */
+
     if (nextMonth) {
 
         nextMonth.addEventListener(
             "click",
             function () {
 
-                if (
-                    calendarDate.getMonth() === 7
-                ) {
-
-                    calendarDate =
-                        new Date(2026, 8, 1);
-
-                } else {
-
-                    calendarDate =
-                        new Date(2026, 8, 1);
-
-                }
-
+                calendarDate =
+                    new Date(
+                        calendarDate.getFullYear(),
+                        calendarDate.getMonth() + 1,
+                        1
+                    );
 
                 selectedDate =
                     new Date(calendarDate);
@@ -1230,170 +1233,235 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-});
+
+    /* =====================================================
+       UPCOMING EVENTS — PAKISTAN
+       PERMANENT DATE-BASED SYSTEM
+    ===================================================== */
+
+    const upcomingEventCard =
+        document.getElementById("upcomingEventCard");
+
+    const upcomingEventIcon =
+        document.getElementById("upcomingEventIcon");
+
+    const upcomingEventCategory =
+        document.getElementById("upcomingEventCategory");
+
+    const upcomingEventTitle =
+        document.getElementById("upcomingEventTitle");
+
+    const upcomingEventDescription =
+        document.getElementById("upcomingEventDescription");
+
+    const upcomingEventDate =
+        document.getElementById("upcomingEventDate");
+
+    const upcomingEventCountdown =
+        document.getElementById("upcomingEventCountdown");
+
+    const upcomingEventsList =
+        document.getElementById("upcomingEventsList");
 
 
-/* =====================================================
-   🇵🇰 INDEPENDENCE DAY EVENT
-   02 AUGUST → 14 AUGUST 2026
+    /*
+       FIXED / NATIONAL / SPECIAL EVENTS
 
-   صرف ایک Event system
-===================================================== */
+       Date format:
+       month = 0 based
+       January = 0
+       February = 1
+       ...
+       December = 11
+    */
 
-document.addEventListener("DOMContentLoaded", function () {
-
-    const campaign =
-        document.getElementById(
-            "independenceCampaign"
-        );
-
-    const slider =
-        document.getElementById(
-            "independenceSlider"
-        );
-
-    const dotsContainer =
-        document.getElementById(
-            "independenceDots"
-        );
-
-
-    if (
-        !campaign ||
-        !slider ||
-        !dotsContainer
-    ) {
-
-        return;
-
-    }
-
-
-    const campaignStart =
-        new Date(
-            2026,
-            7,
-            2,
-            0,
-            0,
-            0
-        );
-
-
-    const independenceDay =
-        new Date(
-            2026,
-            7,
-            14,
-            0,
-            0,
-            0
-        );
-
-
-    const campaignEnd =
-        new Date(
-            2026,
-            7,
-            15,
-            0,
-            0,
-            0
-        );
-
-
-    const campaignSlides = [
+    const pakistanEvents = [
 
         {
-            day: 2,
-            title: "جشنِ آزادی 2026",
-            text: "آزادی کا جشن، محبتِ وطن کے ساتھ۔"
+            month: 0,
+            day: 1,
+            title: "New Year's Day",
+            description: "نئے سال کے آغاز کے موقع پر نیک تمنائیں۔",
+            category: "NATIONAL DAY",
+            icon: "🎉"
         },
 
         {
-            day: 3,
-            title: "قائداعظم محمد علی جناح",
-            text: "اتحاد، ایمان اور نظم و ضبط — مضبوط پاکستان کی بنیاد۔"
-        },
-
-        {
-            day: 4,
-            title: "علامہ محمد اقبال",
-            text: "خودی، علم، کردار اور بلند مقصد کا پیغام۔"
-        },
-
-        {
+            month: 1,
             day: 5,
-            title: "آزادی قربانیوں کا ثمر ہے",
-            text: "پاکستان کے قیام کے لیے دی جانے والی قربانیوں کو سلام۔"
+            title: "Kashmir Solidarity Day",
+            description: "یومِ یکجہتی کشمیر — کشمیری عوام کے ساتھ اظہارِ یکجہتی۔",
+            category: "PAKISTAN",
+            icon: "🇵🇰"
         },
 
         {
-            day: 6,
-            title: "پاکستان — ہماری پہچان",
-            text: "سبز ہلالی پرچم ہماری امید، اتحاد اور شناخت کی علامت ہے۔"
+            month: 2,
+            day: 23,
+            title: "Pakistan Day",
+            description: "یومِ پاکستان — قراردادِ لاہور اور قومی اتحاد کی یاد۔",
+            category: "NATIONAL DAY",
+            icon: "🇵🇰"
         },
 
         {
-            day: 7,
-            title: "نوجوان اور پاکستان",
-            text: "آج کے نوجوان کا علم اور کردار، کل کے پاکستان کی طاقت ہے۔"
+            month: 4,
+            day: 1,
+            title: "Labour Day",
+            description: "یومِ مزدور — محنت کش طبقے کو خراجِ تحسین۔",
+            category: "NATIONAL DAY",
+            icon: "👷"
         },
 
         {
-            day: 8,
-            title: "اتحاد ہماری طاقت ہے",
-            text: "ایک قوم، ایک وطن، ایک پاکستان۔"
+            month: 4,
+            day: 28,
+            title: "Youm-e-Takbeer",
+            description: "یومِ تکبیر — پاکستان کے ایٹمی دفاع کی تاریخی کامیابی۔",
+            category: "PAKISTAN",
+            icon: "🇵🇰"
         },
 
         {
-            day: 9,
-            title: "پاکستان کے معماروں کو سلام",
-            text: "تحریکِ پاکستان کے رہنماؤں اور کارکنوں کو خراجِ تحسین۔"
-        },
-
-        {
-            day: 10,
-            title: "آزادی کا سفر",
-            text: "منزل آزادی تھی، سفر جدوجہد اور قربانیوں کا تھا۔"
-        },
-
-        {
-            day: 11,
-            title: "قائداعظم کا پیغام",
-            text: "مساوی حقوق، قانون کی حکمرانی اور ذمہ دار شہری — مضبوط پاکستان کی بنیاد۔"
-        },
-
-        {
-            day: 12,
-            title: "پاکستان سے محبت",
-            text: "وطن سے محبت صرف الفاظ نہیں، اپنی ذمہ داری پوری کرنا بھی ہے۔"
-        },
-
-        {
-            day: 13,
-            title: "جشنِ آزادی کی آمد",
-            text: "کل ہے پاکستان کا دن! اپنے دلوں کو سبز و سفید رنگ دیں۔"
-        },
-
-        {
+            month: 7,
             day: 14,
-            title: "جشنِ آزادی مبارک",
-            text: "پاکستان کی آزادی کے 79 سال مکمل ہونے پر پوری قوم کو دل کی گہرائیوں سے مبارکباد۔"
+            title: "Independence Day",
+            description: "جشنِ آزادی — پاکستان کی آزادی کا قومی دن۔",
+            category: "NATIONAL DAY",
+            icon: "🇵🇰"
+        },
+
+        {
+            month: 10,
+            day: 9,
+            title: "Allama Iqbal Day",
+            description: "علامہ محمد اقبال کو خراجِ عقیدت۔",
+            category: "NATIONAL DAY",
+            icon: "📚"
+        },
+
+        {
+            month: 11,
+            day: 25,
+            title: "Quaid-e-Azam Day",
+            description: "قائداعظم محمد علی جناح کی سالگرہ اور قومی دن۔",
+            category: "NATIONAL DAY",
+            icon: "🇵🇰"
+        },
+
+        {
+            month: 11,
+            day: 25,
+            title: "Christmas Day",
+            description: "مسیحی برادری کو کرسمس کی دلی مبارکباد۔",
+            category: "SPECIAL DAY",
+            icon: "🎄"
         }
 
     ];
 
 
-    function getToday() {
+    /*
+       2026 YEAR-SPECIFIC ISLAMIC / OFFICIAL EVENTS
 
-        const now =
-            new Date();
+       These dates can be updated each year according
+       to official Pakistan notifications / moon sighting.
+    */
+
+    const yearlyEvents = {
+
+        2026: [
+
+            {
+                month: 2,
+                day: 20,
+                title: "Eid-ul-Fitr",
+                description: "عید الفطر — پاکستان میں سرکاری تاریخ کے مطابق۔",
+                category: "ISLAMIC EVENT",
+                icon: "🌙"
+            },
+
+            {
+                month: 5,
+                day: 27,
+                title: "Eid-ul-Azha",
+                description: "عید الاضحیٰ — پاکستان میں سرکاری تاریخ کے مطابق۔",
+                category: "ISLAMIC EVENT",
+                icon: "🕌"
+            },
+
+            {
+                month: 6,
+                day: 26,
+                title: "Ashura",
+                description: "یومِ عاشورہ — 9 اور 10 محرم کی مناسبت۔",
+                category: "ISLAMIC EVENT",
+                icon: "🕌"
+            },
+
+            {
+                month: 8,
+                day: 5,
+                title: "Eid Milad-un-Nabi ﷺ",
+                description: "عید میلاد النبی ﷺ — جشنِ ولادتِ رسولِ اکرم ﷺ۔",
+                category: "ISLAMIC EVENT",
+                icon: "🌙"
+            }
+
+        ]
+
+    };
+
+
+    /*
+       GET ALL EVENTS FOR CURRENT YEAR
+    */
+
+    function getAllEventsForYear(year) {
+
+        const fixedEvents =
+            pakistanEvents.map(
+                function (event) {
+
+                    return {
+                        ...event,
+                        year: year
+                    };
+
+                }
+            );
+
+
+        const specialEvents =
+            yearlyEvents[year] || [];
+
+
+        return fixedEvents.concat(
+            specialEvents.map(
+                function (event) {
+
+                    return {
+                        ...event,
+                        year: year
+                    };
+
+                }
+            )
+        );
+
+    }
+
+
+    /*
+       CREATE DATE
+    */
+
+    function eventDateObject(event) {
 
         return new Date(
-            now.getFullYear(),
-            now.getMonth(),
-            now.getDate(),
+            event.year,
+            event.month,
+            event.day,
             0,
             0,
             0
@@ -1402,469 +1470,478 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function getRemainingDays() {
+    /*
+       DAYS DIFFERENCE
+    */
 
-        const today =
-            getToday();
+    function daysBetween(start, end) {
 
-        const difference =
-            independenceDay.getTime() -
-            today.getTime();
+        const startDay =
+            new Date(
+                start.getFullYear(),
+                start.getMonth(),
+                start.getDate()
+            );
+
+        const endDay =
+            new Date(
+                end.getFullYear(),
+                end.getMonth(),
+                end.getDate()
+            );
 
 
         return Math.ceil(
-            difference /
+            (
+                endDay.getTime() -
+                startDay.getTime()
+            ) /
             (1000 * 60 * 60 * 24)
         );
 
     }
 
 
-    function checkCampaign() {
+    /*
+       FIND NEXT EVENT
+    */
 
-        const today =
-            getToday();
+    function getNextEvent() {
 
+        const now =
+            new Date();
 
-        if (
-            today < campaignStart ||
-            today >= campaignEnd
-        ) {
-
-            campaign.style.display =
-                "none";
-
-            return false;
-
-        }
+        const currentYear =
+            now.getFullYear();
 
 
-        campaign.style.display =
-            "flex";
-
-        return true;
-
-    }
+        let events =
+            getAllEventsForYear(
+                currentYear
+            );
 
 
-    function buildCampaign() {
+        let futureEvents =
+            events.filter(
+                function (event) {
 
-        if (!checkCampaign()) {
-            return;
-        }
-
-
-        slider.innerHTML = "";
-
-        dotsContainer.innerHTML = "";
-
-
-        const today =
-            getToday();
-
-        const todayDay =
-            today.getDate();
-
-
-        const remainingSlides =
-            campaignSlides.filter(
-                function (item) {
-
-                    return item.day >= todayDay;
+                    return (
+                        eventDateObject(event) >=
+                        new Date(
+                            currentYear,
+                            now.getMonth(),
+                            now.getDate()
+                        )
+                    );
 
                 }
             );
 
 
-        let eventSlide = 0;
-
-
-        remainingSlides.forEach(
-            function (item, index) {
-
-                const slide =
-                    document.createElement("div");
-
-
-                slide.className =
-                    "independence-slide";
-
-
-                if (index === 0) {
-
-                    slide.classList.add(
-                        "active"
-                    );
-
-                }
-
-
-                /* FLAGS */
-
-                const flags =
-                    document.createElement("div");
-
-                flags.className =
-                    "animated-flags";
-
-
-                for (
-                    let i = 0;
-                    i < 5;
-                    i++
-                ) {
-
-                    const flag =
-                        document.createElement("span");
-
-                    flag.textContent =
-                        "🇵🇰";
-
-                    flag.style.animationDelay =
-                        (i * 0.25) + "s";
-
-                    flags.appendChild(
-                        flag
-                    );
-
-                }
-
-
-                /* DATE */
-
-                const date =
-                    document.createElement("div");
-
-                date.className =
-                    "campaign-date";
-
-                date.textContent =
-                    "📅 " +
-                    item.day +
-                    " AUGUST 2026";
-
-
-                /* MAIN FLAG */
-
-                const mainFlag =
-                    document.createElement("div");
-
-                mainFlag.className =
-                    "campaign-flag";
-
-                mainFlag.textContent =
-                    "🇵🇰";
-
-
-                /* TRANSMISSION */
-
-                const transmission =
-                    document.createElement("h2");
-
-                transmission.textContent =
-                    "SPECIAL INDEPENDENCE DAY TRANSMISSION";
-
-
-                /* RADIO NAME */
-
-                const radioName =
-                    document.createElement("h1");
-
-                radioName.textContent =
-                    "AAN FM 91.60 KHANEWAL";
-
-
-                /* TITLE */
-
-                const title =
-                    document.createElement("h3");
-
-                title.textContent =
-                    item.title;
-
-
-                /* TEXT */
-
-                const text =
-                    document.createElement("p");
-
-                text.textContent =
-                    item.text;
-
-
-                /* COUNTDOWN */
-
-                const countdown =
-                    document.createElement("strong");
-
-                countdown.className =
-                    "independence-countdown";
-
-
-                const remaining =
-                    getRemainingDays();
-
-
-                if (remaining > 0) {
-
-                    countdown.textContent =
-                        "⏳ " +
-                        remaining +
-                        " DAYS REMAINING UNTIL INDEPENDENCE DAY";
-
-                } else {
-
-                    countdown.textContent =
-                        "🇵🇰 TODAY IS INDEPENDENCE DAY! 🇵🇰";
-
-                }
-
-
-                /* FOOTER */
-
-                const footer =
-                    document.createElement("strong");
-
-                footer.textContent =
-                    "Har Dil Ki Awaaz • Happy Independence Day 🇵🇰";
-
-
-                slide.appendChild(flags);
-
-                slide.appendChild(date);
-
-                slide.appendChild(mainFlag);
-
-                slide.appendChild(transmission);
-
-                slide.appendChild(radioName);
-
-                slide.appendChild(title);
-
-                slide.appendChild(text);
-
-                slide.appendChild(countdown);
-
-                slide.appendChild(footer);
-
-
-                slider.appendChild(slide);
-
-
-                /* DOT */
-
-                const dot =
-                    document.createElement("button");
-
-                dot.className =
-                    "independence-dot";
-
-
-                if (index === 0) {
-
-                    dot.classList.add(
-                        "active"
-                    );
-
-                }
-
-
-                dot.setAttribute(
-                    "aria-label",
-                    item.day +
-                    " August 2026"
+        /*
+           If current year's events are finished,
+           look into next year.
+        */
+
+        if (!futureEvents.length) {
+
+            events =
+                getAllEventsForYear(
+                    currentYear + 1
                 );
 
+            futureEvents =
+                events;
 
-                dot.addEventListener(
-                    "click",
-                    function () {
-
-                        eventSlide =
-                            index;
-
-                        showEventSlide(
-                            eventSlide
-                        );
-
-                    }
-                );
+        }
 
 
-                dotsContainer.appendChild(
-                    dot
+        futureEvents.sort(
+            function (a, b) {
+
+                return (
+                    eventDateObject(a) -
+                    eventDateObject(b)
                 );
 
             }
         );
 
 
-        const slides =
-            slider.querySelectorAll(
-                ".independence-slide"
-            );
+        return futureEvents[0] || null;
+
+    }
 
 
-        const dots =
-            dotsContainer.querySelectorAll(
-                ".independence-dot"
-            );
+    /*
+       FORMAT EVENT DATE
+    */
+
+    function formatEventDate(event) {
+
+        const date =
+            eventDateObject(event);
 
 
-        function showEventSlide(index) {
-
-            slides.forEach(
-                function (slide) {
-
-                    slide.classList.remove(
-                        "active"
-                    );
-
-                }
-            );
-
-
-            dots.forEach(
-                function (dot) {
-
-                    dot.classList.remove(
-                        "active"
-                    );
-
-                }
-            );
-
-
-            if (slides[index]) {
-
-                slides[index].classList.add(
-                    "active"
-                );
-
+        return date.toLocaleDateString(
+            "en-PK",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
             }
+        );
+
+    }
 
 
-            if (dots[index]) {
+    /*
+       RENDER MAIN UPCOMING EVENT
+    */
 
-                dots[index].classList.add(
-                    "active"
-                );
+    function renderUpcomingEvent() {
 
-            }
+        if (
+            !upcomingEventCard ||
+            !upcomingEventTitle
+        ) {
+
+            return;
 
         }
 
 
-        if (slides.length > 0) {
+        const event =
+            getNextEvent();
 
-            showEventSlide(0);
+
+        if (!event) {
+
+            upcomingEventCard.style.display =
+                "none";
+
+            return;
 
         }
 
 
-        if (slides.length > 1) {
+        const now =
+            new Date();
 
-            setInterval(
-                function () {
+        const eventDate =
+            eventDateObject(event);
 
-                    eventSlide++;
-
-                    if (
-                        eventSlide >=
-                        slides.length
-                    ) {
-
-                        eventSlide = 0;
-
-                    }
-
-                    showEventSlide(
-                        eventSlide
-                    );
-
-                },
-                6000
+        const days =
+            daysBetween(
+                now,
+                eventDate
             );
+
+
+        upcomingEventCard.style.display =
+            "flex";
+
+
+        if (upcomingEventIcon) {
+
+            upcomingEventIcon.textContent =
+                event.icon;
+
+        }
+
+
+        if (upcomingEventCategory) {
+
+            upcomingEventCategory.textContent =
+                event.category;
+
+        }
+
+
+        upcomingEventTitle.textContent =
+            event.title;
+
+
+        if (upcomingEventDescription) {
+
+            upcomingEventDescription.textContent =
+                event.description;
+
+        }
+
+
+        if (upcomingEventDate) {
+
+            upcomingEventDate.textContent =
+                "📅 " +
+                formatEventDate(event);
+
+        }
+
+
+        if (upcomingEventCountdown) {
+
+            if (days === 0) {
+
+                upcomingEventCountdown.textContent =
+                    "🎉 TODAY";
+
+            } else if (days === 1) {
+
+                upcomingEventCountdown.textContent =
+                    "⏳ TOMORROW";
+
+            } else {
+
+                upcomingEventCountdown.textContent =
+                    "⏳ " +
+                    days +
+                    " DAYS REMAINING";
+
+            }
 
         }
 
     }
 
 
-    buildCampaign();
+    /*
+       RENDER UPCOMING EVENT LIST
+    */
+
+    function renderUpcomingEventsList() {
+
+        if (!upcomingEventsList) {
+            return;
+        }
 
 
-    /* DATE CHANGE CHECK */
+        upcomingEventsList.innerHTML = "";
 
-    let lastDate =
-        getToday().getTime();
+
+        const now =
+            new Date();
+
+
+        const currentYear =
+            now.getFullYear();
+
+
+        let allEvents = [];
+
+
+        /*
+           Current year
+        */
+
+        allEvents =
+            allEvents.concat(
+                getAllEventsForYear(
+                    currentYear
+                )
+            );
+
+
+        /*
+           Next year
+        */
+
+        allEvents =
+            allEvents.concat(
+                getAllEventsForYear(
+                    currentYear + 1
+                )
+            );
+
+
+        /*
+           Only future events
+        */
+
+        allEvents =
+            allEvents.filter(
+                function (event) {
+
+                    return (
+                        eventDateObject(event) >=
+                        new Date(
+                            now.getFullYear(),
+                            now.getMonth(),
+                            now.getDate()
+                        )
+                    );
+
+                }
+            );
+
+
+        /*
+           Sort
+        */
+
+        allEvents.sort(
+            function (a, b) {
+
+                return (
+                    eventDateObject(a) -
+                    eventDateObject(b)
+                );
+
+            }
+        );
+
+
+        /*
+           Show next 6 events
+        */
+
+        allEvents =
+            allEvents.slice(
+                0,
+                6
+            );
+
+
+        allEvents.forEach(
+            function (event) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "event-small-card";
+
+
+                const icon =
+                    document.createElement("div");
+
+                icon.className =
+                    "small-icon";
+
+                icon.textContent =
+                    event.icon;
+
+
+                const info =
+                    document.createElement("div");
+
+                info.className =
+                    "small-event-info";
+
+
+                const category =
+                    document.createElement("span");
+
+                category.className =
+                    "small-category";
+
+                category.textContent =
+                    event.category;
+
+
+                const title =
+                    document.createElement("h4");
+
+                title.textContent =
+                    event.title;
+
+
+                const date =
+                    document.createElement("p");
+
+                date.textContent =
+                    "📅 " +
+                    formatEventDate(event);
+
+
+                info.appendChild(
+                    category
+                );
+
+                info.appendChild(
+                    title
+                );
+
+                info.appendChild(
+                    date
+                );
+
+
+                card.appendChild(
+                    icon
+                );
+
+                card.appendChild(
+                    info
+                );
+
+
+                upcomingEventsList.appendChild(
+                    card
+                );
+
+            }
+        );
+
+    }
+
+
+    renderUpcomingEvent();
+
+    renderUpcomingEventsList();
+
+
+    /*
+       UPDATE EVENT COUNTDOWN
+       EVERY MINUTE
+    */
+
+    setInterval(
+        function () {
+
+            renderUpcomingEvent();
+
+            renderUpcomingEventsList();
+
+        },
+        60000
+    );
+
+
+    /*
+       CHECK DATE CHANGE
+       EVERY 30 SECONDS
+    */
+
+    let lastEventDate =
+        new Date().toDateString();
 
 
     setInterval(
         function () {
 
-            const today =
-                getToday().getTime();
+            const currentDate =
+                new Date().toDateString();
 
 
             if (
-                today !== lastDate
+                currentDate !==
+                lastEventDate
             ) {
 
-                lastDate =
-                    today;
+                lastEventDate =
+                    currentDate;
 
-                buildCampaign();
+
+                renderUpcomingEvent();
+
+                renderUpcomingEventsList();
 
             }
 
         },
         30000
-    );
-
-
-    /* COUNTDOWN */
-
-    setInterval(
-        function () {
-
-            if (!checkCampaign()) {
-                return;
-            }
-
-
-            const countdowns =
-                document.querySelectorAll(
-                    ".independence-countdown"
-                );
-
-
-            const remaining =
-                getRemainingDays();
-
-
-            countdowns.forEach(
-                function (element) {
-
-                    if (remaining > 0) {
-
-                        element.textContent =
-                            "⏳ " +
-                            remaining +
-                            " DAYS REMAINING UNTIL INDEPENDENCE DAY";
-
-                    } else {
-
-                        element.textContent =
-                            "🇵🇰 TODAY IS INDEPENDENCE DAY! 🇵🇰";
-
-                    }
-
-                }
-            );
-
-        },
-        60000
     );
 
 });
@@ -1911,10 +1988,6 @@ document.addEventListener("DOMContentLoaded", function () {
             volumeSlider.value || 1
         );
 
-
-    /*
-       Current Listen2MyRadio stream
-    */
 
     const streamURL =
         "https://uk15freenew.listen2myradio.com/live.mp3?typeportmount=s1_28857_stream_747516428";
