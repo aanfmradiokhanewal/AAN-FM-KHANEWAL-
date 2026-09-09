@@ -16,22 +16,35 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 
 <body>
 
-<!-- LOADER -->
+<!-- =====================================================
+     LOADER
+===================================================== -->
+
 <div id="loader">
+
     <div class="loader-content">
+
         <div class="loader-radio">📻</div>
+
         <h2>AAN FM 91.60</h2>
+
         <p>Har Dil Ki Awaaz</p>
+
     </div>
+
 </div>
 
 
-<!-- DATE & CLOCK AREA -->
+<!-- =====================================================
+     DATE & CLOCK AREA
+===================================================== -->
+
 <section class="time-section">
 
     <div class="clock-wrapper">
 
         <!-- ANALOG CLOCK -->
+
         <div class="analog-clock">
 
             <div class="clock-number n12">12</div>
@@ -40,7 +53,9 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
             <div class="clock-number n9">9</div>
 
             <div class="clock-hand hour-hand" id="hourHand"></div>
+
             <div class="clock-hand minute-hand" id="minuteHand"></div>
+
             <div class="clock-hand second-hand" id="secondHand"></div>
 
             <div class="clock-center"></div>
@@ -49,6 +64,7 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 
 
         <!-- DIGITAL CLOCK -->
+
         <div class="digital-area">
 
             <div class="digital-clock" id="digitalClock">
@@ -72,7 +88,10 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 </section>
 
 
-<!-- HEADER -->
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
 <header>
 
     <div class="logo-area">
@@ -104,143 +123,152 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 
 
 <!-- =====================================================
-<!-- ================================
      UPCOMING EVENTS PAKISTAN
-================================= -->
+===================================================== -->
+
 <section class="upcoming-events-section" id="upcomingEvents">
+
     <div class="events-container">
 
         <div class="events-heading">
-            <span class="events-badge">🇵🇰 PAKISTAN</span>
-            <h2>Upcoming Events</h2>
-            <p>پاکستان کے اہم قومی، سرکاری اور خصوصی دن</p>
+
+            <span class="events-badge">
+                🇵🇰 PAKISTAN
+            </span>
+
+            <h2>
+                Upcoming Events
+            </h2>
+
+            <p>
+                پاکستان کے اہم قومی، سرکاری اور خصوصی دن
+            </p>
+
         </div>
+
+
+        <!-- MAIN UPCOMING EVENT -->
 
         <div class="upcoming-event-card" id="upcomingEventCard">
 
-            <div class="event-icon" id="upcomingEventIcon">🇵🇰</div>
+            <div class="event-icon" id="upcomingEventIcon">
+                🇵🇰
+            </div>
+
 
             <div class="event-info">
-                <span class="event-category" id="upcomingEventCategory">
+
+                <span
+                    class="event-category"
+                    id="upcomingEventCategory">
+
                     UPCOMING EVENT
+
                 </span>
+
 
                 <h3 id="upcomingEventTitle">
                     Loading...
                 </h3>
 
+
                 <p id="upcomingEventDescription">
                     پاکستان کا اگلا اہم دن
                 </p>
 
-                <div class="event-date" id="upcomingEventDate">
+
+                <div
+                    class="event-date"
+                    id="upcomingEventDate">
+
                     --
+
                 </div>
 
-                <div class="event-countdown" id="upcomingEventCountdown">
+
+                <div
+                    class="event-countdown"
+                    id="upcomingEventCountdown">
+
                     --
+
                 </div>
+
             </div>
 
         </div>
 
-        <div class="events-list" id="upcomingEventsList"></div>
+
+        <!-- UPCOMING EVENTS LIST -->
+
+        <div
+            class="events-list"
+            id="upcomingEventsList">
+
+        </div>
 
     </div>
+
 </section>
+
+
 <!-- =====================================================
-     AAN FM 91.60 KHANEWAL
      LIVE RADIO PLAYER
 ===================================================== -->
 
-<div class="live-player">
+<section id="live">
 
-    <div class="live-header">
-        <span class="live-dot"></span>
-        <span class="live-text">LIVE ON AIR</span>
+    <div class="live-player">
+
+        <div class="live-header">
+
+            <span class="live-dot"></span>
+
+            <span class="live-text">
+                LIVE ON AIR
+            </span>
+
+        </div>
+
+
+        <button id="playButton">
+            ▶ Listen Live
+        </button>
+
+
+        <input
+            type="range"
+            id="volumeSlider"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1">
+
+
+        <div id="playerStatus">
+            Ready to Play
+        </div>
+
     </div>
 
-    <button id="playButton">▶ Listen Live</button>
+</section>
 
-    <input
-        type="range"
-        id="volumeSlider"
-        min="0"
-        max="1"
-        step="0.01"
-        value="1">
 
-    <div id="playerStatus">
-        Ready to Play
-    </div>
+<!-- =====================================================
+     FPC CALENDAR
+===================================================== -->
 
-</div>
+<section
+    class="live-calendar"
+    id="programCalendar">
 
-<script>
-
-const radioPlayer = new Audio(
-    "https://uk15freenew.listen2myradio.com/live.mp3?typeportmount=s1_28857_stream_747516428"
-);
-
-radioPlayer.preload = "none";
-radioPlayer.volume = 1;
-
-const playButton = document.getElementById("playButton");
-const volumeSlider = document.getElementById("volumeSlider");
-const playerStatus = document.getElementById("playerStatus");
-
-playButton.addEventListener("click", function () {
-
-    if (radioPlayer.paused) {
-
-        playerStatus.textContent = "Connecting to AAN FM...";
-
-        radioPlayer.play()
-            .then(function () {
-
-                playButton.textContent = "⏸ Stop Live";
-                playerStatus.textContent =
-                    "🔴 LIVE — AAN FM 91.60 Khanewal";
-
-            })
-            .catch(function () {
-
-                playerStatus.textContent =
-                    "⚠️ Stream unavailable";
-
-            });
-
-    } else {
-
-        radioPlayer.pause();
-
-        playButton.textContent = "▶ Listen Live";
-        playerStatus.textContent = "Ready to Play";
-
-    }
-
-});
-
-volumeSlider.addEventListener("input", function () {
-
-    radioPlayer.volume = this.value;
-
-});
-
-radioPlayer.addEventListener("error", function () {
-
-    playerStatus.textContent = "⚠️ Stream unavailable";
-
-});
-
-</script>
-    
-<!-- FPC CALENDAR -->
-<section class="live-calendar" id="programCalendar">
 
     <div class="calendar-header">
 
-        <button id="prevMonth">‹</button>
+        <button id="prevMonth">
+            ‹
+        </button>
+
 
         <div>
 
@@ -248,35 +276,52 @@ radioPlayer.addEventListener("error", function () {
                 August 2026
             </h2>
 
+
             <p id="calendarToday">
                 📻 FPC Program Schedule
             </p>
 
         </div>
 
-        <button id="nextMonth">›</button>
+
+        <button id="nextMonth">
+            ›
+        </button>
 
     </div>
 
 
+    <!-- WEEK DAYS -->
+
     <div class="calendar-weekdays">
 
         <span>Sun</span>
+
         <span>Mon</span>
+
         <span>Tue</span>
+
         <span>Wed</span>
+
         <span>Thu</span>
+
         <span>Fri</span>
+
         <span>Sat</span>
 
     </div>
 
 
+    <!-- CALENDAR DAYS -->
+
     <div
         id="calendarDays"
         class="calendar-days">
+
     </div>
 
+
+    <!-- CALENDAR DATE INFORMATION -->
 
     <div class="calendar-info">
 
@@ -289,11 +334,14 @@ radioPlayer.addEventListener("error", function () {
     </div>
 
 
+    <!-- DAILY PROGRAMS -->
+
     <div class="daily-programs">
 
         <h3 id="selectedDayTitle">
             📻 Select a Date
         </h3>
+
 
         <div id="dailyProgramList"></div>
 
@@ -302,8 +350,14 @@ radioPlayer.addEventListener("error", function () {
 </section>
 
 
-<!-- PROGRAMS -->
-<section id="schedule" class="schedule">
+<!-- =====================================================
+     PROGRAMS
+===================================================== -->
+
+<section
+    id="schedule"
+    class="schedule">
+
 
     <h2>
         Today's Programs
@@ -312,7 +366,9 @@ radioPlayer.addEventListener("error", function () {
 
     <div class="program-card">
 
-        <h3>🌅 Morning Show</h3>
+        <h3>
+            🌅 Morning Show
+        </h3>
 
         <p>
             06:00 AM – 10:00 AM
@@ -323,7 +379,9 @@ radioPlayer.addEventListener("error", function () {
 
     <div class="program-card">
 
-        <h3>🎶 Entertainment Time</h3>
+        <h3>
+            🎶 Entertainment Time
+        </h3>
 
         <p>
             10:00 AM – 02:00 PM
@@ -334,7 +392,9 @@ radioPlayer.addEventListener("error", function () {
 
     <div class="program-card">
 
-        <h3>🎙️ Evening Show</h3>
+        <h3>
+            🎙️ Evening Show
+        </h3>
 
         <p>
             08:00 PM – 10:00 PM
@@ -345,7 +405,9 @@ radioPlayer.addEventListener("error", function () {
 
     <div class="program-card">
 
-        <h3>🌙 Night Transmission</h3>
+        <h3>
+            🌙 Night Transmission
+        </h3>
 
         <p>
             10:00 PM – 12:00 AM
@@ -356,188 +418,417 @@ radioPlayer.addEventListener("error", function () {
 </section>
 
 
-<!-- RJ TEAM -->
-<section id="rj" class="rj-team">
-
-    <h2>
-        <!-- =====================================================
-     AAN FM 91.60 KHANEWAL
-     GALLERY + MEET OUR RJs
+<!-- =====================================================
+     PROGRAM GALLERY
 ===================================================== -->
 
-<section class="aan-section" id="radioGallery">
+<section
+    class="aan-section"
+    id="gallery">
+
 
     <div class="aan-section-heading">
+
         <span>📸</span>
-        <h2>Program Gallery</h2>
-        <p>AAN FM 91.60 Khanewal — Har Dil Ki Awaaz</p>
+
+        <h2>
+            Program Gallery
+        </h2>
+
+        <p>
+            AAN FM 91.60 Khanewal — Har Dil Ki Awaaz
+        </p>
+
     </div>
+
 
     <div class="aan-gallery-grid">
 
+
         <!-- RJ Nazi Naaz -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-nazi-naaz.jpg"
-                 alt="RJ Nazi Naaz - AAN FM 91.60 Khanewal"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-nazi-naaz.jpg"
+                alt="RJ Nazi Naaz - AAN FM 91.60 Khanewal"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Love Beats With</h3>
-                <p>🎙️ RJ Nazi Naaz</p>
-                <span>10:00 PM – 12:00 AM</span>
+
+                <h3>
+                    Love Beats With
+                </h3>
+
+                <p>
+                    🎙️ RJ Nazi Naaz
+                </p>
+
+                <span>
+                    10:00 PM – 12:00 AM
+                </span>
+
             </div>
+
         </div>
 
-        <!-- RJ Maher Akmal Sial - Poster 1 -->
+
+        <!-- RJ Maher Akmal Sial Poster 1 -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-maher-akmal-sial-1.jpg"
-                 alt="RJ Maher Akmal Sial"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-maher-akmal-sial-1.jpg"
+                alt="RJ Maher Akmal Sial"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Maher Diyan Gallan</h3>
-                <p>🎙️ RJ Maher Akmal Sial</p>
-                <span>02:00 PM – 04:00 PM</span>
+
+                <h3>
+                    Maher Diyan Gallan
+                </h3>
+
+                <p>
+                    🎙️ RJ Maher Akmal Sial
+                </p>
+
+                <span>
+                    02:00 PM – 04:00 PM
+                </span>
+
             </div>
+
         </div>
 
-        <!-- RJ Maher Akmal Sial - Poster 2 -->
+
+        <!-- RJ Maher Akmal Sial Poster 2 -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-maher-akmal-sial-2.jpg"
-                 alt="RJ Maher Akmal Sial"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-maher-akmal-sial-2.jpg"
+                alt="RJ Maher Akmal Sial"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Aap Aur Hum</h3>
-                <p>🎙️ RJ Maher Akmal Sial</p>
-                <span>AAN FM 91.60</span>
+
+                <h3>
+                    Aap Aur Hum
+                </h3>
+
+                <p>
+                    🎙️ RJ Maher Akmal Sial
+                </p>
+
+                <span>
+                    AAN FM 91.60
+                </span>
+
             </div>
+
         </div>
 
-        <!-- RJ Maher Akmal Sial - Poster 3 -->
+
+        <!-- RJ Maher Akmal Sial Poster 3 -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-maher-akmal-sial-3.jpg"
-                 alt="RJ Maher Akmal Sial"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-maher-akmal-sial-3.jpg"
+                alt="RJ Maher Akmal Sial"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>RJ Maher Akmal Sial</h3>
-                <p>🎙️ AAN FM 91.60 Khanewal</p>
+
+                <h3>
+                    RJ Maher Akmal Sial
+                </h3>
+
+                <p>
+                    🎙️ AAN FM 91.60 Khanewal
+                </p>
+
             </div>
+
         </div>
+
 
         <!-- RJ Latif Khan Qalandrani -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-latif-khan-qalandrani.jpg"
-                 alt="RJ Latif Khan Qalandrani"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-latif-khan-qalandrani.jpg"
+                alt="RJ Latif Khan Qalandrani"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>RJ Latif Khan Qalandrani</h3>
-                <p>🎙️ AAN FM 91.60 Khanewal</p>
+
+                <h3>
+                    RJ Latif Khan Qalandrani
+                </h3>
+
+                <p>
+                    🎙️ AAN FM 91.60 Khanewal
+                </p>
+
             </div>
+
         </div>
+
 
         <!-- RJ GN Khan -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-gn-khan.jpg"
-                 alt="RJ GN Khan"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-gn-khan.jpg"
+                alt="RJ GN Khan"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>RJ GN Khan</h3>
-                <p>🎙️ AAN FM 91.60 Khanewal</p>
+
+                <h3>
+                    RJ GN Khan
+                </h3>
+
+                <p>
+                    🎙️ AAN FM 91.60 Khanewal
+                </p>
+
             </div>
+
         </div>
+
 
         <!-- RJ Muskaan -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-muskaan.jpg"
-                 alt="RJ Muskaan"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-muskaan.jpg"
+                alt="RJ Muskaan"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>RJ Muskaan</h3>
-                <p>🎙️ AAN FM 91.60 Khanewal</p>
+
+                <h3>
+                    RJ Muskaan
+                </h3>
+
+                <p>
+                    🎙️ AAN FM 91.60 Khanewal
+                </p>
+
             </div>
+
         </div>
+
 
         <!-- RJ Abdul Razaq Zahid -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-abdul-razaq-zahid.jpg"
-                 alt="RJ Abdul Razaq Zahid"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-abdul-razaq-zahid.jpg"
+                alt="RJ Abdul Razaq Zahid"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>RJ Abdul Razaq Zahid</h3>
-                <p>🎙️ AAN FM 91.60 Khanewal</p>
+
+                <h3>
+                    RJ Abdul Razaq Zahid
+                </h3>
+
+                <p>
+                    🎙️ AAN FM 91.60 Khanewal
+                </p>
+
             </div>
+
         </div>
+
 
         <!-- RJ Bilal Shaheen -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-bilal-shaheen.jpg"
-                 alt="RJ Bilal Shaheen"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-bilal-shaheen.jpg"
+                alt="RJ Bilal Shaheen"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>RJ Bilal Shaheen</h3>
-                <p>🎙️ AAN FM 91.60 Khanewal</p>
+
+                <h3>
+                    RJ Bilal Shaheen
+                </h3>
+
+                <p>
+                    🎙️ AAN FM 91.60 Khanewal
+                </p>
+
             </div>
+
         </div>
+
 
         <!-- RJ Khasta Gull -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-khasta-gull.jpg"
-                 alt="RJ Khasta Gull"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-khasta-gull.jpg"
+                alt="RJ Khasta Gull"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Gull Di Mehfil</h3>
-                <p>🎙️ RJ Khasta Gull</p>
-                <span>04:00 PM – 06:00 PM</span>
+
+                <h3>
+                    Gull Di Mehfil
+                </h3>
+
+                <p>
+                    🎙️ RJ Khasta Gull
+                </p>
+
+                <span>
+                    04:00 PM – 06:00 PM
+                </span>
+
             </div>
+
         </div>
+
 
         <!-- RJ Waseem Sajjad -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-waseem-sajjad.jpg"
-                 alt="RJ Waseem Sajjad"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-waseem-sajjad.jpg"
+                alt="RJ Waseem Sajjad"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Zindagi Kay Rang</h3>
-                <p>🎙️ RJ Waseem Sajjad</p>
-                <span>04:00 PM – 06:00 PM</span>
+
+                <h3>
+                    Zindagi Kay Rang
+                </h3>
+
+                <p>
+                    🎙️ RJ Waseem Sajjad
+                </p>
+
+                <span>
+                    04:00 PM – 06:00 PM
+                </span>
+
             </div>
+
         </div>
+
 
         <!-- RJ Maher Hafeez -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-maher-hafeez.jpg"
-                 alt="RJ Maher Hafeez"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-maher-hafeez.jpg"
+                alt="RJ Maher Hafeez"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Mix Music</h3>
-                <p>🎙️ RJ Maher Hafeez</p>
-                <span>06:00 PM – 08:00 PM</span>
+
+                <h3>
+                    Mix Music
+                </h3>
+
+                <p>
+                    🎙️ RJ Maher Hafeez
+                </p>
+
+                <span>
+                    06:00 PM – 08:00 PM
+                </span>
+
             </div>
+
         </div>
+
 
         <!-- RJ Tahir Warsi -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-tahir-warsi.jpg"
-                 alt="RJ Tahir Warsi"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-tahir-warsi.jpg"
+                alt="RJ Tahir Warsi"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Shab-e-Ghazal</h3>
-                <p>🎙️ RJ Tahir Warsi</p>
-                <span>10:00 PM – 12:00 AM</span>
+
+                <h3>
+                    Shab-e-Ghazal
+                </h3>
+
+                <p>
+                    🎙️ RJ Tahir Warsi
+                </p>
+
+                <span>
+                    10:00 PM – 12:00 AM
+                </span>
+
             </div>
+
         </div>
+
 
         <!-- Saif ur Rehman Hashmi -->
+
         <div class="aan-gallery-card">
-            <img src="images/rj-saif-ur-rehman-hashmi.jpg"
-                 alt="Saif ur Rehman Hashmi"
-                 onclick="openPoster(this.src)">
+
+            <img
+                src="images/rj-saif-ur-rehman-hashmi.jpg"
+                alt="Saif ur Rehman Hashmi"
+                onclick="openPoster(this.src)">
+
+
             <div class="aan-gallery-info">
-                <h3>Shabistan</h3>
-                <p>🎙️ Saif ur Rehman Hashmi</p>
-                <span>10:00 PM – 12:00 AM</span>
+
+                <h3>
+                    Shabistan
+                </h3>
+
+                <p>
+                    🎙️ Saif ur Rehman Hashmi
+                </p>
+
+                <span>
+                    10:00 PM – 12:00 AM
+                </span>
+
             </div>
+
         </div>
 
+
     </div>
+
 </section>
 
 
@@ -545,110 +836,307 @@ radioPlayer.addEventListener("error", function () {
      MEET OUR RJs
 ===================================================== -->
 
-<section class="aan-section aan-rj-section" id="meetOurRJs">
+<section
+    class="aan-section aan-rj-section"
+    id="rj">
+
 
     <div class="aan-section-heading">
+
         <span>🎙️</span>
-        <h2>Meet Our RJs</h2>
-        <p>Meet the voices of AAN FM 91.60 Khanewal</p>
+
+        <h2>
+            Meet Our RJs
+        </h2>
+
+        <p>
+            Meet the voices of AAN FM 91.60 Khanewal
+        </p>
+
     </div>
+
 
     <div class="aan-rj-grid">
 
-        <div class="aan-rj-card">
-            <img src="images/rj-nazi-naaz.jpg" alt="RJ Nazi Naaz">
-            <h3>RJ Nazi Naaz</h3>
-            <p>Love Beats With</p>
-            <button onclick="showRJ('nazi')">View Profile</button>
-        </div>
+
+        <!-- RJ Nazi Naaz -->
 
         <div class="aan-rj-card">
-            <img src="images/rj-maher-akmal-sial-1.jpg"
-                 alt="RJ Maher Akmal Sial">
-            <h3>RJ Maher Akmal Sial</h3>
-            <p>Maher Diyan Gallan • Aap Aur Hum</p>
-            <button onclick="showRJ('maher-akmal')">View Profile</button>
+
+            <img
+                src="images/rj-nazi-naaz.jpg"
+                alt="RJ Nazi Naaz">
+
+            <h3>
+                RJ Nazi Naaz
+            </h3>
+
+            <p>
+                Love Beats With
+            </p>
+
+            <button onclick="showRJ('nazi')">
+                View Profile
+            </button>
+
         </div>
 
-        <div class="aan-rj-card">
-            <img src="images/rj-latif-khan-qalandrani.jpg"
-                 alt="RJ Latif Khan Qalandrani">
-            <h3>RJ Latif Khan Qalandrani</h3>
-            <p>Multiple Programs</p>
-            <button onclick="showRJ('latif')">View Profile</button>
-        </div>
+
+        <!-- RJ Maher Akmal Sial -->
 
         <div class="aan-rj-card">
-            <img src="images/rj-gn-khan.jpg" alt="RJ GN Khan">
-            <h3>RJ GN Khan</h3>
-            <p>AAN FM 91.60 Khanewal</p>
-            <button onclick="showRJ('gn')">View Profile</button>
+
+            <img
+                src="images/rj-maher-akmal-sial-1.jpg"
+                alt="RJ Maher Akmal Sial">
+
+            <h3>
+                RJ Maher Akmal Sial
+            </h3>
+
+            <p>
+                Maher Diyan Gallan • Aap Aur Hum
+            </p>
+
+            <button onclick="showRJ('maher-akmal')">
+                View Profile
+            </button>
+
         </div>
 
-        <div class="aan-rj-card">
-            <img src="images/rj-muskaan.jpg" alt="RJ Muskaan">
-            <h3>RJ Muskaan</h3>
-            <p>Pothwar Ne Rang</p>
-            <button onclick="showRJ('muskaan')">View Profile</button>
-        </div>
+
+        <!-- RJ Latif Khan Qalandrani -->
 
         <div class="aan-rj-card">
-            <img src="images/rj-abdul-razaq-zahid.jpg"
-                 alt="RJ Abdul Razaq Zahid">
-            <h3>RJ Abdul Razaq Zahid</h3>
-            <p>Ravi Day Rang</p>
-            <button onclick="showRJ('abdul')">View Profile</button>
+
+            <img
+                src="images/rj-latif-khan-qalandrani.jpg"
+                alt="RJ Latif Khan Qalandrani">
+
+            <h3>
+                RJ Latif Khan Qalandrani
+            </h3>
+
+            <p>
+                Multiple Programs
+            </p>
+
+            <button onclick="showRJ('latif')">
+                View Profile
+            </button>
+
         </div>
 
-        <div class="aan-rj-card">
-            <img src="images/rj-bilal-shaheen.jpg"
-                 alt="RJ Bilal Shaheen">
-            <h3>RJ Bilal Shaheen</h3>
-            <p>AAN FM 91.60 Khanewal</p>
-            <button onclick="showRJ('bilal')">View Profile</button>
-        </div>
+
+        <!-- RJ GN Khan -->
 
         <div class="aan-rj-card">
-            <img src="images/rj-khasta-gull.jpg"
-                 alt="RJ Khasta Gull">
-            <h3>RJ Khasta Gull</h3>
-            <p>Gull Di Mehfil</p>
-            <button onclick="showRJ('khasta')">View Profile</button>
+
+            <img
+                src="images/rj-gn-khan.jpg"
+                alt="RJ GN Khan">
+
+            <h3>
+                RJ GN Khan
+            </h3>
+
+            <p>
+                AAN FM 91.60 Khanewal
+            </p>
+
+            <button onclick="showRJ('gn')">
+                View Profile
+            </button>
+
         </div>
 
-        <div class="aan-rj-card">
-            <img src="images/rj-waseem-sajjad.jpg"
-                 alt="RJ Waseem Sajjad">
-            <h3>RJ Waseem Sajjad</h3>
-            <p>Zindagi Kay Rang</p>
-            <button onclick="showRJ('waseem')">View Profile</button>
-        </div>
+
+        <!-- RJ Muskaan -->
 
         <div class="aan-rj-card">
-            <img src="images/rj-maher-hafeez.jpg"
-                 alt="RJ Maher Hafeez">
-            <h3>RJ Maher Hafeez</h3>
-            <p>Mix Music</p>
-            <button onclick="showRJ('hafeez')">View Profile</button>
+
+            <img
+                src="images/rj-muskaan.jpg"
+                alt="RJ Muskaan">
+
+            <h3>
+                RJ Muskaan
+            </h3>
+
+            <p>
+                Pothwar Ne Rang
+            </p>
+
+            <button onclick="showRJ('muskaan')">
+                View Profile
+            </button>
+
         </div>
 
-        <div class="aan-rj-card">
-            <img src="images/rj-tahir-warsi.jpg"
-                 alt="RJ Tahir Warsi">
-            <h3>RJ Tahir Warsi</h3>
-            <p>Shab-e-Ghazal</p>
-            <button onclick="showRJ('tahir')">View Profile</button>
-        </div>
+
+        <!-- RJ Abdul Razaq Zahid -->
 
         <div class="aan-rj-card">
-            <img src="images/rj-saif-ur-rehman-hashmi.jpg"
-                 alt="Saif ur Rehman Hashmi">
-            <h3>Saif ur Rehman Hashmi</h3>
-            <p>Shabistan</p>
-            <button onclick="showRJ('saif')">View Profile</button>
+
+            <img
+                src="images/rj-abdul-razaq-zahid.jpg"
+                alt="RJ Abdul Razaq Zahid">
+
+            <h3>
+                RJ Abdul Razaq Zahid
+            </h3>
+
+            <p>
+                Ravi Day Rang
+            </p>
+
+            <button onclick="showRJ('abdul')">
+                View Profile
+            </button>
+
         </div>
+
+
+        <!-- RJ Bilal Shaheen -->
+
+        <div class="aan-rj-card">
+
+            <img
+                src="images/rj-bilal-shaheen.jpg"
+                alt="RJ Bilal Shaheen">
+
+            <h3>
+                RJ Bilal Shaheen
+            </h3>
+
+            <p>
+                AAN FM 91.60 Khanewal
+            </p>
+
+            <button onclick="showRJ('bilal')">
+                View Profile
+            </button>
+
+        </div>
+
+
+        <!-- RJ Khasta Gull -->
+
+        <div class="aan-rj-card">
+
+            <img
+                src="images/rj-khasta-gull.jpg"
+                alt="RJ Khasta Gull">
+
+            <h3>
+                RJ Khasta Gull
+            </h3>
+
+            <p>
+                Gull Di Mehfil
+            </p>
+
+            <button onclick="showRJ('khasta')">
+                View Profile
+            </button>
+
+        </div>
+
+
+        <!-- RJ Waseem Sajjad -->
+
+        <div class="aan-rj-card">
+
+            <img
+                src="images/rj-waseem-sajjad.jpg"
+                alt="RJ Waseem Sajjad">
+
+            <h3>
+                RJ Waseem Sajjad
+            </h3>
+
+            <p>
+                Zindagi Kay Rang
+            </p>
+
+            <button onclick="showRJ('waseem')">
+                View Profile
+            </button>
+
+        </div>
+
+
+        <!-- RJ Maher Hafeez -->
+
+        <div class="aan-rj-card">
+
+            <img
+                src="images/rj-maher-hafeez.jpg"
+                alt="RJ Maher Hafeez">
+
+            <h3>
+                RJ Maher Hafeez
+            </h3>
+
+            <p>
+                Mix Music
+            </p>
+
+            <button onclick="showRJ('hafeez')">
+                View Profile
+            </button>
+
+        </div>
+
+
+        <!-- RJ Tahir Warsi -->
+
+        <div class="aan-rj-card">
+
+            <img
+                src="images/rj-tahir-warsi.jpg"
+                alt="RJ Tahir Warsi">
+
+            <h3>
+                RJ Tahir Warsi
+            </h3>
+
+            <p>
+                Shab-e-Ghazal
+            </p>
+
+            <button onclick="showRJ('tahir')">
+                View Profile
+            </button>
+
+        </div>
+
+
+        <!-- Saif ur Rehman Hashmi -->
+
+        <div class="aan-rj-card">
+
+            <img
+                src="images/rj-saif-ur-rehman-hashmi.jpg"
+                alt="Saif ur Rehman Hashmi">
+
+            <h3>
+                Saif ur Rehman Hashmi
+            </h3>
+
+            <p>
+                Shabistan
+            </p>
+
+            <button onclick="showRJ('saif')">
+                View Profile
+            </button>
+
+        </div>
+
 
     </div>
+
 </section>
 
 
@@ -656,15 +1144,25 @@ radioPlayer.addEventListener("error", function () {
      POSTER LIGHTBOX
 ===================================================== -->
 
-<div id="posterLightbox" class="aan-lightbox"
-     onclick="closePoster()">
+<div
+    id="posterLightbox"
+    class="aan-lightbox"
+    onclick="closePoster()">
 
-    <button class="aan-lightbox-close"
-            onclick="closePoster()">×</button>
 
-    <img id="posterPreview"
-         src=""
-         alt="AAN FM Program Poster">
+    <button
+        class="aan-lightbox-close"
+        onclick="closePoster()">
+
+        ×
+
+    </button>
+
+
+    <img
+        id="posterPreview"
+        src=""
+        alt="AAN FM Program Poster">
 
 </div>
 
@@ -673,29 +1171,51 @@ radioPlayer.addEventListener("error", function () {
      RJ PROFILE MODAL
 ===================================================== -->
 
-<div id="rjModal" class="aan-rj-modal">
+<div
+    id="rjModal"
+    class="aan-rj-modal">
+
 
     <div class="aan-rj-modal-box">
 
-        <button class="aan-modal-close"
-                onclick="closeRJ()">×</button>
 
-        <img id="rjModalImage" src="" alt="RJ">
+        <button
+            class="aan-modal-close"
+            onclick="closeRJ()">
+
+            ×
+
+        </button>
+
+
+        <img
+            id="rjModalImage"
+            src=""
+            alt="RJ">
+
 
         <h2 id="rjModalName"></h2>
 
+
         <div id="rjModalPrograms"></div>
 
+
         <p id="rjModalBio"></p>
+
 
     </div>
 
 </div>
 
 
+<!-- =====================================================
+     CONTACT
+===================================================== -->
 
-<!-- CONTACT -->
-<section id="contact" class="contact">
+<section
+    id="contact"
+    class="contact">
+
 
     <h2>
         📞 Contact Us
@@ -751,6 +1271,7 @@ radioPlayer.addEventListener("error", function () {
 
     <div class="social">
 
+
         <a
             href="https://www.facebook.com/bolofm143"
             target="_blank"
@@ -770,12 +1291,16 @@ radioPlayer.addEventListener("error", function () {
 
         </a>
 
+
     </div>
 
 </section>
 
 
-<!-- FOOTER -->
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
 <footer>
 
     <p>
@@ -789,7 +1314,10 @@ radioPlayer.addEventListener("error", function () {
 </footer>
 
 
-<!-- FLOATING WHATSAPP -->
+<!-- =====================================================
+     FLOATING WHATSAPP
+===================================================== -->
+
 <a
     href="https://wa.me/923111177102"
     class="whatsapp"
@@ -801,19 +1329,19 @@ radioPlayer.addEventListener("error", function () {
 </a>
 
 
-<!-- BACK TO TOP -->
+<!-- =====================================================
+     BACK TO TOP
+===================================================== -->
+
 <button id="topBtn">
     ⬆
 </button>
 
 
-<!-- BACK TO TOP -->
-<button id="topBtn">
-    ⬆
-</button>
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
 
-
-<!-- JAVASCRIPT -->
 <script src="script.js"></script>
 
 </body>
