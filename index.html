@@ -10,8 +10,23 @@
 <meta name="description"
 content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261201-2">
 
+<style>
+body header{display:flex!important;justify-content:space-between;align-items:center;text-align:left!important;gap:20px;flex-wrap:wrap;background:#10151c!important}
+body header nav{margin:0!important} .brand-frequency{color:#f04459} body header .logo-area p{font-size:11px!important;letter-spacing:2px;color:#b5becb}
+body #live.broadcast-hero{padding:0!important;background:linear-gradient(90deg,#0b111bea 15%,#101723d9 65%,#101723b0),url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1800&q=85') center/cover!important;min-height:490px}
+.broadcast-inner{max-width:1260px;margin:auto;padding:75px 5%;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:48px}
+.broadcast-kicker{font-size:12px;font-weight:700;letter-spacing:2px;color:#f2a5ae}
+.broadcast-intro h2{font-size:clamp(48px,7vw,92px);line-height:.98;letter-spacing:-.055em;margin:18px 0 24px;color:white}
+.broadcast-intro h2 span{color:#ed344d}.broadcast-intro>p:not(.broadcast-kicker){max-width:500px;color:#cbd3df;font-size:17px}.broadcast-link{display:inline-block;color:white;margin-top:25px;text-decoration:none;border-bottom:1px solid #ed344d;padding-bottom:5px}
+body #live .live-player{background:#171e29!important;border:1px solid #46505e;border-radius:14px;padding:30px!important;box-shadow:0 16px 40px #0004!important;width:100%;max-width:430px}
+body #live .live-player::before{content:none!important}.player-frequency{font-size:60px;font-weight:800;line-height:1;letter-spacing:-3px;color:white}.player-frequency small{font-size:22px;color:#ed344d;letter-spacing:0}.live-player h3{font-size:22px;margin:10px 0 18px}.live-header{margin:14px 0!important}body #live #playButton{width:100%;min-height:50px}body #live #volumeSlider{width:100%;margin:20px 0 8px}
+body .time-section{border-bottom:1px solid #343d49!important;padding:15px 5%!important}body .clock-wrapper{justify-content:space-between!important}body .analog-clock{display:none!important}body .digital-area{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}body .digital-clock{font-size:24px!important}body .clock-status{margin:0!important}
+body .aan-section-heading{text-align:left!important}body .aan-section-heading>span{display:none}body .aan-gallery-card img{height:auto!important;aspect-ratio:4/3;object-fit:cover}body .aan-rj-card img{border-radius:10px!important;width:100%!important;height:210px!important;object-fit:cover}body .aan-rj-card{text-align:left!important;padding:14px!important}body .aan-rj-card button{width:100%}
+.listen-directory{max-width:1200px;margin:40px auto;padding:30px 5%}.listen-directory h2{font-size:32px}.listen-directory p{color:#b5becb}.listen-directory>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.listen-directory a{color:white;text-decoration:none;background:#242b35;border:1px solid #424b58;padding:12px 20px;border-radius:7px}
+@media(max-width:760px){.broadcast-inner{grid-template-columns:1fr;gap:30px;padding:45px 6%}body #live .live-player{max-width:none}body header nav{justify-content:flex-start!important}.broadcast-intro h2{font-size:56px}body .aan-rj-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body .aan-rj-card img{height:160px!important}}
+</style>
 </head>
 
 <body>
@@ -35,11 +50,72 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 </div>
 
 
-<!-- =====================================================
-     DATE & CLOCK AREA
-===================================================== -->
+<header>
 
-<section class="time-section">
+    <div class="logo-area">
+
+        <h1>AAN FM <span class="brand-frequency">91.60</span></h1>
+
+        <p>KHANEWAL · HAR DIL KI AWAAZ</p>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#">Home</a>
+
+        <a href="#live">Listen Live</a>
+
+        <a href="#schedule">Programs</a>
+
+        <a href="#rj">RJ Team</a>
+
+        <a href="#gallery">Gallery</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+</header><section id="live" class="broadcast-hero">
+<div class="broadcast-inner"><div class="broadcast-intro"><p class="broadcast-kicker">KHANEWAL · PUNJAB · PAKISTAN</p><h2>Har Dil<br>Ki Awaaz<span>.</span></h2><p>Music, conversations and the voices of our community. Your local FM station, wherever you are.</p><a class="broadcast-link" href="#programCalendar">Explore our programs →</a></div>
+
+
+    <div class="live-player"><p class="player-frequency">91.60 <small>FM</small></p><h3>AAN FM Khanewal</h3>
+
+        <div class="live-header">
+
+            <span class="live-dot"></span>
+
+            <span class="live-text">
+                LIVE ON AIR
+            </span>
+
+        </div>
+
+
+        <button id="playButton">
+            ▶ Listen Live
+        </button>
+
+
+        <input
+            type="range"
+            id="volumeSlider" aria-label="Volume"
+            min="0"
+            max="1"
+            step="0.01"
+            value="1">
+
+
+        <div id="playerStatus">
+            Ready to Play
+        </div>
+
+    </div>
+
+
+</div></section><section class="time-section">
 
     <div class="clock-wrapper">
 
@@ -85,173 +161,32 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
 
     </div>
 
-</section>
+</section><!-- =====================================================
+     DATE & CLOCK AREA
+===================================================== -->
+
+
 
 
 <!-- =====================================================
      HEADER
 ===================================================== -->
 
-<header>
 
-    <div class="logo-area">
-
-        <h1>📻 AAN FM 91.60 Khanewal</h1>
-
-        <p>Har Dil Ki Awaaz</p>
-
-    </div>
-
-
-    <nav>
-
-        <a href="#">Home</a>
-
-        <a href="#live">🔴 Live</a>
-
-        <a href="#schedule">Programs</a>
-
-        <a href="#rj">RJ Team</a>
-
-        <a href="#gallery">Gallery</a>
-
-        <a href="#contact">Contact</a>
-
-    </nav>
-
-</header>
 
 
 <!-- =====================================================
      UPCOMING EVENTS PAKISTAN
 ===================================================== -->
 
-<section class="upcoming-events-section" id="upcomingEvents">
 
-    <div class="events-container">
-
-        <div class="events-heading">
-
-            <span class="events-badge">
-                🇵🇰 PAKISTAN
-            </span>
-
-            <h2>
-                Upcoming Events
-            </h2>
-
-            <p>
-                پاکستان کے اہم قومی، سرکاری اور خصوصی دن
-            </p>
-
-        </div>
-
-
-        <!-- MAIN UPCOMING EVENT -->
-
-        <div class="upcoming-event-card" id="upcomingEventCard">
-
-            <div class="event-icon" id="upcomingEventIcon">
-                🇵🇰
-            </div>
-
-
-            <div class="event-info">
-
-                <span
-                    class="event-category"
-                    id="upcomingEventCategory">
-
-                    UPCOMING EVENT
-
-                </span>
-
-
-                <h3 id="upcomingEventTitle">
-                    Loading...
-                </h3>
-
-
-                <p id="upcomingEventDescription">
-                    پاکستان کا اگلا اہم دن
-                </p>
-
-
-                <div
-                    class="event-date"
-                    id="upcomingEventDate">
-
-                    --
-
-                </div>
-
-
-                <div
-                    class="event-countdown"
-                    id="upcomingEventCountdown">
-
-                    --
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- UPCOMING EVENTS LIST -->
-
-        <div
-            class="events-list"
-            id="upcomingEventsList">
-
-        </div>
-
-    </div>
-
-</section>
 
 
 <!-- =====================================================
      LIVE RADIO PLAYER
 ===================================================== -->
 
-<section id="live">
 
-    <div class="live-player">
-
-        <div class="live-header">
-
-            <span class="live-dot"></span>
-
-            <span class="live-text">
-                LIVE ON AIR
-            </span>
-
-        </div>
-
-
-        <button id="playButton">
-            ▶ Listen Live
-        </button>
-
-
-        <input
-            type="range"
-            id="volumeSlider"
-            min="0"
-            max="1"
-            step="0.01"
-            value="1">
-
-
-        <div id="playerStatus">
-            Ready to Play
-        </div>
-
-    </div>
-
-</section>
 
 
 <!-- =====================================================
@@ -1212,8 +1147,90 @@ content="Listen Live AAN FM 91.60 Khanewal - Har Dil Ki Awaaz">
      CONTACT
 ===================================================== -->
 
-<section
-    id="contact"
+<section class="upcoming-events-section" id="upcomingEvents">
+
+    <div class="events-container">
+
+        <div class="events-heading">
+
+            <span class="events-badge">
+                🇵🇰 PAKISTAN
+            </span>
+
+            <h2>
+                Upcoming Events
+            </h2>
+
+            <p>
+                پاکستان کے اہم قومی، سرکاری اور خصوصی دن
+            </p>
+
+        </div>
+
+
+        <!-- MAIN UPCOMING EVENT -->
+
+        <div class="upcoming-event-card" id="upcomingEventCard">
+
+            <div class="event-icon" id="upcomingEventIcon">
+                🇵🇰
+            </div>
+
+
+            <div class="event-info">
+
+                <span
+                    class="event-category"
+                    id="upcomingEventCategory">
+
+                    UPCOMING EVENT
+
+                </span>
+
+
+                <h3 id="upcomingEventTitle">
+                    Loading...
+                </h3>
+
+
+                <p id="upcomingEventDescription">
+                    پاکستان کا اگلا اہم دن
+                </p>
+
+
+                <div
+                    class="event-date"
+                    id="upcomingEventDate">
+
+                    --
+
+                </div>
+
+
+                <div
+                    class="event-countdown"
+                    id="upcomingEventCountdown">
+
+                    --
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- UPCOMING EVENTS LIST -->
+
+        <div
+            class="events-list"
+            id="upcomingEventsList">
+
+        </div>
+
+    </div>
+
+</section><section class="listen-directory"><h2>Listen everywhere</h2><p>Take AAN FM with you.</p><div><a href="https://www.radio.net/s/aanfm916khanewal">radio.net</a><a href="https://akouradio.com/play?id=45425">AkouRadio</a><a href="https://mytuner-radio.com/radio/aan-fm-9160-khanewal-514987/">myTuner</a><a href="https://whatsapp.com/channel/0029VaZ80DAGJP8Q4udpIf0J">WhatsApp Channel</a></div></section><section id="contact"
     class="contact">
 
 
