@@ -280,6 +280,31 @@ refresh();setInterval(refresh,15000);
 
 
         <div id="fusionBackup" style="margin:12px 0 16px;text-align:center"><a href="http://fusion.shoutca.st:8266/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:14px 16px;background:#b91c2c;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Listen Live – Backup Stream</a><p style="font-size:12px;color:#d2d7df;margin:8px 0">If the player below is unavailable, open the original Fusion stream in a new tab (HTTP).</p></div>
+<section id="autoDjPanel" style="margin:16px 0;padding:16px;border:1px solid #667085;border-radius:12px;text-align:center">
+<h3>Auto DJ / Live Radio</h3><p id="autoDjStatus" role="status">Press Start to listen. Live is preferred when available.</p>
+<audio id="autoDjAudio" controls preload="none" style="width:100%"></audio>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" id="autoDjStart">Start Auto DJ / Live</button><button type="button" id="autoDjNext">Next Song</button><button type="button" id="autoDjStop">Stop</button></div>
+<p style="font-size:12px">Automatic switching uses the RCAST HTTPS stream when reachable. Original Fusion backup remains above.</p>
+</section>
+<script>
+(function(){
+const songs=["Aya Lariye  Jawani Phir Nahi Ani 2  Shuja Haider  Aima Baig  Naeem Abaas Rufi  ARY Films.mp3","Balley Balley Video Song  BIN ROYE 2015  Mahira Khan, Humayun Saeed, Armeena Rana Khan.mp3","Billo Hai (Full Song)  Sahara feat Manj Musik & Nindy Kaur  Parchi 2018.mp3","Boohey Barian Hadiqa Kiani.mp3","Chan Ve_ Teefa In Trouble Moive  Video Song  Ali Zafar  Aima Baig  Maya Ali  Faisal Qureshi.mp3","Chhalawa  Chhalawa 2019  Mehwish Hayat  Azfar Rehman  Full Music Video.mp3"];
+const live='https://players.rcast.net/stream/2663482';
+const a=document.getElementById('autoDjAudio'),status=document.getElementById('autoDjStatus');
+let active=false,mode='idle',i=0,probe=null,timeout=null,retry=null,seq=0;
+function clearProbe(){if(probe){probe.oncanplay=null;probe.onerror=null;probe.removeAttribute('src');probe.load();probe=null;}clearTimeout(timeout);}
+function play(){a.play().catch(()=>{if(active)status.textContent+=' — press Play if needed';});}
+function song(){if(!active)return;mode='playlist';a.src=songs[i].split('/').map(encodeURIComponent).join('/');status.textContent='AUTO DJ — '+songs[i].replace(/\.mp3$/i,'');play();}
+function next(){i=(i+1)%songs.length;song();}
+function check(){if(!active||mode==='live'||probe)return;const token=seq;probe=new Audio();probe.preload='auto';probe.oncanplay=function(){if(!active||token!==seq)return;clearProbe();mode='live';a.src=live;status.textContent='LIVE — HTTPS stream available';play();};probe.onerror=clearProbe;timeout=setTimeout(clearProbe,8000);probe.src=live;probe.load();}
+a.addEventListener('ended',()=>{if(active){if(mode==='live')song();else next();}});
+a.addEventListener('error',()=>{if(!active)return;if(mode==='live')song();else{status.textContent='Playlist audio unavailable — try Next Song';}});
+a.addEventListener('stalled',()=>{if(active&&mode==='live'){const token=seq;setTimeout(()=>{if(active&&mode==='live'&&token===seq&&a.readyState<3)song();},10000);}});
+document.getElementById('autoDjStart').onclick=()=>{if(active)return;active=true;seq++;song();check();retry=setInterval(check,30000);};
+document.getElementById('autoDjNext').onclick=()=>{if(active&&mode==='playlist')next();};
+document.getElementById('autoDjStop').onclick=()=>{active=false;seq++;clearInterval(retry);clearProbe();mode='idle';a.pause();a.removeAttribute('src');a.load();status.textContent='Stopped';};
+})();
+</script>
 <!-- RCAST.NET - START EMBEDDED PLAYER -->
 <iframe title="AAN FM live radio - RCAST Luna" width="100%" height="450" src="https://players.rcast.net/luna/2663482" frameborder="0" scrolling="no" allow="autoplay" style="display:block;max-width:100%;border:0;border-radius:10px;"></iframe>
 <div style="overflow:hidden; height:0px; width:0px;"><a href="https://www.rcast.net" title="Internet Radio Hosting">RCAST.NET</a></div>
