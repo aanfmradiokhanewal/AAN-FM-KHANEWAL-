@@ -27,6 +27,13 @@ body .aan-section-heading{text-align:left!important}body .aan-section-heading>sp
 .listen-directory{max-width:1200px;margin:40px auto;padding:30px 5%}.listen-directory h2{font-size:32px}.listen-directory p{color:#b5becb}.listen-directory>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.listen-directory a{color:white;text-decoration:none;background:#242b35;border:1px solid #424b58;padding:12px 20px;border-radius:7px}
 @media(max-width:760px){.broadcast-inner{grid-template-columns:1fr;gap:30px;padding:45px 6%}body #live .live-player{max-width:none}body header nav{justify-content:flex-start!important}.broadcast-intro h2{font-size:56px}body .aan-rj-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body .aan-rj-card img{height:160px!important}}
 </style>
+<style>
+body header .logo-area{display:grid!important;grid-template-columns:76px 1fr;column-gap:15px;align-items:center;text-align:left!important}
+.station-brand-logo{grid-row:1/3;width:76px;height:76px;object-fit:contain;background:white;border-radius:9px;padding:4px}
+body header .logo-area h1,body header .logo-area p{grid-column:2;margin:0!important}
+body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgba(12,18,28,.60) 55%,rgba(12,18,28,.38)),url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1800&q=85') center/cover!important}
+@media(max-width:520px){body header .logo-area{grid-template-columns:58px 1fr;column-gap:10px}.station-brand-logo{width:58px;height:58px}}
+</style>
 </head>
 
 <body>
@@ -52,7 +59,7 @@ body .aan-section-heading{text-align:left!important}body .aan-section-heading>sp
 
 <header>
 
-    <div class="logo-area">
+    <div class="logo-area"><img class="station-brand-logo" src="https://avatars.githubusercontent.com/u/310042517?v=4" alt="AAN FM station logo" width="76" height="76">
 
         <h1>AAN FM <span class="brand-frequency">91.60</span></h1>
 
@@ -115,7 +122,7 @@ body .aan-section-heading{text-align:left!important}body .aan-section-heading>sp
     </div>
 
 
-</div></section><section class="time-section">
+</div><p style="text-align:right;padding:0 5% 10px;color:#d2d7df;font-size:11px">Illustrative studio photograph</p></section><section class="time-section">
 
     <div class="clock-wrapper">
 
