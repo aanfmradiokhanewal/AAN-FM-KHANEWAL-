@@ -2301,3 +2301,31 @@ footer {
     }
 
 }
+
+/* Premium broadcast design */
+body{background:#101217!important;color:#f4f5f7!important;font-family:system-ui,Arial,sans-serif!important}
+body header{background:#191d24!important;border-bottom:1px solid #363c46;box-shadow:none!important;padding:24px 5%!important}
+body nav a{border-radius:6px!important}
+body .time-section,body .upcoming-events-section,body .schedule,body .contact{background:#101217!important}
+body .analog-clock{border:2px solid #68717d!important;box-shadow:none!important}
+body .digital-clock{text-shadow:none!important;font-family:system-ui,sans-serif!important}
+body #live{background:#171b22!important;padding:48px 5%!important}
+body #live .live-player{background:transparent!important;box-shadow:none!important;text-align:left!important;max-width:1150px;margin:auto;padding:24px!important}
+body #live .live-player::before{content:"AAN FM 91.60 Khanewal";display:block;font-size:clamp(30px,5vw,62px);font-weight:800;line-height:1.1;margin-bottom:24px}
+body #playButton{background:#d52640!important;color:white!important;border-radius:8px!important;box-shadow:none!important}
+body #volumeSlider{accent-color:#d52640}
+body .live-dot,body .loader-radio{animation:none!important;box-shadow:none!important}
+body :is(.program-card,.aan-gallery-card,.aan-rj-card,.upcoming-event-card,.event-small-card,.live-calendar,.program-row,.calendar-info){background:#1b2028!important;border:1px solid #353d49!important;border-radius:12px!important;box-shadow:none!important}
+body :is(.program-card,.aan-gallery-card,.aan-rj-card,.upcoming-event-card,.event-small-card):hover{transform:none!important;box-shadow:none!important;border-color:#697583!important}
+body .event-icon{background:#262d36!important;border-radius:12px!important;box-shadow:none!important}
+body .aan-section-heading h2,body .events-heading h2,body .calendar-header h2{color:#f4f5f7!important;letter-spacing:-.025em}
+body .aan-section-heading span{font-size:18px!important}
+body .aan-gallery-info{text-align:left!important}
+body .aan-rj-card img{border:2px solid #414a57!important}
+body .aan-rj-card button,body .calendar-header button{background:#343c48!important;color:white!important;border-radius:8px!important}
+body .calendar-day{border-radius:6px!important}
+body footer{background:#191d24!important;border-top:1px solid #353d49}
+body :is(h1,h2,h3,h4,p,a,span){text-shadow:none!important}
+body :is(a,button,input):focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:600px){body header{padding:20px 15px!important}body #live .live-player{padding:10px!important}body .aan-gallery-grid,body .aan-rj-grid{grid-template-columns:1fr!important}body .aan-gallery-card img{height:auto!important}}
+@media(prefers-reduced-motion:reduce){body *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
