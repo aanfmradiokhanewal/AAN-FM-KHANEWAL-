@@ -34,7 +34,7 @@ body header .logo-area h1,body header .logo-area p{grid-column:2;margin:0!import
 body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgba(12,18,28,.60) 55%,rgba(12,18,28,.38)),url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1800&q=85') center/cover!important}
 @media(max-width:520px){body header .logo-area{grid-template-columns:58px 1fr;column-gap:10px}.station-brand-logo{width:58px;height:58px}}
 </style>
-</head>
+<style>body .time-section{padding:12px 5%!important;background:#191e26!important}body .digital-area{gap:8px 20px!important}body .digital-clock{color:#fff!important;font-size:30px!important}body #live.broadcast-hero{background-color:#151c27!important}body .station-brand-logo{display:block!important;visibility:visible!important}</style></head>
 
 <body>
 
@@ -57,6 +57,53 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 </div>
 
 
+<section class="time-section">
+
+    <div class="clock-wrapper">
+
+        <!-- ANALOG CLOCK -->
+
+        <div class="analog-clock">
+
+            <div class="clock-number n12">12</div>
+            <div class="clock-number n3">3</div>
+            <div class="clock-number n6">6</div>
+            <div class="clock-number n9">9</div>
+
+            <div class="clock-hand hour-hand" id="hourHand"></div>
+
+            <div class="clock-hand minute-hand" id="minuteHand"></div>
+
+            <div class="clock-hand second-hand" id="secondHand"></div>
+
+            <div class="clock-center"></div>
+
+        </div>
+
+
+        <!-- DIGITAL CLOCK -->
+
+        <div class="digital-area">
+
+            <div class="digital-clock" id="digitalClock">
+                00:00:00
+            </div>
+
+            <div class="clock-status">
+                🔴 LIVE TIME — PAKISTAN
+            </div>
+
+            <div class="date-line english-date" id="englishDate"></div>
+
+            <div class="date-line islamic-date" id="islamicDate"></div>
+
+            <div class="date-line desi-date" id="desiDate"></div>
+
+        </div>
+
+    </div>
+
+</section>
 <header>
 
     <div class="logo-area"><img class="station-brand-logo" src="https://avatars.githubusercontent.com/u/310042517?v=4" alt="AAN FM station logo" width="76" height="76">
@@ -122,53 +169,7 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
     </div>
 
 
-</div><p style="text-align:right;padding:0 5% 10px;color:#d2d7df;font-size:11px">Illustrative studio photograph</p></section><section class="time-section">
-
-    <div class="clock-wrapper">
-
-        <!-- ANALOG CLOCK -->
-
-        <div class="analog-clock">
-
-            <div class="clock-number n12">12</div>
-            <div class="clock-number n3">3</div>
-            <div class="clock-number n6">6</div>
-            <div class="clock-number n9">9</div>
-
-            <div class="clock-hand hour-hand" id="hourHand"></div>
-
-            <div class="clock-hand minute-hand" id="minuteHand"></div>
-
-            <div class="clock-hand second-hand" id="secondHand"></div>
-
-            <div class="clock-center"></div>
-
-        </div>
-
-
-        <!-- DIGITAL CLOCK -->
-
-        <div class="digital-area">
-
-            <div class="digital-clock" id="digitalClock">
-                00:00:00
-            </div>
-
-            <div class="clock-status">
-                🔴 LIVE TIME — PAKISTAN
-            </div>
-
-            <div class="date-line english-date" id="englishDate"></div>
-
-            <div class="date-line islamic-date" id="islamicDate"></div>
-
-            <div class="date-line desi-date" id="desiDate"></div>
-
-        </div>
-
-    </div>
-
-</section><!-- =====================================================
+</div><p style="text-align:right;padding:0 5% 10px;color:#d2d7df;font-size:11px">Illustrative studio photograph</p></section><!-- =====================================================
      DATE & CLOCK AREA
 ===================================================== -->
 
