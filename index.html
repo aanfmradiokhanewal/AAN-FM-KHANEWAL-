@@ -307,11 +307,13 @@ document.getElementById('autoDjStop').onclick=()=>{active=false;version++;clearI
 show('Press Start to listen','READY');
 })();
 </script>
-<!-- RCAST.NET - START RESPONSIVE EMBEDDED PLAYER -->
-<iframe width="100%" height="170" src="https://players.rcast.net/responsiveiframe/2663482" title="AAN FM 91.60 RCAST Responsive Live Player" frameborder="0" scrolling="no" allow="autoplay" style="display:block;max-width:100%;border:0;border-radius:10px;"></iframe>
-<div style="overflow:hidden;height:0;width:0"><a href="https://www.rcast.net" title="Internet Radio Hosting">RCAST.NET</a></div>
-<!-- RCAST.NET - END RESPONSIVE EMBEDDED PLAYER -->
-<p style="text-align:center;margin:10px 0"><a href="https://players.rcast.net/luna/2663482" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 16px;border-radius:9px;background:#334155;color:#fff;text-decoration:none">Open Luna Player separately</a></p>
+<!-- AAN FM ORIGINAL RCAST EMBEDS: no slider or hidden panels -->
+<div id="aanRcastPlayers" style="display:block;width:100%;margin:18px 0">
+<section style="display:block;width:100%;margin-bottom:18px"><h3 style="margin:8px 0">Live Radio — Responsive Player</h3><iframe width="100%" height="170" src="https://players.rcast.net/responsiveiframe/2663482" title="AAN FM RCAST Responsive Player" frameborder="0" scrolling="no" allow="autoplay" style="display:block;width:100%;border:0;border-radius:10px"></iframe></section>
+<section style="display:block;width:100%"><h3 style="margin:8px 0">Live Radio — Luna Player</h3><iframe width="100%" height="450" src="https://players.rcast.net/luna/2663482" title="AAN FM RCAST Luna Player" frameborder="0" scrolling="no" allow="autoplay" style="display:block;width:100%;border:0;border-radius:10px"></iframe></section>
+<p style="font-size:12px;color:#d2d7df">Play only one player at a time. If RCAST is unavailable, use the direct Fusion link above.</p><div style="overflow:hidden;height:0;width:0"><a href="https://www.rcast.net" title="Internet Radio Hosting">RCAST.NET</a></div>
+</div>
+<!-- END AAN FM ORIGINAL RCAST EMBEDS -->
 
     </div>
 
