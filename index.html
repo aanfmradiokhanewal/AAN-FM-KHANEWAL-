@@ -135,7 +135,138 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 <div class="broadcast-inner"><div class="broadcast-intro"><p class="broadcast-kicker">KHANEWAL · PUNJAB · PAKISTAN</p><h2>Har Dil<br>Ki Awaaz<span>.</span></h2><p>Music, conversations and the voices of our community. Your local FM station, wherever you are.</p><a class="broadcast-link" href="#programCalendar">Explore our programs →</a></div>
 
 
-    <div class="live-player"><p class="player-frequency">91.60 <small>FM</small></p><h3>AAN FM Khanewal</h3>
+    <div class="live-player"><style>
+#nowOnAir{margin:0 0 22px;padding:18px;border:1px solid #46505e;border-radius:12px;background:#111722;color:#fff;text-align:left;overflow:hidden}
+#nowOnAir .air-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ff6574;font-size:12px;font-weight:800;letter-spacing:1px}
+#nowOnAir .air-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff455d;margin-right:6px;animation:airPulse 1.6s infinite}
+#nowOnAir .air-label{font-size:11px;color:#aeb8c8;margin:15px 0 5px;letter-spacing:1px}
+#nowOnAir .air-show{font-size:24px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+#nowOnAir .air-host{font-size:15px;margin-top:7px;color:#e4e9f1}
+#nowOnAir .air-time{font-size:12px;color:#e4b85d;margin-top:9px}
+#nowOnAir .air-wave{display:flex;gap:3px;align-items:center;height:22px}
+#nowOnAir .air-wave i{display:block;width:3px;height:20px;background:#ed344d;border-radius:3px;animation:airWave 1s ease-in-out infinite alternate}
+#nowOnAir .air-wave i:nth-child(2n){animation-delay:-.4s}#nowOnAir .air-wave i:nth-child(3n){animation-delay:-.7s}
+@keyframes airPulse{50%{opacity:.35}}@keyframes airWave{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#nowOnAir *{animation:none!important}}
+</style>
+<section id="nowOnAir" aria-label="Current scheduled program">
+<div class="air-top"><span><span class="air-dot"></span>NOW ON AIR</span><span class="air-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="air-label">CURRENT SCHEDULED PROGRAM</div><div class="air-show" id="airShow">AAN FM Khanewal</div><div class="air-host" id="airHost">Har Dil Ki Awaaz</div><div class="air-time" id="airTime"></div>
+</section>
+<script>
+(function(){
+    const fpcSchedule = {
+
+        /* SUNDAY */
+
+        0: [
+            ["06:00 AM – 09:00 AM", "RJ Kashi Baloch — Morning Mix Mela"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi — Halla Gulla"],
+            ["12:00 PM – 02:00 PM", "Back To Back"],
+            ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial — Maher Diyan Gallan"],
+            ["04:00 PM – 06:00 PM", "RJ Hussain Raaz — Lashkary"],
+            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez — Mehfil Sajna Di"],
+            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad — Happy Life"],
+            ["10:00 PM – 12:00 AM", "RJ Tahir Warsi — Shabe-Ghazal"]
+        ],
+
+
+        /* MONDAY */
+
+        1: [
+            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "Back To Back"],
+            ["12:00 PM – 02:00 PM", "RJ Maher Akmal Sial — Maher Di Baithak"],
+            ["02:00 PM – 04:00 PM", "Back To Back"],
+            ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad — Zindagi Kay Rang"],
+            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez — Mehfil Sajna Di"],
+            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari — Oye Hoye"],
+            ["10:00 PM – 12:00 AM", "RJ Nazi Naaz — Love Beats With"]
+        ],
+
+
+        /* TUESDAY */
+
+        2: [
+            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "Back To Back"],
+            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad — Apki Pasand"],
+            ["02:00 PM – 04:00 PM", "Back To Back"],
+            ["04:00 PM – 06:00 PM", "RJ Khasta Gull — Gull Di Mehfil"],
+            ["06:00 PM – 08:00 PM", "Back To Back"],
+            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari — Oye Hoye"],
+            ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi — Shabistan"]
+        ],
+
+
+        /* WEDNESDAY */
+
+        3: [
+            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "Back To Back"],
+            ["12:00 PM – 02:00 PM", "RJ Ghulam Nabi — Halla Gulla"],
+            ["02:00 PM – 04:00 PM", "Back To Back"],
+            ["04:00 PM – 06:00 PM", "Back To Back"],
+            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez — Mehfil Sajna Di"],
+            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani — Sukh Sanehry"],
+            ["10:00 PM – 12:00 AM", "RJ Shafqat Bukhari — Raat Baat Karti Hai"]
+        ],
+
+
+        /* THURSDAY */
+
+        4: [
+            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial — Maher Diyan Gallan"],
+            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad — Ap Ki Farmaish"],
+            ["02:00 PM – 04:00 PM", "Back To Back"],
+            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid — Ravi Dy Rang"],
+            ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi"],
+            ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen — Pattan Chana Da"],
+            ["10:00 PM – 12:00 AM", "RJ Shafqat Bukhari — Raat Baat Karti Hai"]
+        ],
+
+
+        /* FRIDAY */
+
+        5: [
+            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "Back To Back"],
+            ["12:00 PM – 02:00 PM", "Back To Back"],
+            ["02:00 PM – 04:00 PM", "Back To Back"],
+            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid — Ravi Dy Rang"],
+            ["06:00 PM – 08:00 PM", "RJ Hussain Raaz — Batin Mulaqatin"],
+            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani — Wasaib De Rang"],
+            ["10:00 PM – 12:00 AM", "RJ Khalid Mirza — Chalo Humjan Hojain"]
+        ],
+
+
+        /* SATURDAY */
+
+        6: [
+            ["06:00 AM – 09:00 AM", "RJ Kashi Baloch — Morning Mix Mela"],
+            ["09:00 AM – 10:00 AM", "Back To Back"],
+            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi — Halla Gulla"],
+            ["12:00 PM – 02:00 PM", "Back To Back"],
+            ["02:00 PM – 04:00 PM", "RJ Muskan Khan — Pothwar Ne Rang"],
+            ["04:00 PM – 06:00 PM", "RJ Tabbasum — Punjab Dy Rang"],
+            ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial — Aap Aur Hum"],
+            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad — Happy Life"],
+            ["10:00 PM – 12:00 AM", "Back To Back"]
+        ]
+
+    };
+function mins(s){const m=s.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);return m?((Number(m[1])%12)+(m[3].toUpperCase()==="PM"?12:0))*60+Number(m[2]):NaN;}
+function refresh(){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);const now=Number(p.hour)*60+Number(p.minute);const slot=(fpcSchedule[day]||[]).find(x=>{const t=x[0].split("–");const a=mins(t[0]),b=mins(t[1]);return now>=a&&now<(b===0?1440:b);});let show="AAN FM Khanewal",host="Har Dil Ki Awaaz",time="Pakistan Standard Time";if(slot){const names=slot[1].split(" — ");if(names.length>1){host="With "+names[0];show=names.slice(1).join(" — ");}else if(/^RJ /i.test(names[0])){host=names[0];show="Radio Program";}else{show=names[0];host="AAN FM 91.60 Khanewal";}time=slot[0]+" · PKT";}document.getElementById("airShow").textContent=show;document.getElementById("airHost").textContent=host;document.getElementById("airTime").textContent=time;}
+refresh();setInterval(refresh,15000);
+})();
+</script><p class="player-frequency">91.60 <small>FM</small></p><h3>AAN FM Khanewal</h3>
 
         <div class="live-header">
 
