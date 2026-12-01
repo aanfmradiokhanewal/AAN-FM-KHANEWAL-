@@ -284,10 +284,10 @@ refresh();setInterval(refresh,15000);
 <h3>AAN FM Smart Player</h3><p id="autoDjStatus" role="status">Press Start to listen</p>
 <audio id="autoDjAudio" controls preload="none" style="width:100%"></audio>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" id="autoDjStart">▶ Start Radio</button><button type="button" id="autoDjNext">Next Song</button><button type="button" id="autoDjStop">Stop</button></div>
-<p style="font-size:12px">Live preferred when HTTPS is reachable. Auto DJ plays otherwise. Direct Fusion backup above.</p></section>
+<p style="font-size:12px">Live preferred when HTTPS is reachable. Auto DJ plays otherwise. If live is not detected, use the direct Fusion link above or try the Luna player below.</p></section>
 <script>
 (function(){
-const songs=["Aya Lariye  Jawani Phir Nahi Ani 2  Shuja Haider  Aima Baig  Naeem Abaas Rufi  ARY Films.mp3","Balley Balley Video Song  BIN ROYE 2015  Mahira Khan, Humayun Saeed, Armeena Rana Khan.mp3","Billo Hai (Full Song)  Sahara feat Manj Musik & Nindy Kaur  Parchi 2018.mp3","Boohey Barian Hadiqa Kiani.mp3","Chan Ve_ Teefa In Trouble Moive  Video Song  Ali Zafar  Aima Baig  Maya Ali  Faisal Qureshi.mp3","Chhalawa  Chhalawa 2019  Mehwish Hayat  Azfar Rehman  Full Music Video.mp3"];
+const songs=["Aya Lariye  Jawani Phir Nahi Ani 2  Shuja Haider  Aima Baig  Naeem Abaas Rufi  ARY Films.mp3","Balley Balley Video Song  BIN ROYE 2015  Mahira Khan, Humayun Saeed, Armeena Rana Khan.mp3","Billo Hai (Full Song)  Sahara feat Manj Musik & Nindy Kaur  Parchi 2018.mp3","Boohey Barian Hadiqa Kiani.mp3","Chan Ve_ Teefa In Trouble Moive  Video Song  Ali Zafar  Aima Baig  Maya Ali  Faisal Qureshi.mp3","Chhalawa  Chhalawa 2019  Mehwish Hayat  Azfar Rehman  Full Music Video.mp3","Chitta Kukkar Banere Te by Mustafa Zahid & Haroon Shahid (Pakistani couples vm).mp3","Coke Studio Season 11 Luddi Hai Jamalo Ali Sethi & Humaira Arshad.mp3","Coke Studio Season 9 Aaya Laariye Meesha Shafi & Naeem Abbas Rufi.mp3","Coke Studio Season 9 Afreen Afreen Rahat Fateh Ali Khan & Momina Mustehsan.mp3","GADDI TU MANGA DE - NADEEM ABBAS LUNEWALA - OFFICIAL VIDEO.mp3","Haaye Dil  Parey Hut Love  Jimmy Khan  Shehryar Munawar  Full Music HD Video.mp3","Komal Rizvi & Qurram Hussain - Desan Da Raja (Sohni Kuri) - Cornetto Pop Rock Season 1.mp3","Rafta Rafta - Official Music Video  Raj Ranjodh  Atif Aslam Ft. Sajal Ali  Tarish Music.mp3","Sab Tu Soniye Fakhir.mp3","Tere Bina Jeena Song Video Bin Roye Movie 2015  Mahira Khan, Humayun Saeed, Rahat Fateh Ali Khan.mp3","Tu Meri jind jan Sohniye.mp3"];
 const live='https://players.rcast.net/stream/2663482';
 const a=document.getElementById('autoDjAudio'),status=document.getElementById('autoDjStatus'),badge=document.querySelector('.live-text');
 let active=false,mode='idle',i=0,probe=null,probeTimer,watch,retry,failures=0,lastTime=0,lastProgress=0,version=0;
@@ -307,6 +307,7 @@ document.getElementById('autoDjStop').onclick=()=>{active=false;version++;clearI
 show('Press Start to listen','READY');
 })();
 </script>
+<details style="margin:12px 0"><summary style="cursor:pointer">Open original Live Radio Player (RCAST Luna)</summary><p style="font-size:12px">Stop Smart Player before playing here to avoid overlapping audio. Requires RCAST service.</p><iframe title="AAN FM live radio - RCAST Luna" width="100%" height="450" src="https://players.rcast.net/luna/2663482" loading="lazy" allow="autoplay" style="display:block;border:0;border-radius:10px;"></iframe><a href="https://www.rcast.net" style="font-size:11px">RCAST.NET</a></details>
 
     </div>
 
