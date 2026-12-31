@@ -1912,7 +1912,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         const streamURL =
-            "https://uk15freenew.listen2myradio.com/live.mp3?typeportmount=s1_28857_stream_747516428";
+            "https://kwlradio-awazradionetwork.radioca.st/stream";
 
 
         let isPlaying =
