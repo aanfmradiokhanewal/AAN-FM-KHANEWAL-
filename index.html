@@ -220,15 +220,21 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
 @keyframes airPulse{50%{opacity:.35}}@keyframes airWave{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(max-width:760px){.program-air-panels{grid-template-columns:1fr;margin:24px auto;gap:14px}.program-air-card{min-height:205px}}
 @media(prefers-reduced-motion:reduce){.program-air-card *{animation:none!important}}
+
+.program-air-main{display:flex;align-items:center;gap:22px;margin-top:18px;min-width:0}
+.program-air-photo{width:clamp(96px,13vw,150px);height:clamp(96px,13vw,150px);flex:0 0 auto;object-fit:cover;object-position:center;border-radius:15px;border:2px solid #ffffff30;background:#fff;box-shadow:0 10px 24px #0005}
+.program-air-copy{min-width:0;flex:1}
+.program-air-copy .program-air-title{margin:0}
+@media(max-width:480px){.program-air-main{gap:14px}.program-air-photo{width:92px;height:110px;border-radius:11px}.program-air-card{padding:20px 17px}}
 </style>
 <div class="program-air-panels" aria-label="AAN FM automatic program information">
 <section id="nowOnAir" class="program-air-card current" aria-label="Current scheduled program">
 <div class="program-air-top"><span><span class="program-air-dot"></span>NOW ON AIR</span><span class="program-air-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="program-air-kicker">YOU ARE LISTENING TO</div><h2 class="program-air-title" id="airShow">AAN FM Khanewal</h2><div class="program-air-host" id="airHost">Har Dil Ki Awaaz</div><div class="program-air-time" id="airTime">Pakistan Standard Time</div><div class="program-air-foot">AAN FM 91.60 KHANEWAL · HAR DIL KI AWAAZ</div>
+<div class="program-air-main"><img class="program-air-photo" id="airPhoto" src="images/rj-gn-khan.jpg" alt="Current AAN FM radio presenter"><div class="program-air-copy"><div class="program-air-kicker">YOU ARE LISTENING TO</div><h2 class="program-air-title" id="airShow">AAN FM Khanewal</h2><div class="program-air-host" id="airHost">Har Dil Ki Awaaz</div><div class="program-air-time" id="airTime">Pakistan Standard Time</div><div class="program-air-foot">AAN FM 91.60 KHANEWAL · HAR DIL KI AWAAZ</div></div></div>
 </section>
 <section id="nextOnAir" class="program-air-card next" aria-label="Next scheduled program">
 <div class="program-air-top"><span>UP NEXT</span><span>📻 AAN FM 91.60</span></div>
-<div class="program-air-kicker">COMING UP NEXT</div><h2 class="program-air-title" id="nextShow">Stay Tuned</h2><div class="program-air-host" id="nextHost">Your favourite voices on AAN FM</div><div class="program-air-time" id="nextTime">Check today's schedule</div><div class="program-air-foot">AUTOMATIC PROGRAM SCHEDULE · PAKISTAN TIME</div>
+<div class="program-air-main"><img class="program-air-photo" id="nextPhoto" src="https://avatars.githubusercontent.com/u/310042517?v=4" alt="Next AAN FM radio presenter"><div class="program-air-copy"><div class="program-air-kicker">COMING UP NEXT</div><h2 class="program-air-title" id="nextShow">Stay Tuned</h2><div class="program-air-host" id="nextHost">Your favourite voices on AAN FM</div><div class="program-air-time" id="nextTime">Check today's schedule</div><div class="program-air-foot">AUTOMATIC PROGRAM SCHEDULE · PAKISTAN TIME</div></div></div>
 </section>
 </div>
 <script>
@@ -340,6 +346,23 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
         ]
 
     };
+
+const rjPhotos={
+ "RJ Nazi Naaz":"images/rj-nazi-naaz.jpg",
+ "RJ Maher Akmal Sial":"images/rj-maher-akmal-sial-1.jpg",
+ "RJ Latif Khan Qalandrani":"images/rj-latif-khan-qalandrani.jpg",
+ "RJ Ghulam Nabi":"images/rj-gn-khan.jpg",
+ "RJ Muskan Khan":"images/rj-muskaan.jpg",
+ "RJ Abdul Razaq Zahid":"images/rj-abdul-razaq-zahid.jpg",
+ "RJ Bilal Shaheen":"images/rj-bilal-shaheen.jpg",
+ "RJ Khasta Gull":"images/rj-khasta-gull.jpg",
+ "RJ Wasim Sajjad":"images/rj-waseem-sajjad.jpg",
+ "RJ Maher Hafeez":"images/rj-maher-hafeez.jpg",
+ "RJ Tahir Warsi":"images/rj-tahir-warsi.jpg",
+ "RJ Saif ur Rehman Hashmi":"images/rj-saif-ur-rehman-hashmi.jpg"
+};
+const defaultRjPhoto="https://avatars.githubusercontent.com/u/310042517?v=4";
+function photoFor(slot){const m=slot?.[1]?.match(/RJ [^—]+/);return m?(rjPhotos[m[0].trim()]||defaultRjPhoto):defaultRjPhoto;}
 function mins(s){const m=s.trim().match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);return m?((Number(m[1])%12)+(m[3].toUpperCase()==="PM"?12:0))*60+Number(m[2]):NaN;}
 function formatSlot(slot){const names=slot[1].split(" — ");if(names.length>1)return {show:names.slice(1).join(" — "),host:"With "+names[0]};if(/^RJ /i.test(names[0]))return {show:"Radio Program",host:names[0]};return {show:names[0],host:"AAN FM 91.60 Khanewal"};}
 function refresh(){
@@ -352,6 +375,10 @@ function refresh(){
  if(index>=0) next=slots[index+1]?.raw||null;
  else {const future=slots.find(x=>x.start>now);if(future)next=future.raw;else{nextDay=(day+1)%7;next=(fpcSchedule[nextDay]||[])[0]||null;}}
  const showEl=document.getElementById("airShow"),hostEl=document.getElementById("airHost"),timeEl=document.getElementById("airTime");
+ document.getElementById("airPhoto").src=photoFor(current);
+ document.getElementById("nextPhoto").src=photoFor(next);
+ document.getElementById("airPhoto").alt=current?("Presenter for "+formatSlot(current).show):"AAN FM presenter";
+ document.getElementById("nextPhoto").alt=next?("Presenter for "+formatSlot(next).show):"AAN FM presenter";
  if(current){const info=formatSlot(current);showEl.textContent=info.show;hostEl.textContent=info.host;timeEl.textContent=current[0]+" · PKT";}
  else{showEl.textContent="AAN FM Music & Entertainment";hostEl.textContent="No scheduled RJ programme at this time";timeEl.textContent="Please stay tuned · PKT";}
  const nextInfo=next?formatSlot(next):{show:"Stay Tuned",host:"AAN FM 91.60 Khanewal"};
