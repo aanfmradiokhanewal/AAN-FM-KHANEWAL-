@@ -135,7 +135,12 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 <div class="broadcast-inner"><div class="broadcast-intro"><p class="broadcast-kicker">KHANEWAL · PUNJAB · PAKISTAN</p><h2>Har Dil<br>Ki Awaaz<span>.</span></h2><p>Music, conversations and the voices of our community. Your local FM station, wherever you are.</p><a class="broadcast-link" href="#programCalendar">Explore our programs →</a></div>
 
 
-    <div class="live-player"><style>
+    <div class="live-player"><section id="featuredLunaPlayer" style="margin:20px 0;padding:22px;border:2px solid #ed344d;border-radius:16px;background:#101722;text-align:center;box-shadow:0 12px 32px #0005">
+<h2 style="color:#fff;font-size:clamp(22px,4vw,30px);margin:0 0 8px">🎧 To Listen to AAN FM 91.60, Click Play Below</h2>
+<p style="color:#d2d7df;margin:0 0 16px">AAN FM Khanewal — Official RCAST Luna Live Player</p>
+<iframe width="100%" height="560" src="https://players.rcast.net/luna/2663482" title="AAN FM 91.60 Khanewal — RCAST Luna Live Player" frameborder="0" scrolling="no" allow="autoplay" style="display:block;width:100%;max-width:620px;margin:0 auto;border:0;border-radius:12px;background:#fff"></iframe>
+</section>
+<style>
 #nowOnAir{margin:0 0 22px;padding:18px;border:1px solid #46505e;border-radius:12px;background:#111722;color:#fff;text-align:left;overflow:hidden}
 #nowOnAir .air-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ff6574;font-size:12px;font-weight:800;letter-spacing:1px}
 #nowOnAir .air-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff455d;margin-right:6px;animation:airPulse 1.6s infinite}
@@ -279,12 +284,8 @@ refresh();setInterval(refresh,15000);
         </div>
 
 
-        <section id="featuredLunaPlayer" style="margin:20px 0;padding:22px;border:2px solid #ed344d;border-radius:16px;background:#101722;text-align:center;box-shadow:0 12px 32px #0005">
-<h2 style="color:#fff;font-size:clamp(22px,4vw,30px);margin:0 0 8px">🎧 To Listen to AAN FM 91.60, Click Play Below</h2>
-<p style="color:#d2d7df;margin:0 0 16px">AAN FM Khanewal — Official RCAST Luna Live Player</p>
-<iframe width="100%" height="560" src="https://players.rcast.net/luna/2663482" title="AAN FM 91.60 Khanewal — RCAST Luna Live Player" frameborder="0" scrolling="no" allow="autoplay" style="display:block;width:100%;max-width:620px;margin:0 auto;border:0;border-radius:12px;background:#fff"></iframe>
-</section>
-<div id="primaryLiveStream" style="margin:12px 0 10px;text-align:center"><a href="https://kwlradio-awazradionetwork.radioca.st/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:14px 16px;background:#b91c2c;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Open AAN FM Live Stream</a><p style="font-size:12px;color:#d2d7df;margin:8px 0">Primary HTTPS stream</p></div>
+        
+<p style="text-align:center;margin:14px 0"><a href="backup.html" style="display:inline-block;padding:13px 20px;background:#344054;color:white;border-radius:10px;text-decoration:none;font-weight:700">Other Players & Backup Streams</a></p>
 <div id="fusionBackup" style="margin:10px 0 16px;text-align:center"><a href="http://fusion.shoutca.st:8266/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:12px 16px;background:#344054;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Fusion Stream – Backup</a><p style="font-size:12px;color:#d2d7df;margin:8px 0">Alternative stream (HTTP)</p></div>
 <section id="autoDjPanel" style="margin:16px 0;padding:16px;border:1px solid #667085;border-radius:12px;text-align:center">
 <h3>AAN FM Smart Player</h3><p id="autoDjStatus" role="status">Press Start to listen</p>
@@ -313,16 +314,7 @@ document.getElementById('autoDjStop').onclick=()=>{active=false;version++;clearI
 show('Press Start to listen','READY');
 })();
 </script>
-<details id="backupPlayers" style="margin:20px 0;padding:16px;border:1px solid #667085;border-radius:12px;background:#171e29;color:#fff">
-<summary style="cursor:pointer;font-size:18px;font-weight:700">Other Listening Options — Backup Players</summary>
-<div style="margin-top:16px">
-<section style="margin:16px 0;padding:14px;border:1px solid #667085;border-radius:12px;text-align:center"><h3>ObiRadio Pakistan — Backup Player</h3>
-<iframe src="https://pakistan.obiradio.com/embed/aan-fm-radio" title="AAN FM Radio – ObiRadio Pakistan Backup Player" width="100%" height="112" style="border:0;border-radius:14px;max-width:480px" loading="lazy" allow="autoplay"></iframe>
-<p><a href="https://pakistan.obiradio.com/radio/aan-fm-radio" target="_blank" rel="noopener">Listen on ObiRadio Pakistan</a></p></section>
-<section style="margin:16px 0;padding:14px;border:1px solid #667085;border-radius:12px;text-align:center"><h3>RCAST Responsive — Backup Player</h3><iframe width="100%" height="170" src="https://players.rcast.net/responsiveiframe/2663482" title="AAN FM RCAST Responsive Backup Player" frameborder="0" scrolling="no" allow="autoplay" style="display:block;width:100%;border:0;border-radius:10px"></iframe></section>
-<section style="margin:16px 0;padding:14px;border:1px solid #667085;border-radius:12px;text-align:center"><h3>New HTTPS Stream — Direct Backup</h3><a href="https://kwlradio-awazradionetwork.radioca.st/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:14px;background:#b91c2c;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Open AAN FM HTTPS Stream</a></section>
-<section style="margin:16px 0;padding:14px;border:1px solid #667085;border-radius:12px;text-align:center"><h3>Fusion Shoutcast — Backup Stream</h3><a href="http://fusion.shoutca.st:8266/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:14px;background:#344054;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Open Fusion Stream</a></section>
-</div></details>
+
 
     </div>
 
