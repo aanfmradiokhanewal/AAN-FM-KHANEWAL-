@@ -34,7 +34,31 @@ body header .logo-area h1,body header .logo-area p{grid-column:2;margin:0!import
 body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgba(12,18,28,.60) 55%,rgba(12,18,28,.38)),url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1800&q=85') center/cover!important}
 @media(max-width:520px){body header .logo-area{grid-template-columns:58px 1fr;column-gap:10px}.station-brand-logo{width:58px;height:58px}}
 </style>
-<style>body .time-section{padding:12px 5%!important;background:#191e26!important}body .digital-area{gap:8px 20px!important}body .digital-clock{color:#fff!important;font-size:30px!important}body #live.broadcast-hero{background-color:#151c27!important}body .station-brand-logo{display:block!important;visibility:visible!important}</style></head>
+<style>body .time-section{padding:12px 5%!important;background:#191e26!important}body .digital-area{gap:8px 20px!important}body .digital-clock{color:#fff!important;font-size:30px!important}body #live.broadcast-hero{background-color:#151c27!important}body .station-brand-logo{display:block!important;visibility:visible!important}</style>
+<style>
+/* Responsive broadcast layout: prevent narrow, stretched program cards */
+@media (max-width: 1000px) {
+  body #live.broadcast-hero { min-height: 0 !important; }
+  .broadcast-inner { grid-template-columns: minmax(0,1fr) !important; gap: 26px !important; padding: 38px 5% !important; }
+  .broadcast-intro { width: 100%; }
+  .program-air-panels { width: min(100% - 30px, 760px) !important; grid-template-columns: minmax(0,1fr) !important; gap: 14px !important; margin: 20px auto 30px !important; }
+  .program-air-card { min-height: 0 !important; padding: 20px !important; }
+  .program-air-main { align-items: center !important; gap: 16px !important; margin-top: 12px !important; }
+  .program-air-photo { width: 104px !important; height: 116px !important; }
+  .program-air-kicker { margin: 8px 0 5px !important; }
+  .program-air-title { font-size: clamp(22px, 5vw, 34px) !important; }
+  .program-air-host { font-size: 15px !important; margin-top: 7px !important; }
+  .program-air-time { margin-top: 8px !important; }
+  .program-air-foot { margin-top: 8px !important; }
+}
+@media (max-width: 480px) {
+  .program-air-panels { width: calc(100% - 24px) !important; }
+  .program-air-card { padding: 16px !important; }
+  .program-air-photo { width: 86px !important; height: 96px !important; }
+  .program-air-top { font-size: 11px !important; letter-spacing: 1px !important; }
+}
+</style>
+</head>
 
 <body>
 
