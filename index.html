@@ -279,16 +279,17 @@ refresh();setInterval(refresh,15000);
         </div>
 
 
-        <div id="fusionBackup" style="margin:12px 0 16px;text-align:center"><a href="http://fusion.shoutca.st:8266/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:14px 16px;background:#b91c2c;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Listen Live – Backup Stream</a><p style="font-size:12px;color:#d2d7df;margin:8px 0">If the player below is unavailable, open the original Fusion stream in a new tab (HTTP).</p></div>
+        <div id="primaryLiveStream" style="margin:12px 0 10px;text-align:center"><a href="https://kwlradio-awazradionetwork.radioca.st/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:14px 16px;background:#b91c2c;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Open AAN FM Live Stream</a><p style="font-size:12px;color:#d2d7df;margin:8px 0">Primary HTTPS stream</p></div>
+<div id="fusionBackup" style="margin:10px 0 16px;text-align:center"><a href="http://fusion.shoutca.st:8266/stream" target="_blank" rel="noopener noreferrer" style="display:block;padding:12px 16px;background:#344054;color:white;border-radius:10px;font-weight:700;text-decoration:none">▶ Fusion Stream – Backup</a><p style="font-size:12px;color:#d2d7df;margin:8px 0">Alternative stream (HTTP)</p></div>
 <section id="autoDjPanel" style="margin:16px 0;padding:16px;border:1px solid #667085;border-radius:12px;text-align:center">
 <h3>AAN FM Smart Player</h3><p id="autoDjStatus" role="status">Press Start to listen</p>
 <audio id="autoDjAudio" controls preload="none" style="width:100%"></audio>
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" id="autoDjStart">▶ Start Radio</button><button type="button" id="autoDjNext">Next Song</button><button type="button" id="autoDjStop">Stop</button></div>
-<p style="font-size:12px">Live preferred when HTTPS is reachable. Auto DJ plays otherwise. If live is not detected, use the direct Fusion link above or try the Luna player below.</p></section>
+<p style="font-size:12px">New HTTPS live stream is preferred. Auto DJ plays otherwise. If needed, use the Fusion backup link above.</p></section>
 <script>
 (function(){
 const songs=["Aya Lariye  Jawani Phir Nahi Ani 2  Shuja Haider  Aima Baig  Naeem Abaas Rufi  ARY Films.mp3","Balley Balley Video Song  BIN ROYE 2015  Mahira Khan, Humayun Saeed, Armeena Rana Khan.mp3","Billo Hai (Full Song)  Sahara feat Manj Musik & Nindy Kaur  Parchi 2018.mp3","Boohey Barian Hadiqa Kiani.mp3","Chan Ve_ Teefa In Trouble Moive  Video Song  Ali Zafar  Aima Baig  Maya Ali  Faisal Qureshi.mp3","Chhalawa  Chhalawa 2019  Mehwish Hayat  Azfar Rehman  Full Music Video.mp3","Chitta Kukkar Banere Te by Mustafa Zahid & Haroon Shahid (Pakistani couples vm).mp3","Coke Studio Season 11 Luddi Hai Jamalo Ali Sethi & Humaira Arshad.mp3","Coke Studio Season 9 Aaya Laariye Meesha Shafi & Naeem Abbas Rufi.mp3","Coke Studio Season 9 Afreen Afreen Rahat Fateh Ali Khan & Momina Mustehsan.mp3","GADDI TU MANGA DE - NADEEM ABBAS LUNEWALA - OFFICIAL VIDEO.mp3","Haaye Dil  Parey Hut Love  Jimmy Khan  Shehryar Munawar  Full Music HD Video.mp3","Komal Rizvi & Qurram Hussain - Desan Da Raja (Sohni Kuri) - Cornetto Pop Rock Season 1.mp3","Rafta Rafta - Official Music Video  Raj Ranjodh  Atif Aslam Ft. Sajal Ali  Tarish Music.mp3","Sab Tu Soniye Fakhir.mp3","Tere Bina Jeena Song Video Bin Roye Movie 2015  Mahira Khan, Humayun Saeed, Rahat Fateh Ali Khan.mp3","Tu Meri jind jan Sohniye.mp3"];
-const live='https://players.rcast.net/stream/2663482';
+const live='https://kwlradio-awazradionetwork.radioca.st/stream';
 const a=document.getElementById('autoDjAudio'),status=document.getElementById('autoDjStatus'),badge=document.querySelector('.live-text');
 let active=false,mode='idle',i=0,probe=null,probeTimer,watch,retry,failures=0,lastTime=0,lastProgress=0,version=0;
 function show(t,b){status.textContent=t;if(badge)badge.textContent=b;}
@@ -1453,13 +1454,7 @@ show('Press Start to listen','READY');
     </p>
 
 
-    <p>
-
-        <strong>WhatsApp:</strong>
-
-        03111177102
-
-    </p>
+    <p><strong>WhatsApp:</strong> Join our Group or Follow our Channel below.</p>
 
 
     <p>
@@ -1485,14 +1480,8 @@ show('Press Start to listen','READY');
         </a>
 
 
-        <a
-            href="https://wa.me/923111177102"
-            target="_blank"
-            rel="noopener">
-
-            📱 WhatsApp
-
-        </a>
+        <a href="https://chat.whatsapp.com/DEAXcO3TYcJ7RnEhYIv3eK?s=sh&p=a&iam=2" target="_blank" rel="noopener">💬 WhatsApp Group</a>
+        <a href="https://whatsapp.com/channel/0029VaZ80DAGJP8Q4udpIf0J" target="_blank" rel="noopener">📢 WhatsApp Channel</a>
 
 
     </div>
@@ -1521,15 +1510,7 @@ show('Press Start to listen','READY');
      FLOATING WHATSAPP
 ===================================================== -->
 
-<a
-    href="https://wa.me/923111177102"
-    class="whatsapp"
-    target="_blank"
-    rel="noopener">
 
-    💬
-
-</a>
 
 
 <!-- =====================================================
