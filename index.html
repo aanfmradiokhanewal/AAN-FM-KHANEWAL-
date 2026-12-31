@@ -202,23 +202,35 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
 
 
 <style>
-#nowOnAir{margin:0 0 22px;padding:18px;border:1px solid #46505e;border-radius:12px;background:#111722;color:#fff;text-align:left;overflow:hidden}
-#nowOnAir .air-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ff6574;font-size:12px;font-weight:800;letter-spacing:1px}
-#nowOnAir .air-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff455d;margin-right:6px;animation:airPulse 1.6s infinite}
-#nowOnAir .air-label{font-size:11px;color:#aeb8c8;margin:15px 0 5px;letter-spacing:1px}
-#nowOnAir .air-show{font-size:24px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
-#nowOnAir .air-host{font-size:15px;margin-top:7px;color:#e4e9f1}
-#nowOnAir .air-time{font-size:12px;color:#e4b85d;margin-top:9px}
-#nowOnAir .air-wave{display:flex;gap:3px;align-items:center;height:22px}
-#nowOnAir .air-wave i{display:block;width:3px;height:20px;background:#ed344d;border-radius:3px;animation:airWave 1s ease-in-out infinite alternate}
-#nowOnAir .air-wave i:nth-child(2n){animation-delay:-.4s}#nowOnAir .air-wave i:nth-child(3n){animation-delay:-.7s}
+.program-air-panels{width:min(1260px,92%);margin:34px auto;display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.program-air-card{position:relative;min-width:0;min-height:245px;padding:clamp(22px,3vw,34px);border:1px solid #46505e;border-radius:18px;background:linear-gradient(140deg,#101722,#202b3a);color:#fff;overflow:hidden;box-shadow:0 16px 36px #0004}
+.program-air-card.current{border:2px solid #ed344d;background:radial-gradient(circle at 90% 10%,#6b1d2b 0,transparent 38%),linear-gradient(130deg,#101722,#202b3a)}
+.program-air-card.next{background:radial-gradient(circle at 90% 10%,#3c3420 0,transparent 40%),linear-gradient(130deg,#111923,#202b3a)}
+.program-air-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#ff7784;font-size:13px;font-weight:900;letter-spacing:1.5px}
+.program-air-card.next .program-air-top{color:#e8c36b}
+.program-air-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff455d;margin-right:8px;animation:airPulse 1.6s infinite}
+.program-air-kicker{font-size:12px;color:#aeb8c8;margin:26px 0 7px;letter-spacing:1.4px}
+.program-air-title{font-size:clamp(27px,3.5vw,44px);line-height:1.12;font-weight:900;overflow-wrap:anywhere;margin:0}
+.program-air-host{font-size:clamp(16px,1.8vw,20px);margin-top:12px;color:#e4e9f1;font-weight:600}
+.program-air-time{font-size:14px;color:#e4b85d;margin-top:15px;font-weight:700}
+.program-air-foot{font-size:11px;color:#9eabba;margin-top:16px}
+.program-air-wave{display:flex;gap:4px;align-items:center;height:24px}
+.program-air-wave i{display:block;width:4px;height:22px;background:#ed344d;border-radius:3px;animation:airWave 1s ease-in-out infinite alternate}
+.program-air-wave i:nth-child(2n){animation-delay:-.4s}.program-air-wave i:nth-child(3n){animation-delay:-.7s}
 @keyframes airPulse{50%{opacity:.35}}@keyframes airWave{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){#nowOnAir *{animation:none!important}}
+@media(max-width:760px){.program-air-panels{grid-template-columns:1fr;margin:24px auto;gap:14px}.program-air-card{min-height:205px}}
+@media(prefers-reduced-motion:reduce){.program-air-card *{animation:none!important}}
 </style>
-<section id="nowOnAir" aria-label="Current scheduled program">
-<div class="air-top"><span><span class="air-dot"></span>NOW ON AIR</span><span class="air-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="air-label">CURRENT SCHEDULED PROGRAM</div><div class="air-show" id="airShow">AAN FM Khanewal</div><div class="air-host" id="airHost">Har Dil Ki Awaaz</div><div class="air-time" id="airTime"></div>
+<div class="program-air-panels" aria-label="AAN FM automatic program information">
+<section id="nowOnAir" class="program-air-card current" aria-label="Current scheduled program">
+<div class="program-air-top"><span><span class="program-air-dot"></span>NOW ON AIR</span><span class="program-air-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+<div class="program-air-kicker">YOU ARE LISTENING TO</div><h2 class="program-air-title" id="airShow">AAN FM Khanewal</h2><div class="program-air-host" id="airHost">Har Dil Ki Awaaz</div><div class="program-air-time" id="airTime">Pakistan Standard Time</div><div class="program-air-foot">AAN FM 91.60 KHANEWAL · HAR DIL KI AWAAZ</div>
 </section>
+<section id="nextOnAir" class="program-air-card next" aria-label="Next scheduled program">
+<div class="program-air-top"><span>UP NEXT</span><span>📻 AAN FM 91.60</span></div>
+<div class="program-air-kicker">COMING UP NEXT</div><h2 class="program-air-title" id="nextShow">Stay Tuned</h2><div class="program-air-host" id="nextHost">Your favourite voices on AAN FM</div><div class="program-air-time" id="nextTime">Check today's schedule</div><div class="program-air-foot">AUTOMATIC PROGRAM SCHEDULE · PAKISTAN TIME</div>
+</section>
+</div>
 <script>
 (function(){
     const fpcSchedule = {
@@ -328,8 +340,25 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
         ]
 
     };
-function mins(s){const m=s.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);return m?((Number(m[1])%12)+(m[3].toUpperCase()==="PM"?12:0))*60+Number(m[2]):NaN;}
-function refresh(){const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);const now=Number(p.hour)*60+Number(p.minute);const slot=(fpcSchedule[day]||[]).find(x=>{const t=x[0].split("–");const a=mins(t[0]),b=mins(t[1]);return now>=a&&now<(b===0?1440:b);});let show="AAN FM Khanewal",host="Har Dil Ki Awaaz",time="Pakistan Standard Time";if(slot){const names=slot[1].split(" — ");if(names.length>1){host="With "+names[0];show=names.slice(1).join(" — ");}else if(/^RJ /i.test(names[0])){host=names[0];show="Radio Program";}else{show=names[0];host="AAN FM 91.60 Khanewal";}time=slot[0]+" · PKT";}document.getElementById("airShow").textContent=show;document.getElementById("airHost").textContent=host;document.getElementById("airTime").textContent=time;}
+function mins(s){const m=s.trim().match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);return m?((Number(m[1])%12)+(m[3].toUpperCase()==="PM"?12:0))*60+Number(m[2]):NaN;}
+function formatSlot(slot){const names=slot[1].split(" — ");if(names.length>1)return {show:names.slice(1).join(" — "),host:"With "+names[0]};if(/^RJ /i.test(names[0]))return {show:"Radio Program",host:names[0]};return {show:names[0],host:"AAN FM 91.60 Khanewal"};}
+function refresh(){
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+ const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), now=Number(p.hour)*60+Number(p.minute);
+ const todays=fpcSchedule[day]||[], slots=todays.map(x=>({raw:x,start:mins(x[0].split("–")[0]),end:mins(x[0].split("–")[1])}));
+ let index=slots.findIndex(x=>now>=x.start&&now<(x.end===0?1440:x.end));
+ let current=index>=0?slots[index].raw:null, next=null, nextDay=day;
+ if(index>=0) next=slots[index+1]?.raw||null;
+ else {const future=slots.find(x=>x.start>now);if(future)next=future.raw;else{nextDay=(day+1)%7;next=(fpcSchedule[nextDay]||[])[0]||null;}}
+ const showEl=document.getElementById("airShow"),hostEl=document.getElementById("airHost"),timeEl=document.getElementById("airTime");
+ if(current){const info=formatSlot(current);showEl.textContent=info.show;hostEl.textContent=info.host;timeEl.textContent=current[0]+" · PKT";}
+ else{showEl.textContent="AAN FM Music & Entertainment";hostEl.textContent="No scheduled RJ programme at this time";timeEl.textContent="Please stay tuned · PKT";}
+ const nextInfo=next?formatSlot(next):{show:"Stay Tuned",host:"AAN FM 91.60 Khanewal"};
+ document.getElementById("nextShow").textContent=nextInfo.show;
+ document.getElementById("nextHost").textContent=nextInfo.host;
+ document.getElementById("nextTime").textContent=next?next[0]+" · PKT":"Check today's schedule";
+}
 refresh();setInterval(refresh,15000);
 })();
 </script><p class="player-frequency">91.60 <small>FM</small></p><h3>AAN FM Khanewal</h3>
