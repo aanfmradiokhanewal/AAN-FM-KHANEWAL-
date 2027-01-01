@@ -60,7 +60,17 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 </style>
 
 <style>.rj-text-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;text-align:center}.rj-text-icon{font-size:52px;margin:10px 0 18px;color:#ed344d}.rj-text-card h3{margin:8px 0}.rj-text-card p{color:#aeb8c8}</style>
-</head>
+<style>
+.program-air-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.program-air-card.previous{background:linear-gradient(135deg,#25364c,#182333)}
+.daypart-track{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 22px;scroll-snap-type:x mandatory}
+.daypart-slide{flex:0 0 min(310px,82vw);scroll-snap-align:start;border-radius:18px;padding:22px;background:linear-gradient(145deg,#173a4c,#162333);border:1px solid #ffffff20;color:#fff;box-shadow:0 10px 28px #0002}
+.daypart-slide h3{font-size:21px;margin:0 0 8px}.daypart-slide .daypart-time{color:#8ed6c1;font-weight:700;margin-bottom:14px}
+.daypart-slide ul{padding-left:19px;margin:0}.daypart-slide li{margin:9px 0;line-height:1.35}
+.fpc-gallery-card{border-radius:15px;padding:20px;background:linear-gradient(145deg,#18394a,#202b3a);color:#fff;min-height:145px;display:flex;flex-direction:column;justify-content:center}
+.fpc-gallery-card .fpc-mic{font-size:30px}.fpc-gallery-card h3{margin:8px 0}.fpc-gallery-card p{margin:3px 0;color:#cbd5df}.fpc-gallery-card span{font-size:13px;color:#9dd8c7}
+@media(max-width:600px){.program-air-panels{grid-template-columns:1fr}}
+</style></head>
 
 <body>
 
@@ -262,7 +272,9 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
 <div class="program-air-top"><span>UP NEXT</span><span>📻 AAN FM 91.60</span></div>
 <div class="program-air-main"><img class="program-air-photo" id="nextPhoto" src="https://avatars.githubusercontent.com/u/310042517?v=4" alt="Next AAN FM radio presenter"><div class="program-air-copy"><div class="program-air-kicker">COMING UP NEXT</div><h2 class="program-air-title" id="nextShow">Stay Tuned</h2><div class="program-air-host" id="nextHost">Your favourite voices on AAN FM</div><div class="program-air-time" id="nextTime">Check today's schedule</div><div class="program-air-foot">AUTOMATIC PROGRAM SCHEDULE · PAKISTAN TIME</div></div></div>
 </section>
+<section id="previousOnAir" class="program-air-card previous" aria-label="Previous scheduled program"><div class="program-air-top"><span>PREVIOUS PROGRAM</span><span>📻 AAN FM 91.60</span></div><div class="program-air-main"><div class="program-air-copy"><div class="program-air-kicker">JUST FINISHED</div><h2 class="program-air-title" id="previousShow">Stay Tuned</h2><div class="program-air-host" id="previousHost">AAN FM 91.60 Khanewal</div><div class="program-air-time" id="previousTime">Previous slot · PKT</div></div></div></section>
 </div>
+<section class="aan-section daypart-section" id="daypartSlides"><div class="aan-section-heading"><span>📻</span><h2>Explore Our Shows</h2><p>Morning, Noon, Afternoon, Evening Drive, Night & Midnight on AAN FM 91.60</p></div><div class="daypart-track" id="daypartTrack"></div></section>
 <script>
 (function(){
     const fpcSchedule = {
@@ -369,9 +381,9 @@ function refresh(){
  const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), now=Number(p.hour)*60+Number(p.minute);
  const todays=fpcSchedule[day]||[], slots=todays.map(x=>({raw:x,start:mins(x[0].split("–")[0]),end:mins(x[0].split("–")[1])}));
  let index=slots.findIndex(x=>now>=x.start&&now<(x.end===0?1440:x.end));
- let current=index>=0?slots[index].raw:null, next=null, nextDay=day;
- if(index>=0) next=slots[index+1]?.raw||null;
- else {const future=slots.find(x=>x.start>now);if(future)next=future.raw;else{nextDay=(day+1)%7;next=(fpcSchedule[nextDay]||[])[0]||null;}}
+ let current=index>=0?slots[index].raw:null, next=null, nextDay=day, previous=null;
+ if(index>=0){ next=slots[index+1]?.raw||null; previous=slots[index-1]?.raw||null; if(!previous){const pd=(day+6)%7;previous=(fpcSchedule[pd]||[]).slice(-1)[0]||null;} }
+ else {const future=slots.find(x=>x.start>now);if(future){next=future.raw;const fi=slots.indexOf(future);previous=fi>0?slots[fi-1].raw:(fpcSchedule[(day+6)%7]||[]).slice(-1)[0]||null;}else{nextDay=(day+1)%7;next=(fpcSchedule[nextDay]||[])[0]||null;previous=slots.slice(-1)[0]?.raw||null;}}
  const showEl=document.getElementById("airShow"),hostEl=document.getElementById("airHost"),timeEl=document.getElementById("airTime");
  document.getElementById("airPhoto").src=photoFor(current);
  document.getElementById("nextPhoto").src=photoFor(next);
@@ -379,11 +391,48 @@ function refresh(){
  document.getElementById("nextPhoto").alt=next?("Presenter for "+formatSlot(next).show):"AAN FM presenter";
  if(current){const info=formatSlot(current);showEl.textContent=info.show;hostEl.textContent=info.host;timeEl.textContent=current[0]+" · PKT";}
  else{showEl.textContent="AAN FM Music & Entertainment";hostEl.textContent="No scheduled RJ programme at this time";timeEl.textContent="Please stay tuned · PKT";}
+ const prevInfo=previous?formatSlot(previous):{show:"No previous programme",host:"AAN FM 91.60 Khanewal"};
+ document.getElementById("previousShow").textContent=prevInfo.show;
+ document.getElementById("previousHost").textContent=prevInfo.host;
+ document.getElementById("previousTime").textContent=previous?previous[0]+" · PKT":"Previous slot unavailable";
  const nextInfo=next?formatSlot(next):{show:"Stay Tuned",host:"AAN FM 91.60 Khanewal"};
  document.getElementById("nextShow").textContent=nextInfo.show;
  document.getElementById("nextHost").textContent=nextInfo.host;
  document.getElementById("nextTime").textContent=next?next[0]+" · PKT":"Check today's schedule";
 }
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const dayparts=[
+ {name:"Morning Shows",time:"08:00 AM – 10:00 AM",start:480,end:600},
+ {name:"Noon Shows",time:"10:00 AM – 12:00 PM",start:600,end:720},
+ {name:"Afternoon Shows",time:"12:00 PM – 04:00 PM",start:720,end:960},
+ {name:"Evening Drive Time",time:"04:00 PM – 08:00 PM",start:960,end:1200},
+ {name:"Night Shows",time:"08:00 PM – 10:00 PM",start:1200,end:1320},
+ {name:"Midnight Shows",time:"10:00 PM – 12:00 AM",start:1320,end:1440}
+];
+function renderDaypartSlides(){
+ const track=document.getElementById("daypartTrack");if(!track)return;
+ track.innerHTML=dayparts.map(part=>{
+  const lines=[];
+  fpcSchedule.forEach((list,day)=>list.forEach(slot=>{
+   const st=mins(slot[0].split("–")[0]),en=mins(slot[0].split("–")[1]);
+   if(st>=part.start&&st<part.end)lines.push("<li><strong>"+dayNames[day]+"</strong>: "+slot[1]+" <small>("+slot[0]+")</small></li>");
+  }));
+  return '<article class="daypart-slide"><h3>'+part.name+'</h3><div class="daypart-time">'+part.time+'</div><ul>'+lines.join("")+'</ul></article>';
+ }).join("");
+}
+function renderFpcGallery(){
+ const grid=document.getElementById("fpcGalleryGrid");if(!grid)return;
+ const seen=new Set(),cards=[];
+ fpcSchedule.forEach((list,day)=>list.forEach(slot=>{
+  if(slot[1]==="Back To Back"||slot[1].startsWith("Tilawat-e-Quran"))return;
+  const key=slot[1];if(seen.has(key))return;seen.add(key);
+  const info=formatSlot(slot);
+  cards.push('<article class="fpc-gallery-card"><div class="fpc-mic">🎙️</div><h3>'+info.show+'</h3><p>'+info.host+'</p><span>'+dayNames[day]+' · '+slot[0]+'</span></article>');
+ }));
+ grid.innerHTML=cards.join("");
+}
+renderDaypartSlides();renderFpcGallery();
+
 refresh();setInterval(refresh,15000);
 })();
 </script><p class="player-frequency">91.60 <small>FM</small></p><h3>AAN FM Khanewal</h3>
@@ -646,392 +695,7 @@ show('Press Start to listen','READY');
     </div>
 
 
-    <div class="aan-gallery-grid">
-
-
-        <!-- RJ Nazi Naaz -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-nazi-naaz.jpg"
-                alt="RJ Nazi Naaz - AAN FM 91.60 Khanewal"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Love Beats With
-                </h3>
-
-                <p>
-                    🎙️ RJ Nazi Naaz
-                </p>
-
-                <span>
-                    10:00 PM – 12:00 AM
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Maher Akmal Sial Poster 1 -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-maher-akmal-sial-1.jpg"
-                alt="RJ Maher Akmal Sial"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Maher Diyan Gallan
-                </h3>
-
-                <p>
-                    🎙️ RJ Maher Akmal Sial
-                </p>
-
-                <span>
-                    02:00 PM – 04:00 PM
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Maher Akmal Sial Poster 2 -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-maher-akmal-sial-2.jpg"
-                alt="RJ Maher Akmal Sial"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Aap Aur Hum
-                </h3>
-
-                <p>
-                    🎙️ RJ Maher Akmal Sial
-                </p>
-
-                <span>
-                    AAN FM 91.60
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Maher Akmal Sial Poster 3 -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-maher-akmal-sial-3.jpg"
-                alt="RJ Maher Akmal Sial"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    RJ Maher Akmal Sial
-                </h3>
-
-                <p>
-                    🎙️ AAN FM 91.60 Khanewal
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Latif Khan Qalandrani -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-latif-khan-qalandrani.jpg"
-                alt="RJ Latif Khan Qalandrani"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    RJ Latif Khan Qalandrani
-                </h3>
-
-                <p>
-                    🎙️ AAN FM 91.60 Khanewal
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ GN Khan -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-gn-khan.jpg"
-                alt="RJ GN Khan"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    RJ GN Khan
-                </h3>
-
-                <p>
-                    🎙️ AAN FM 91.60 Khanewal
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Muskaan -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-muskaan.jpg"
-                alt="RJ Muskaan"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    RJ Muskaan
-                </h3>
-
-                <p>
-                    🎙️ AAN FM 91.60 Khanewal
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Abdul Razaq Zahid -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-abdul-razaq-zahid.jpg"
-                alt="RJ Abdul Razaq Zahid"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    RJ Abdul Razaq Zahid
-                </h3>
-
-                <p>
-                    🎙️ AAN FM 91.60 Khanewal
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Bilal Shaheen -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-bilal-shaheen.jpg"
-                alt="RJ Bilal Shaheen"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    RJ Bilal Shaheen
-                </h3>
-
-                <p>
-                    🎙️ AAN FM 91.60 Khanewal
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Khasta Gull -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-khasta-gull.jpg"
-                alt="RJ Khasta Gull"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Gull Di Mehfil
-                </h3>
-
-                <p>
-                    🎙️ RJ Khasta Gull
-                </p>
-
-                <span>
-                    04:00 PM – 06:00 PM
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Waseem Sajjad -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-waseem-sajjad.jpg"
-                alt="RJ Waseem Sajjad"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Zindagi Kay Rang
-                </h3>
-
-                <p>
-                    🎙️ RJ Waseem Sajjad
-                </p>
-
-                <span>
-                    04:00 PM – 06:00 PM
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Maher Hafeez -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-maher-hafeez.jpg"
-                alt="RJ Maher Hafeez"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Mix Music
-                </h3>
-
-                <p>
-                    🎙️ RJ Maher Hafeez
-                </p>
-
-                <span>
-                    06:00 PM – 08:00 PM
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- RJ Tahir Warsi -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-tahir-warsi.jpg"
-                alt="RJ Tahir Warsi"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Shab-e-Ghazal
-                </h3>
-
-                <p>
-                    🎙️ RJ Tahir Warsi
-                </p>
-
-                <span>
-                    10:00 PM – 12:00 AM
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <!-- Saif ur Rehman Hashmi -->
-
-        <div class="aan-gallery-card">
-
-            <img
-                src="images/rj-saif-ur-rehman-hashmi.jpg"
-                alt="Saif ur Rehman Hashmi"
-                onclick="openPoster(this.src)">
-
-
-            <div class="aan-gallery-info">
-
-                <h3>
-                    Shabistan
-                </h3>
-
-                <p>
-                    🎙️ Saif ur Rehman Hashmi
-                </p>
-
-                <span>
-                    10:00 PM – 12:00 AM
-                </span>
-
-            </div>
-
-        </div>
-
-
-    </div>
+    <div class="aan-gallery-grid" id="fpcGalleryGrid"></div>/div>
 
 </section>
 
