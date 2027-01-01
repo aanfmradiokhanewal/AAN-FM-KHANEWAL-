@@ -82,20 +82,20 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 .slide-arrow{border:0;border-radius:50%;width:42px;height:42px;flex:0 0 42px;background:#70b84a;color:#10202a;font-size:28px;cursor:pointer}
 @media(max-width:650px){.daypart-slide{padding:20px 16px;min-height:360px}.daypart-slide ul{columns:1}.fpc-gallery-card{min-height:135px}}
 </style><style>
-.program-air-carousel{max-width:1100px;margin:26px auto;overflow:hidden;border-radius:22px;position:relative}
+.program-air-carousel{width:min(1260px,94%);max-width:1260px;margin:30px auto;overflow:hidden;border-radius:24px;position:relative;box-shadow:0 18px 48px #0005}
 .air-carousel-track{display:flex;width:300%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.air-slide{box-sizing:border-box;flex:0 0 33.333333%;min-height:260px;padding:34px 42px;color:#fff;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(130deg,#152e43,#24485c)}
+.air-slide{box-sizing:border-box;flex:0 0 33.333333%;min-height:390px;padding:clamp(32px,5vw,66px);color:#fff;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(130deg,#152e43,#24485c)}
 .air-slide.current{background:linear-gradient(130deg,#173d39,#1d6655)}
 .air-slide.previous{background:linear-gradient(130deg,#29364a,#45536b)}
 .air-slide.next{background:linear-gradient(130deg,#4a2c25,#85502e)}
 .air-slide-label{font-weight:800;letter-spacing:1.4px;margin-bottom:20px}.air-slide-kicker{font-size:12px;letter-spacing:2px;opacity:.75}
-.air-slide h2{font-size:clamp(24px,4vw,38px);margin:8px 0}.air-slide p{font-size:18px;margin:4px 0 14px}.air-slide strong{font-size:14px;color:#d6f1e8}
+.air-slide h2{font-size:clamp(34px,5.5vw,62px);line-height:1.08;font-weight:950;margin:14px 0}.air-slide p{font-size:clamp(20px,2.5vw,28px);font-weight:700;margin:8px 0 20px}.air-slide strong{font-size:14px;color:#d6f1e8}
 .air-carousel-controls{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px;background:#101c29}
 .air-carousel-controls>button{border:0;border-radius:50%;width:38px;height:38px;font-size:26px;background:#78bd50;color:#10202a;cursor:pointer}
 .air-carousel-dots{display:flex;gap:9px}.air-carousel-dots button{width:10px;height:10px;border:0;border-radius:50%;background:#718090;padding:0}.air-carousel-dots button.active{background:#9bd86d;transform:scale(1.35)}
 #fpcGalleryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .fpc-gallery-card{border-radius:15px;padding:20px;background:linear-gradient(145deg,#18394a,#202b3a);color:#fff;min-height:145px;display:flex;flex-direction:column;justify-content:center}
-@media(max-width:600px){.air-slide{min-height:250px;padding:25px 22px}.air-slide p{font-size:16px}}
+@media(max-width:600px){.air-slide{min-height:340px;padding:28px 22px}.air-slide h2{font-size:34px}.air-slide p{font-size:19px}}\n.fpc-gallery-card{min-height:245px;padding:26px;border:1px solid #ffffff22;box-shadow:0 12px 30px #0003}.fpc-gallery-card h3{font-size:23px;line-height:1.2}.fpc-gallery-host{font-weight:800;color:#fff!important}.fpc-gallery-description{line-height:1.5;font-size:14px}.rj-program-detail{display:block;margin-top:10px;color:#9dd8c7;font-weight:700;font-size:12px}
 </style></head>
 
 <body>
@@ -411,9 +411,102 @@ function refresh(){
  put("air",current,{show:"No scheduled programme",host:"AAN FM 91.60 Khanewal"});
  put("next",next,{show:"No upcoming programme",host:"AAN FM 91.60 Khanewal"});
 }
+
+function programDescription(show,host){
+ const n=show.toLowerCase();
+ if(n.includes("good morning pakistan"))return "A lively morning show featuring fresh energy, music, conversation and updates to begin the day.";
+ if(n.includes("shab-e-sukhan"))return "A special late-night poetry and literary presentation with selected words and soulful expression.";
+ if(n.includes("love beats"))return "A music-led show featuring romantic melodies and listener favourites.";
+ if(n.includes("oye hoye"))return "An upbeat entertainment and music show bringing energy and fun to the evening.";
+ if(n.includes("shabistan"))return "A night-time radio presentation with music, conversation and a relaxed late-night atmosphere.";
+ if(n.includes("sukh sanehry")||n.includes("sukh sunehry"))return "A Saraiki-language programme celebrating poetry, culture and the colours of the Waseb.";
+ if(n.includes("wasaib rang"))return "A Saraiki cultural programme highlighting regional poetry, music and traditions.";
+ if(n.includes("pattan chana da"))return "A Punjabi/Saraiki cultural presentation with regional flavour, poetry and music.";
+ if(n.includes("raat baat karti hai"))return "A thoughtful night-time conversation programme with music and topics for listeners.";
+ if(n.includes("shabe-ghazal"))return "A night of Urdu ghazals, poetry and timeless melodies.";
+ if(n.includes("parviaz haar hamelan"))return "A lively regional music and entertainment programme hosted by RJ Parviaz Ahmad.";
+ if(n.includes("link"))return "A music and listener-connect programme hosted by RJ Wasim Sajjad.";
+ if(n.includes("qawali"))return "A special selection of Qawwali and Arifana Kalam.";
+ if(n.includes("tilawat"))return "A spiritual morning presentation of Quran recitation and Hamd-o-Naat.";
+ return "AAN FM live presentation with the host's selected music, listener interaction and entertainment.";
+}
+function getAllFpcPrograms(){
+ const out=[];const seen=new Set();
+ Object.keys(fpcSchedule).forEach(day=>fpcSchedule[day].forEach(slot=>{
+  const raw=slot[1];if(/back to back|tilawat-e-quran/i.test(raw))return;
+  const parts=raw.split(" — ");const host=/^RJ /i.test(parts[0])?parts[0]:"AAN FM 91.60 Khanewal";
+  const show=parts.length>1?parts.slice(1).join(" — "):(/^RJ /i.test(raw)?"AAN FM Live with "+raw:raw);
+  const key=show+"|"+host;if(seen.has(key))return;seen.add(key);
+  out.push({time:slot[0],show,host,description:programDescription(show,host)});
+ }));
+ return out;
+}
+function renderFpcGallery(){
+ const grid=document.getElementById("fpcGalleryGrid");if(!grid)return;
+ const programs=getAllFpcPrograms();grid.innerHTML="";
+ programs.forEach((p,i)=>{
+  const card=document.createElement("article");card.className="fpc-gallery-card";
+  const mic=document.createElement("div");mic.className="fpc-mic";mic.textContent="🎙️";
+  const title=document.createElement("h3");title.textContent=p.show;
+  const host=document.createElement("p");host.className="fpc-gallery-host";host.textContent=p.host;
+  const desc=document.createElement("p");desc.className="fpc-gallery-description";desc.textContent=p.description;
+  const time=document.createElement("span");time.textContent=p.time+" · FPC JAN–MAR 2027";
+  card.append(mic,title,host,desc,time);grid.appendChild(card);
+ });
+ const rjCards=document.querySelectorAll(".aan-rj-card");
+ rjCards.forEach(card=>{
+  const heading=card.querySelector("h3");if(!heading)return;
+  const name=heading.textContent.trim();
+  const matches=programs.filter(p=>p.host===name);
+  const p=card.querySelector("p");
+  if(p)p.textContent=matches.length?matches.map(x=>x.show).join(" • "):"AAN FM 91.60 Khanewal";
+  let detail=card.querySelector(".rj-program-detail");
+  if(!detail){detail=document.createElement("small");detail.className="rj-program-detail";card.appendChild(detail);}
+  detail.textContent=matches.length?matches.map(x=>x.time).join(" | "):"On-air presenter · AAN FM 91.60";
+ });
+}
+function renderDaypartSlides(){
+ const root=document.getElementById("daypartTrack");if(!root)return;
+ const groups=[
+  {name:"MORNING SHOWS",range:"06:00 AM – 12:00 PM",desc:"Start your day with recitation, morning energy, music and familiar voices.",test:t=>mins(t[0].split("–")[0])>=360&&mins(t[0].split("–")[0])<720},
+  {name:"NOON SHOWS",range:"12:00 PM – 02:00 PM",desc:"Midday music and regional sounds from AAN FM 91.60.",test:t=>mins(t[0].split("–")[0])>=720&&mins(t[0].split("–")[0])<840},
+  {name:"AFTERNOON SHOWS",range:"02:00 PM – 06:00 PM",desc:"Afternoon companionship with presenters, music and listener favourites.",test:t=>mins(t[0].split("–")[0])>=840&&mins(t[0].split("–")[0])<1080},
+  {name:"EVENING DRIVE TIME",range:"06:00 PM – 08:00 PM",desc:"Ease into the evening with regional voices, music and entertainment.",test:t=>mins(t[0].split("–")[0])>=1080&&mins(t[0].split("–")[0])<1200},
+  {name:"NIGHT SHOWS",range:"08:00 PM – 10:00 PM",desc:"Evening programmes, conversations and music to keep you company.",test:t=>mins(t[0].split("–")[0])>=1200&&mins(t[0].split("–")[0])<1320},
+  {name:"MIDNIGHT & LATE NIGHT",range:"10:00 PM – 12:00 AM",desc:"Poetry, ghazals, soulful music and late-night companionship.",test:t=>mins(t[0].split("–")[0])>=1320}
+ ];
+ root.innerHTML='<button class="slide-arrow" id="daypartPrev" type="button" aria-label="Previous show category">‹</button><div class="daypart-viewport"><div class="daypart-track-inner" id="daypartInner"></div></div><button class="slide-arrow" id="daypartNext" type="button" aria-label="Next show category">›</button>';
+ const inner=document.getElementById("daypartInner");
+ groups.forEach((g,i)=>{
+  const card=document.createElement("article");card.className="daypart-slide";
+  const number=document.createElement("div");number.className="daypart-slide-number";number.textContent="AAN FM 91.60 · SHOW COLLECTION "+String(i+1).padStart(2,"0");
+  const h=document.createElement("h3");h.textContent=g.name;
+  const time=document.createElement("div");time.className="daypart-time";time.textContent=g.range;
+  const desc=document.createElement("p");desc.textContent=g.desc;
+  const list=document.createElement("ul");
+  const unique=new Map();
+  Object.values(fpcSchedule).flat().filter(g.test).forEach(slot=>{
+   if(/back to back/i.test(slot[1]))return;
+   const parts=slot[1].split(" — ");const host=/^RJ /i.test(parts[0])?parts[0]:"AAN FM";
+   const show=parts.length>1?parts.slice(1).join(" — "):slot[1];
+   unique.set(show+"|"+host,{show,host,time:slot[0]});
+  });
+  unique.forEach(p=>{const li=document.createElement("li");li.textContent=p.show+" — "+p.host+" ("+p.time+")";list.appendChild(li);});
+  if(!list.children.length){const li=document.createElement("li");li.textContent="Back To Back music selection";list.appendChild(li);}
+  card.append(number,h,time,desc,list);inner.appendChild(card);
+ });
+ let index=0;function move(n){index=(n+groups.length)%groups.length;inner.style.transform="translateX(-"+(index*100)+"%)";}
+ document.getElementById("daypartPrev").onclick=()=>move(index-1);
+ document.getElementById("daypartNext").onclick=()=>move(index+1);
+ if(window.aanDaypartTimer)clearInterval(window.aanDaypartTimer);
+ window.aanDaypartTimer=setInterval(()=>move(index+1),5500);
+ root.onmouseenter=()=>clearInterval(window.aanDaypartTimer);
+ root.onmouseleave=()=>window.aanDaypartTimer=setInterval(()=>move(index+1),5500);
+ move(0);
+}
 function setupAirCarousel(){
  const track=document.getElementById("airCarouselTrack");if(!track)return;
- let index=1;function move(n){index=(n+3)%3;track.style.transform="translateX(-"+(index*100)+"%)";document.querySelectorAll("[data-air-slide]").forEach((d,i)=>d.classList.toggle("active",i===index));}
+ let index=1;function move(n){index=(n+3)%3;track.style.transform="translateX(-"+(index*33.333333)+"%)";document.querySelectorAll("[data-air-slide]").forEach((d,i)=>d.classList.toggle("active",i===index));}
  document.getElementById("airPrev").onclick=()=>move(index-1);document.getElementById("airNext").onclick=()=>move(index+1);
  document.querySelectorAll("[data-air-slide]").forEach(d=>d.onclick=()=>move(Number(d.dataset.airSlide)));
  if(window.aanAirSlideTimer)clearInterval(window.aanAirSlideTimer);window.aanAirSlideTimer=setInterval(()=>move(index+1),4500);move(1);
