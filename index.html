@@ -70,6 +70,17 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 .fpc-gallery-card{border-radius:15px;padding:20px;background:linear-gradient(145deg,#18394a,#202b3a);color:#fff;min-height:145px;display:flex;flex-direction:column;justify-content:center}
 .fpc-gallery-card .fpc-mic{font-size:30px}.fpc-gallery-card h3{margin:8px 0}.fpc-gallery-card p{margin:3px 0;color:#cbd5df}.fpc-gallery-card span{font-size:13px;color:#9dd8c7}
 @media(max-width:600px){.program-air-panels{grid-template-columns:1fr}}
+</style><style>
+#fpcGalleryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.daypart-section{overflow:hidden}
+#daypartTrack{display:flex;align-items:center;gap:10px;position:relative}
+.daypart-viewport{overflow:hidden;flex:1;width:100%}
+.daypart-track-inner{display:flex;transition:transform .65s ease;width:100%}
+.daypart-slide{box-sizing:border-box;flex:0 0 100%;min-height:300px;scroll-snap-align:unset;border-radius:18px;padding:25px 30px;background:linear-gradient(135deg,#143b50,#202c42);border:1px solid #ffffff25;color:#fff;box-shadow:0 10px 28px #0003}
+.daypart-slide ul{columns:2;column-gap:30px}.daypart-slide li{break-inside:avoid;margin:9px 0}
+.daypart-slide-number{font-size:12px;letter-spacing:3px;color:#8ed6c1}
+.slide-arrow{border:0;border-radius:50%;width:42px;height:42px;flex:0 0 42px;background:#70b84a;color:#10202a;font-size:28px;cursor:pointer}
+@media(max-width:650px){.daypart-slide{padding:20px 16px;min-height:360px}.daypart-slide ul{columns:1}.fpc-gallery-card{min-height:135px}}
 </style></head>
 
 <body>
@@ -411,23 +422,30 @@ const dayparts=[
 ];
 function renderDaypartSlides(){
  const track=document.getElementById("daypartTrack");if(!track)return;
- track.innerHTML=dayparts.map(part=>{
+ const cards=dayparts.map((part,i)=>{
   const lines=[];
-  fpcSchedule.forEach((list,day)=>list.forEach(slot=>{
-   const st=mins(slot[0].split("–")[0]),en=mins(slot[0].split("–")[1]);
-   if(st>=part.start&&st<part.end)lines.push("<li><strong>"+dayNames[day]+"</strong>: "+slot[1]+" <small>("+slot[0]+")</small></li>");
+  Object.keys(fpcSchedule).forEach(day=>fpcSchedule[day].forEach(slot=>{
+   const st=mins(slot[0].split("–")[0]);
+   if(st>=part.start&&st<part.end)lines.push("<li><strong>"+dayNames[Number(day)]+"</strong>: "+slot[1]+" <small>("+slot[0]+")</small></li>");
   }));
-  return '<article class="daypart-slide"><h3>'+part.name+'</h3><div class="daypart-time">'+part.time+'</div><ul>'+lines.join("")+'</ul></article>';
+  return '<article class="daypart-slide"><div class="daypart-slide-number">0'+(i+1)+'</div><h3>'+part.name+'</h3><div class="daypart-time">'+part.time+'</div><ul>'+lines.join("")+'</ul></article>';
  }).join("");
+ track.innerHTML='<button class="slide-arrow prev" type="button" aria-label="Previous slide">‹</button><div class="daypart-viewport"><div class="daypart-track-inner">'+cards+'</div></div><button class="slide-arrow next" type="button" aria-label="Next slide">›</button>';
+ const inner=track.querySelector(".daypart-track-inner");
+ let index=0;
+ function move(n){const items=inner.children;index=(n+items.length)%items.length;inner.style.transform="translateX(-"+(index*100)+"%)";}
+ track.querySelector(".slide-arrow.prev").onclick=()=>move(index-1);
+ track.querySelector(".slide-arrow.next").onclick=()=>move(index+1);
+ if(window.aanDaypartTimer)clearInterval(window.aanDaypartTimer);
+ window.aanDaypartTimer=setInterval(()=>move(index+1),5000);
 }
 function renderFpcGallery(){
  const grid=document.getElementById("fpcGalleryGrid");if(!grid)return;
- const seen=new Set(),cards=[];
- fpcSchedule.forEach((list,day)=>list.forEach(slot=>{
+ const cards=[];
+ Object.keys(fpcSchedule).forEach(day=>fpcSchedule[day].forEach(slot=>{
   if(slot[1]==="Back To Back"||slot[1].startsWith("Tilawat-e-Quran"))return;
-  const key=slot[1];if(seen.has(key))return;seen.add(key);
   const info=formatSlot(slot);
-  cards.push('<article class="fpc-gallery-card"><div class="fpc-mic">🎙️</div><h3>'+info.show+'</h3><p>'+info.host+'</p><span>'+dayNames[day]+' · '+slot[0]+'</span></article>');
+  cards.push('<article class="fpc-gallery-card"><div class="fpc-mic">🎙️</div><h3>'+info.show+'</h3><p>'+info.host+'</p><span>'+dayNames[Number(day)]+' · '+slot[0]+'</span></article>');
  }));
  grid.innerHTML=cards.join("");
 }
@@ -695,7 +713,7 @@ show('Press Start to listen','READY');
     </div>
 
 
-    <div class="aan-gallery-grid" id="fpcGalleryGrid"></div>/div>
+    <div class="aan-gallery-grid" id="fpcGalleryGrid"></div>
 
 </section>
 
