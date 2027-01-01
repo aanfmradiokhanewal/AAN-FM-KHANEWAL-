@@ -81,6 +81,21 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 .daypart-slide-number{font-size:12px;letter-spacing:3px;color:#8ed6c1}
 .slide-arrow{border:0;border-radius:50%;width:42px;height:42px;flex:0 0 42px;background:#70b84a;color:#10202a;font-size:28px;cursor:pointer}
 @media(max-width:650px){.daypart-slide{padding:20px 16px;min-height:360px}.daypart-slide ul{columns:1}.fpc-gallery-card{min-height:135px}}
+</style><style>
+.program-air-carousel{max-width:1100px;margin:26px auto;overflow:hidden;border-radius:22px;position:relative}
+.air-carousel-track{display:flex;width:300%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.air-slide{box-sizing:border-box;flex:0 0 33.333333%;min-height:260px;padding:34px 42px;color:#fff;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(130deg,#152e43,#24485c)}
+.air-slide.current{background:linear-gradient(130deg,#173d39,#1d6655)}
+.air-slide.previous{background:linear-gradient(130deg,#29364a,#45536b)}
+.air-slide.next{background:linear-gradient(130deg,#4a2c25,#85502e)}
+.air-slide-label{font-weight:800;letter-spacing:1.4px;margin-bottom:20px}.air-slide-kicker{font-size:12px;letter-spacing:2px;opacity:.75}
+.air-slide h2{font-size:clamp(24px,4vw,38px);margin:8px 0}.air-slide p{font-size:18px;margin:4px 0 14px}.air-slide strong{font-size:14px;color:#d6f1e8}
+.air-carousel-controls{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px;background:#101c29}
+.air-carousel-controls>button{border:0;border-radius:50%;width:38px;height:38px;font-size:26px;background:#78bd50;color:#10202a;cursor:pointer}
+.air-carousel-dots{display:flex;gap:9px}.air-carousel-dots button{width:10px;height:10px;border:0;border-radius:50%;background:#718090;padding:0}.air-carousel-dots button.active{background:#9bd86d;transform:scale(1.35)}
+#fpcGalleryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fpc-gallery-card{border-radius:15px;padding:20px;background:linear-gradient(145deg,#18394a,#202b3a);color:#fff;min-height:145px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:600px){.air-slide{min-height:250px;padding:25px 22px}.air-slide p{font-size:16px}}
 </style></head>
 
 <body>
@@ -274,16 +289,12 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
 .program-air-copy .program-air-title{margin:0}
 @media(max-width:480px){.program-air-main{gap:14px}.program-air-photo{width:92px;height:110px;border-radius:11px}.program-air-card{padding:20px 17px}}
 </style>
-<div class="program-air-panels" aria-label="AAN FM automatic program information">
-<section id="nowOnAir" class="program-air-card current" aria-label="Current scheduled program">
-<div class="program-air-top"><span><span class="program-air-dot"></span>NOW ON AIR</span><span class="program-air-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
-<div class="program-air-main"><img class="program-air-photo" id="airPhoto" src="images/rj-gn-khan.jpg" alt="Current AAN FM radio presenter"><div class="program-air-copy"><div class="program-air-kicker">YOU ARE LISTENING TO</div><h2 class="program-air-title" id="airShow">AAN FM Khanewal</h2><div class="program-air-host" id="airHost">Har Dil Ki Awaaz</div><div class="program-air-time" id="airTime">Pakistan Standard Time</div><div class="program-air-foot">AAN FM 91.60 KHANEWAL · HAR DIL KI AWAAZ</div></div></div>
-</section>
-<section id="nextOnAir" class="program-air-card next" aria-label="Next scheduled program">
-<div class="program-air-top"><span>UP NEXT</span><span>📻 AAN FM 91.60</span></div>
-<div class="program-air-main"><img class="program-air-photo" id="nextPhoto" src="https://avatars.githubusercontent.com/u/310042517?v=4" alt="Next AAN FM radio presenter"><div class="program-air-copy"><div class="program-air-kicker">COMING UP NEXT</div><h2 class="program-air-title" id="nextShow">Stay Tuned</h2><div class="program-air-host" id="nextHost">Your favourite voices on AAN FM</div><div class="program-air-time" id="nextTime">Check today's schedule</div><div class="program-air-foot">AUTOMATIC PROGRAM SCHEDULE · PAKISTAN TIME</div></div></div>
-</section>
-<section id="previousOnAir" class="program-air-card previous" aria-label="Previous scheduled program"><div class="program-air-top"><span>PREVIOUS PROGRAM</span><span>📻 AAN FM 91.60</span></div><div class="program-air-main"><div class="program-air-copy"><div class="program-air-kicker">JUST FINISHED</div><h2 class="program-air-title" id="previousShow">Stay Tuned</h2><div class="program-air-host" id="previousHost">AAN FM 91.60 Khanewal</div><div class="program-air-time" id="previousTime">Previous slot · PKT</div></div></div></section>
+<div class="program-air-carousel" id="programAirCarousel" aria-label="Previous, current and next AAN FM programmes">
+<div class="air-carousel-track" id="airCarouselTrack">
+<article class="air-slide previous" id="previousOnAir"><div class="air-slide-label">⏮ PREVIOUS PROGRAM</div><div class="air-slide-kicker">JUST FINISHED</div><h2 id="previousShow">Loading previous show...</h2><p id="previousHost">AAN FM 91.60 Khanewal</p><strong id="previousTime">PKT</strong></article>
+<article class="air-slide current" id="nowOnAir"><div class="air-slide-label">🔴 NOW ON AIR</div><div class="air-slide-kicker">YOU ARE LISTENING TO</div><h2 id="airShow">Loading current show...</h2><p id="airHost">AAN FM 91.60 Khanewal</p><strong id="airTime">Pakistan Standard Time</strong></article>
+<article class="air-slide next" id="nextOnAir"><div class="air-slide-label">⏭ COMING UP NEXT</div><div class="air-slide-kicker">UP NEXT ON AAN FM</div><h2 id="nextShow">Loading next show...</h2><p id="nextHost">AAN FM 91.60 Khanewal</p><strong id="nextTime">PKT</strong></article>
+</div><div class="air-carousel-controls"><button type="button" id="airPrev" aria-label="Previous information slide">‹</button><div class="air-carousel-dots"><button type="button" data-air-slide="0" aria-label="Previous programme"></button><button type="button" data-air-slide="1" aria-label="Current programme"></button><button type="button" data-air-slide="2" aria-label="Next programme"></button></div><button type="button" id="airNext" aria-label="Next information slide">›</button></div>
 </div>
 <section class="aan-section daypart-section" id="daypartSlides"><div class="aan-section-heading"><span>📻</span><h2>Explore Our Shows</h2><p>Morning, Noon, Afternoon, Evening Drive, Night & Midnight on AAN FM 91.60</p></div><div class="daypart-track" id="daypartTrack"></div></section>
 <script>
@@ -384,71 +395,30 @@ const rjPhotos={
 };
 const defaultRjPhoto="https://avatars.githubusercontent.com/u/310042517?v=4";
 function photoFor(slot){const m=slot?.[1]?.match(/RJ [^—]+/);return m?(rjPhotos[m[0].trim()]||defaultRjPhoto):defaultRjPhoto;}
-function mins(s){const m=s.trim().match(/^(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);return m?((Number(m[1])%12)+(m[3].toUpperCase()==="PM"?12:0))*60+Number(m[2]):NaN;}
+function mins(s){const m=s.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);return m?((Number(m[1])%12)+(m[3].toUpperCase()==="PM"?12:0))*60+Number(m[2]):NaN;}
 function formatSlot(slot){const names=slot[1].split(" — ");if(names.length>1)return {show:names.slice(1).join(" — "),host:"With "+names[0]};if(/^RJ /i.test(names[0]))return {show:"Radio Program",host:names[0]};return {show:names[0],host:"AAN FM 91.60 Khanewal"};}
 function refresh(){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
- const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), now=Number(p.hour)*60+Number(p.minute);
- const todays=fpcSchedule[day]||[], slots=todays.map(x=>({raw:x,start:mins(x[0].split("–")[0]),end:mins(x[0].split("–")[1])}));
+ const day=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday),now=Number(p.hour)*60+Number(p.minute);
+ const slots=(fpcSchedule[day]||[]).map(raw=>({raw,start:mins(raw[0].split("–")[0]),end:mins(raw[0].split("–")[1])}));
  let index=slots.findIndex(x=>now>=x.start&&now<(x.end===0?1440:x.end));
- let current=index>=0?slots[index].raw:null, next=null, nextDay=day, previous=null;
- if(index>=0){ next=slots[index+1]?.raw||null; previous=slots[index-1]?.raw||null; if(!previous){const pd=(day+6)%7;previous=(fpcSchedule[pd]||[]).slice(-1)[0]||null;} }
- else {const future=slots.find(x=>x.start>now);if(future){next=future.raw;const fi=slots.indexOf(future);previous=fi>0?slots[fi-1].raw:(fpcSchedule[(day+6)%7]||[]).slice(-1)[0]||null;}else{nextDay=(day+1)%7;next=(fpcSchedule[nextDay]||[])[0]||null;previous=slots.slice(-1)[0]?.raw||null;}}
- const showEl=document.getElementById("airShow"),hostEl=document.getElementById("airHost"),timeEl=document.getElementById("airTime");
- document.getElementById("airPhoto").src=photoFor(current);
- document.getElementById("nextPhoto").src=photoFor(next);
- document.getElementById("airPhoto").alt=current?("Presenter for "+formatSlot(current).show):"AAN FM presenter";
- document.getElementById("nextPhoto").alt=next?("Presenter for "+formatSlot(next).show):"AAN FM presenter";
- if(current){const info=formatSlot(current);showEl.textContent=info.show;hostEl.textContent=info.host;timeEl.textContent=current[0]+" · PKT";}
- else{showEl.textContent="AAN FM Music & Entertainment";hostEl.textContent="No scheduled RJ programme at this time";timeEl.textContent="Please stay tuned · PKT";}
- const prevInfo=previous?formatSlot(previous):{show:"No previous programme",host:"AAN FM 91.60 Khanewal"};
- document.getElementById("previousShow").textContent=prevInfo.show;
- document.getElementById("previousHost").textContent=prevInfo.host;
- document.getElementById("previousTime").textContent=previous?previous[0]+" · PKT":"Previous slot unavailable";
- const nextInfo=next?formatSlot(next):{show:"Stay Tuned",host:"AAN FM 91.60 Khanewal"};
- document.getElementById("nextShow").textContent=nextInfo.show;
- document.getElementById("nextHost").textContent=nextInfo.host;
- document.getElementById("nextTime").textContent=next?next[0]+" · PKT":"Check today's schedule";
+ let current=index>=0?slots[index].raw:null,previous=null,next=null;
+ if(index>=0){previous=index>0?slots[index-1].raw:(fpcSchedule[(day+6)%7]||[]).slice(-1)[0];next=slots[index+1]?.raw||(fpcSchedule[(day+1)%7]||[])[0];}
+ else {const upcoming=slots.findIndex(x=>x.start>now);if(upcoming>=0){next=slots[upcoming].raw;previous=upcoming>0?slots[upcoming-1].raw:(fpcSchedule[(day+6)%7]||[]).slice(-1)[0];}else{previous=slots.slice(-1)[0]?.raw;next=(fpcSchedule[(day+1)%7]||[])[0];}}
+ function put(prefix,slot,empty){const info=slot?formatSlot(slot):empty;const title=document.getElementById(prefix+"Show"),host=document.getElementById(prefix+"Host"),time=document.getElementById(prefix+"Time");if(title)title.textContent=info.show;if(host)host.textContent=info.host;if(time)time.textContent=slot?slot[0]+" · PKT":"AAN FM 91.60 · PKT";}
+ put("previous",previous,{show:"No previous programme",host:"AAN FM 91.60 Khanewal"});
+ put("air",current,{show:"No scheduled programme",host:"AAN FM 91.60 Khanewal"});
+ put("next",next,{show:"No upcoming programme",host:"AAN FM 91.60 Khanewal"});
 }
-const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const dayparts=[
- {name:"Morning Shows",time:"08:00 AM – 10:00 AM",start:480,end:600},
- {name:"Noon Shows",time:"10:00 AM – 12:00 PM",start:600,end:720},
- {name:"Afternoon Shows",time:"12:00 PM – 04:00 PM",start:720,end:960},
- {name:"Evening Drive Time",time:"04:00 PM – 08:00 PM",start:960,end:1200},
- {name:"Night Shows",time:"08:00 PM – 10:00 PM",start:1200,end:1320},
- {name:"Midnight Shows",time:"10:00 PM – 12:00 AM",start:1320,end:1440}
-];
-function renderDaypartSlides(){
- const track=document.getElementById("daypartTrack");if(!track)return;
- const cards=dayparts.map((part,i)=>{
-  const lines=[];
-  Object.keys(fpcSchedule).forEach(day=>fpcSchedule[day].forEach(slot=>{
-   const st=mins(slot[0].split("–")[0]);
-   if(st>=part.start&&st<part.end)lines.push("<li><strong>"+dayNames[Number(day)]+"</strong>: "+slot[1]+" <small>("+slot[0]+")</small></li>");
-  }));
-  return '<article class="daypart-slide"><div class="daypart-slide-number">0'+(i+1)+'</div><h3>'+part.name+'</h3><div class="daypart-time">'+part.time+'</div><ul>'+lines.join("")+'</ul></article>';
- }).join("");
- track.innerHTML='<button class="slide-arrow prev" type="button" aria-label="Previous slide">‹</button><div class="daypart-viewport"><div class="daypart-track-inner">'+cards+'</div></div><button class="slide-arrow next" type="button" aria-label="Next slide">›</button>';
- const inner=track.querySelector(".daypart-track-inner");
- let index=0;
- function move(n){const items=inner.children;index=(n+items.length)%items.length;inner.style.transform="translateX(-"+(index*100)+"%)";}
- track.querySelector(".slide-arrow.prev").onclick=()=>move(index-1);
- track.querySelector(".slide-arrow.next").onclick=()=>move(index+1);
- if(window.aanDaypartTimer)clearInterval(window.aanDaypartTimer);
- window.aanDaypartTimer=setInterval(()=>move(index+1),5000);
+function setupAirCarousel(){
+ const track=document.getElementById("airCarouselTrack");if(!track)return;
+ let index=1;function move(n){index=(n+3)%3;track.style.transform="translateX(-"+(index*100)+"%)";document.querySelectorAll("[data-air-slide]").forEach((d,i)=>d.classList.toggle("active",i===index));}
+ document.getElementById("airPrev").onclick=()=>move(index-1);document.getElementById("airNext").onclick=()=>move(index+1);
+ document.querySelectorAll("[data-air-slide]").forEach(d=>d.onclick=()=>move(Number(d.dataset.airSlide)));
+ if(window.aanAirSlideTimer)clearInterval(window.aanAirSlideTimer);window.aanAirSlideTimer=setInterval(()=>move(index+1),4500);move(1);
 }
-function renderFpcGallery(){
- const grid=document.getElementById("fpcGalleryGrid");if(!grid)return;
- const cards=[];
- Object.keys(fpcSchedule).forEach(day=>fpcSchedule[day].forEach(slot=>{
-  if(slot[1]==="Back To Back"||slot[1].startsWith("Tilawat-e-Quran"))return;
-  const info=formatSlot(slot);
-  cards.push('<article class="fpc-gallery-card"><div class="fpc-mic">🎙️</div><h3>'+info.show+'</h3><p>'+info.host+'</p><span>'+dayNames[Number(day)]+' · '+slot[0]+'</span></article>');
- }));
- grid.innerHTML=cards.join("");
-}
+setupAirCarousel();
 renderDaypartSlides();renderFpcGallery();
 
 refresh();setInterval(refresh,15000);
