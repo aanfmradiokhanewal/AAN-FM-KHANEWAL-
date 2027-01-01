@@ -96,6 +96,30 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 #fpcGalleryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .fpc-gallery-card{border-radius:15px;padding:20px;background:linear-gradient(145deg,#18394a,#202b3a);color:#fff;min-height:145px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:600px){.air-slide{min-height:370px;padding:30px 22px}.air-slide h2{font-size:34px}.air-slide p{font-size:19px}}\n.fpc-gallery-card{min-height:245px;padding:26px;border:1px solid #ffffff22;box-shadow:0 12px 30px #0003}.fpc-gallery-card h3{font-size:23px;line-height:1.2}.fpc-gallery-host{font-weight:800;color:#fff!important}.fpc-gallery-description{line-height:1.5;font-size:14px}.rj-program-detail{display:block;margin-top:10px;color:#9dd8c7;font-weight:700;font-size:12px}
+</style><style>
+/* Program gallery and compact show-category slides */
+#fpcGalleryGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px;margin-top:24px}
+.fpc-gallery-card{min-height:220px!important;padding:22px!important;display:flex!important;flex-direction:column;gap:9px;background:linear-gradient(145deg,#192c3b,#252d3b)!important;border:1px solid #435366;border-radius:16px;color:#fff}
+.fpc-gallery-card h3{font-size:22px;line-height:1.25;margin:2px 0 4px}
+.fpc-gallery-card .fpc-mic{font-size:27px}
+.fpc-gallery-host{font-size:15px;font-weight:800;color:#a8e5d1!important;margin:0}
+.fpc-gallery-description{font-size:14px;line-height:1.5;color:#e1e6ed!important;margin:0}
+.fpc-gallery-card span{font-size:12px;font-weight:800;color:#f3cb69!important;margin-top:auto}
+#daypartSlides{overflow:hidden}
+#daypartTrack{display:block!important;max-width:760px;margin:18px auto 0}
+.daypart-viewport{overflow:hidden;width:100%;border-radius:16px}
+.daypart-track-inner{display:flex;width:100%;transition:transform .7s ease}
+.daypart-slide.daypart-compact{box-sizing:border-box;flex:0 0 100%;min-height:0!important;height:auto;padding:20px 22px!important;border-radius:16px;background:linear-gradient(135deg,#172d3d,#263747);border:1px solid #46586b;box-shadow:0 10px 28px #0004}
+.daypart-compact h3{font-size:20px;margin:8px 0 14px;color:#fff}
+.daypart-slide-number{font-size:11px;letter-spacing:1.5px;color:#9bdcc7}
+.daypart-program-list{display:grid;grid-template-columns:1fr;gap:8px}
+.daypart-program-item{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:11px 13px;border-radius:10px;background:#ffffff0c;border:1px solid #ffffff18}
+.daypart-program-item strong{font-size:15px;color:#fff}
+.daypart-program-item span{font-size:13px;color:#cbd5df}
+.daypart-program-item b{font-size:12px;color:#f4d27c;grid-column:1/-1}
+.daypart-controls{display:flex;justify-content:center;align-items:center;gap:22px;padding-top:12px}
+.daypart-controls span{font-size:12px;color:#cbd5df;font-weight:700;letter-spacing:1px}
+@media(max-width:600px){#fpcGalleryGrid{grid-template-columns:1fr!important}.daypart-slide.daypart-compact{padding:17px!important}.daypart-program-item strong{font-size:14px}}
 </style></head>
 
 <body>
@@ -441,67 +465,76 @@ function getAllFpcPrograms(){
  }));
  return out;
 }
+
 function renderFpcGallery(){
  const grid=document.getElementById("fpcGalleryGrid");if(!grid)return;
  const programs=getAllFpcPrograms();grid.innerHTML="";
- programs.forEach((p,i)=>{
+ if(!programs.length){grid.innerHTML='<p class="gallery-empty">FPC programme details are being loaded. Please refresh shortly.</p>';return;}
+ programs.forEach(p=>{
   const card=document.createElement("article");card.className="fpc-gallery-card";
-  const mic=document.createElement("div");mic.className="fpc-mic";mic.textContent="🎙️";
+  card.innerHTML='<div class="fpc-mic" aria-hidden="true">🎙️</div>';
   const title=document.createElement("h3");title.textContent=p.show;
   const host=document.createElement("p");host.className="fpc-gallery-host";host.textContent=p.host;
   const desc=document.createElement("p");desc.className="fpc-gallery-description";desc.textContent=p.description;
   const time=document.createElement("span");time.textContent=p.time+" · FPC JAN–MAR 2027";
-  card.append(mic,title,host,desc,time);grid.appendChild(card);
+  card.append(title,host,desc,time);grid.appendChild(card);
  });
- const rjCards=document.querySelectorAll(".aan-rj-card");
- rjCards.forEach(card=>{
+ document.querySelectorAll(".aan-rj-card").forEach(card=>{
   const heading=card.querySelector("h3");if(!heading)return;
-  const name=heading.textContent.trim();
-  const matches=programs.filter(p=>p.host===name);
-  const p=card.querySelector("p");
-  if(p)p.textContent=matches.length?matches.map(x=>x.show).join(" • "):"AAN FM 91.60 Khanewal";
+  const name=heading.textContent.trim(),matches=programs.filter(p=>p.host===name);
   let detail=card.querySelector(".rj-program-detail");
   if(!detail){detail=document.createElement("small");detail.className="rj-program-detail";card.appendChild(detail);}
-  detail.textContent=matches.length?matches.map(x=>x.time).join(" | "):"On-air presenter · AAN FM 91.60";
+  detail.textContent=matches.length?matches.map(x=>x.show+" ("+x.time+")").join(" • "):"AAN FM 91.60 Khanewal presenter";
  });
 }
 function renderDaypartSlides(){
  const root=document.getElementById("daypartTrack");if(!root)return;
  const groups=[
-  {name:"MORNING SHOWS",range:"06:00 AM – 12:00 PM",desc:"Start your day with recitation, morning energy, music and familiar voices.",test:t=>mins(t[0].split("–")[0])>=360&&mins(t[0].split("–")[0])<720},
-  {name:"NOON SHOWS",range:"12:00 PM – 02:00 PM",desc:"Midday music and regional sounds from AAN FM 91.60.",test:t=>mins(t[0].split("–")[0])>=720&&mins(t[0].split("–")[0])<840},
-  {name:"AFTERNOON SHOWS",range:"02:00 PM – 06:00 PM",desc:"Afternoon companionship with presenters, music and listener favourites.",test:t=>mins(t[0].split("–")[0])>=840&&mins(t[0].split("–")[0])<1080},
-  {name:"EVENING DRIVE TIME",range:"06:00 PM – 08:00 PM",desc:"Ease into the evening with regional voices, music and entertainment.",test:t=>mins(t[0].split("–")[0])>=1080&&mins(t[0].split("–")[0])<1200},
-  {name:"NIGHT SHOWS",range:"08:00 PM – 10:00 PM",desc:"Evening programmes, conversations and music to keep you company.",test:t=>mins(t[0].split("–")[0])>=1200&&mins(t[0].split("–")[0])<1320},
-  {name:"MIDNIGHT & LATE NIGHT",range:"10:00 PM – 12:00 AM",desc:"Poetry, ghazals, soulful music and late-night companionship.",test:t=>mins(t[0].split("–")[0])>=1320}
+  {name:"🌅 MORNING",from:360,to:720},
+  {name:"☀️ NOON",from:720,to:840},
+  {name:"🌤️ AFTERNOON",from:840,to:1080},
+  {name:"🚗 EVENING DRIVE",from:1080,to:1200},
+  {name:"🌙 NIGHT",from:1200,to:1320},
+  {name:"✨ LATE NIGHT",from:1320,to:1440}
  ];
- root.innerHTML='<button class="slide-arrow" id="daypartPrev" type="button" aria-label="Previous show category">‹</button><div class="daypart-viewport"><div class="daypart-track-inner" id="daypartInner"></div></div><button class="slide-arrow" id="daypartNext" type="button" aria-label="Next show category">›</button>';
- const inner=document.getElementById("daypartInner");
- groups.forEach((g,i)=>{
-  const card=document.createElement("article");card.className="daypart-slide";
-  const number=document.createElement("div");number.className="daypart-slide-number";number.textContent="AAN FM 91.60 · SHOW COLLECTION "+String(i+1).padStart(2,"0");
-  const h=document.createElement("h3");h.textContent=g.name;
-  const time=document.createElement("div");time.className="daypart-time";time.textContent=g.range;
-  const desc=document.createElement("p");desc.textContent=g.desc;
-  const list=document.createElement("ul");
-  const unique=new Map();
-  Object.values(fpcSchedule).flat().filter(g.test).forEach(slot=>{
-   if(/back to back/i.test(slot[1]))return;
-   const parts=slot[1].split(" — ");const host=/^RJ /i.test(parts[0])?parts[0]:"AAN FM";
-   const show=parts.length>1?parts.slice(1).join(" — "):slot[1];
-   unique.set(show+"|"+host,{show,host,time:slot[0]});
+ const entries=[];
+ groups.forEach(g=>{
+  const map=new Map();
+  Object.values(fpcSchedule).flat().forEach(slot=>{
+   const start=mins(slot[0].split("–")[0]);
+   if(start<g.from||start>=g.to||/back to back|tilawat/i.test(slot[1]))return;
+   const parts=slot[1].split(" — ");
+   const host=/^RJ /i.test(parts[0])?parts[0]:"AAN FM 91.60";
+   const show=parts.length>1?parts.slice(1).join(" — "):(/^RJ /i.test(slot[1])?"AAN FM Live Show":slot[1]);
+   const key=show+"|"+host+"|"+slot[0];
+   map.set(key,{show,host,time:slot[0]});
   });
-  unique.forEach(p=>{const li=document.createElement("li");li.textContent=p.show+" — "+p.host+" ("+p.time+")";list.appendChild(li);});
-  if(!list.children.length){const li=document.createElement("li");li.textContent="Back To Back music selection";list.appendChild(li);}
-  card.append(number,h,time,desc,list);inner.appendChild(card);
+  const items=Array.from(map.values());
+  if(!items.length)items.push({show:"Back To Back Music",host:"AAN FM 91.60",time:"As scheduled"});
+  entries.push({name:g.name,items});
  });
- let index=0;function move(n){index=(n+groups.length)%groups.length;inner.style.transform="translateX(-"+(index*100)+"%)";}
+ root.innerHTML='<div class="daypart-viewport"><div class="daypart-track-inner" id="daypartInner"></div></div><div class="daypart-controls"><button class="slide-arrow" id="daypartPrev" type="button" aria-label="Previous">‹</button><span id="daypartCounter">01 / 06</span><button class="slide-arrow" id="daypartNext" type="button" aria-label="Next">›</button></div>';
+ const inner=document.getElementById("daypartInner");
+ entries.forEach((g,i)=>{
+  const card=document.createElement("article");card.className="daypart-slide daypart-compact";
+  const label=document.createElement("div");label.className="daypart-slide-number";label.textContent="AAN FM 91.60 · "+String(i+1).padStart(2,"0")+" / 06";
+  const h=document.createElement("h3");h.textContent=g.name;
+  const list=document.createElement("div");list.className="daypart-program-list";
+  g.items.forEach(p=>{
+   const item=document.createElement("div");item.className="daypart-program-item";
+   const show=document.createElement("strong");show.textContent=p.show;
+   const host=document.createElement("span");host.textContent=p.host;
+   const time=document.createElement("b");time.textContent=p.time;
+   item.append(show,host,time);list.appendChild(item);
+  });
+  card.append(label,h,list);inner.appendChild(card);
+ });
+ let index=0;
+ function move(n){index=(n+entries.length)%entries.length;inner.style.transform="translateX(-"+(index*100)+"%)";const c=document.getElementById("daypartCounter");if(c)c.textContent=String(index+1).padStart(2,"0")+" / 06";}
  document.getElementById("daypartPrev").onclick=()=>move(index-1);
  document.getElementById("daypartNext").onclick=()=>move(index+1);
  if(window.aanDaypartTimer)clearInterval(window.aanDaypartTimer);
  window.aanDaypartTimer=setInterval(()=>move(index+1),12000);
- root.onmouseenter=()=>clearInterval(window.aanDaypartTimer);
- root.onmouseleave=()=>window.aanDaypartTimer=setInterval(()=>move(index+1),5500);
  move(0);
 }
 function setupAirCarousel(){
