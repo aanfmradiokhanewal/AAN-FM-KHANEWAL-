@@ -58,6 +58,8 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
   .program-air-top { font-size: 11px !important; letter-spacing: 1px !important; }
 }
 </style>
+
+<style>.rj-text-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;text-align:center}.rj-text-icon{font-size:52px;margin:10px 0 18px;color:#ed344d}.rj-text-card h3{margin:8px 0}.rj-text-card p{color:#aeb8c8}</style>
 </head>
 
 <body>
@@ -264,112 +266,84 @@ volume.addEventListener('input',function(){audio.volume=Number(this.value);});
 <script>
 (function(){
     const fpcSchedule = {
-
-        /* SUNDAY */
-
-        0: [
-            ["06:00 AM – 09:00 AM", "RJ Kashi Baloch — Morning Mix Mela"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi — Halla Gulla"],
-            ["12:00 PM – 02:00 PM", "Back To Back"],
-            ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial — Maher Diyan Gallan"],
-            ["04:00 PM – 06:00 PM", "RJ Hussain Raaz — Lashkary"],
-            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez — Mehfil Sajna Di"],
-            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad — Happy Life"],
-            ["10:00 PM – 12:00 AM", "RJ Tahir Warsi — Shabe-Ghazal"]
-        ],
-
-
-        /* MONDAY */
-
-        1: [
-            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "Back To Back"],
-            ["12:00 PM – 02:00 PM", "RJ Maher Akmal Sial — Maher Di Baithak"],
-            ["02:00 PM – 04:00 PM", "Back To Back"],
-            ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad — Zindagi Kay Rang"],
-            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez — Mehfil Sajna Di"],
-            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari — Oye Hoye"],
-            ["10:00 PM – 12:00 AM", "RJ Nazi Naaz — Love Beats With"]
-        ],
-
-
-        /* TUESDAY */
-
-        2: [
-            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "Back To Back"],
-            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad — Apki Pasand"],
-            ["02:00 PM – 04:00 PM", "Back To Back"],
-            ["04:00 PM – 06:00 PM", "RJ Khasta Gull — Gull Di Mehfil"],
-            ["06:00 PM – 08:00 PM", "Back To Back"],
-            ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari — Oye Hoye"],
-            ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi — Shabistan"]
-        ],
-
-
-        /* WEDNESDAY */
-
-        3: [
-            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "Back To Back"],
-            ["12:00 PM – 02:00 PM", "RJ Ghulam Nabi — Halla Gulla"],
-            ["02:00 PM – 04:00 PM", "Back To Back"],
-            ["04:00 PM – 06:00 PM", "Back To Back"],
-            ["06:00 PM – 08:00 PM", "RJ Maher Hafeez — Mehfil Sajna Di"],
-            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani — Sukh Sanehry"],
-            ["10:00 PM – 12:00 AM", "RJ Shafqat Bukhari — Raat Baat Karti Hai"]
-        ],
-
-
-        /* THURSDAY */
-
-        4: [
-            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial — Maher Diyan Gallan"],
-            ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad — Ap Ki Farmaish"],
-            ["02:00 PM – 04:00 PM", "Back To Back"],
-            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid — Ravi Dy Rang"],
-            ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi"],
-            ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen — Pattan Chana Da"],
-            ["10:00 PM – 12:00 AM", "RJ Shafqat Bukhari — Raat Baat Karti Hai"]
-        ],
-
-
-        /* FRIDAY */
-
-        5: [
-            ["06:00 AM – 09:00 AM", "RJ Shafqat Bukhari — Morning With Bukhari"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "Back To Back"],
-            ["12:00 PM – 02:00 PM", "Back To Back"],
-            ["02:00 PM – 04:00 PM", "Back To Back"],
-            ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid — Ravi Dy Rang"],
-            ["06:00 PM – 08:00 PM", "RJ Hussain Raaz — Batin Mulaqatin"],
-            ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani — Wasaib De Rang"],
-            ["10:00 PM – 12:00 AM", "RJ Khalid Mirza — Chalo Humjan Hojain"]
-        ],
-
-
-        /* SATURDAY */
-
-        6: [
-            ["06:00 AM – 09:00 AM", "RJ Kashi Baloch — Morning Mix Mela"],
-            ["09:00 AM – 10:00 AM", "Back To Back"],
-            ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi — Halla Gulla"],
-            ["12:00 PM – 02:00 PM", "Back To Back"],
-            ["02:00 PM – 04:00 PM", "RJ Muskan Khan — Pothwar Ne Rang"],
-            ["04:00 PM – 06:00 PM", "RJ Tabbasum — Punjab Dy Rang"],
-            ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial — Aap Aur Hum"],
-            ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad — Happy Life"],
-            ["10:00 PM – 12:00 AM", "Back To Back"]
-        ]
-
-    };
+  0: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Parviaz Ahmad — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi"],
+    ["12:00 PM – 02:00 PM", "Back To Back"],
+    ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial"],
+    ["04:00 PM – 06:00 PM", "RJ Fatma Khan"],
+    ["06:00 PM – 08:00 PM", "RJ Tabbasum Bhatti"],
+    ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad"],
+    ["10:00 PM – 12:00 AM", "RJ Ali Imran — Shab-e-Sukhan"]
+  ],
+  1: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Shafqat Bukhari — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "RJ Imaan Ali"],
+    ["12:00 PM – 02:00 PM", "Back To Back"],
+    ["02:00 PM – 04:00 PM", "RJ Maher Akmal Sial"],
+    ["04:00 PM – 06:00 PM", "RJ Wasim Sajjad — Link"],
+    ["06:00 PM – 08:00 PM", "Back To Back"],
+    ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari — Oye Hoye"],
+    ["10:00 PM – 12:00 AM", "RJ Nazi Naaz — Love Beats With"]
+  ],
+  2: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Shafqat Bukhari — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "Back To Back"],
+    ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad"],
+    ["02:00 PM – 04:00 PM", "Back To Back"],
+    ["04:00 PM – 06:00 PM", "RJ Sheikh Aslam"],
+    ["06:00 PM – 08:00 PM", "Back To Back"],
+    ["08:00 PM – 10:00 PM", "RJ Shafqat Bukhari — Oye Hoye"],
+    ["10:00 PM – 12:00 AM", "RJ Saif ur Rehman Hashmi — Shabistan"]
+  ],
+  3: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Shafqat Bukhari — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "RJ Imaan Ali"],
+    ["12:00 PM – 02:00 PM", "Back To Back"],
+    ["02:00 PM – 04:00 PM", "RJ Ghulam Nabi"],
+    ["04:00 PM – 06:00 PM", "Back To Back"],
+    ["06:00 PM – 08:00 PM", "RJ Maher Akmal Sial"],
+    ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani — Sukh Sanehry"],
+    ["10:00 PM – 12:00 AM", "RJ Shafqat Bukhari — Raat Baat Karti Hai"]
+  ],
+  4: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Shafqat Bukhari — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "RJ Maher Akmal Sial"],
+    ["12:00 PM – 02:00 PM", "RJ Munawar Shehzad"],
+    ["02:00 PM – 04:00 PM", "Back To Back"],
+    ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid"],
+    ["06:00 PM – 08:00 PM", "RJ Ghulam Nabi"],
+    ["08:00 PM – 10:00 PM", "RJ Bilal Shaheen — Pattan Chana Da"],
+    ["10:00 PM – 12:00 AM", "RJ Shafqat Bukhari — Raat Baat Karti Hai"]
+  ],
+  5: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Parviaz Ahmad — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "Back To Back"],
+    ["12:00 PM – 02:00 PM", "Qawali & Arfana Kalam"],
+    ["02:00 PM – 04:00 PM", "Back To Back"],
+    ["04:00 PM – 06:00 PM", "RJ Abdul Razaq Zahid"],
+    ["06:00 PM – 08:00 PM", "RJ Hussain Raaz"],
+    ["08:00 PM – 10:00 PM", "RJ Latif Khan Qalandrani — Wasaib Rang"],
+    ["10:00 PM – 12:00 AM", "RJ Tahir Warsi — Shabe-Ghazal"]
+  ],
+  6: [
+    ["06:00 AM – 08:00 AM", "Tilawat-e-Quran & Hamd-o-Naat"],
+    ["08:00 AM – 10:00 AM", "RJ Parviaz Ahmad — Good Morning Pakistan"],
+    ["10:00 AM – 12:00 PM", "RJ Ghulam Nabi"],
+    ["12:00 PM – 02:00 PM", "Back To Back"],
+    ["02:00 PM – 04:00 PM", "RJ Muskan Khan"],
+    ["04:00 PM – 06:00 PM", "RJ Dr Maryem Irfan"],
+    ["06:00 PM – 08:00 PM", "Back To Back"],
+    ["08:00 PM – 10:00 PM", "RJ Munawar Shehzad"],
+    ["10:00 PM – 12:00 AM", "RJ Parviaz Ahmad — Parviaz Haar Hamelan"]
+  ]
+};
 
 const rjPhotos={
  "RJ Nazi Naaz":"images/rj-nazi-naaz.jpg",
@@ -1087,285 +1061,27 @@ show('Press Start to listen','READY');
 
 
     <div class="aan-rj-grid">
-
-
-        <!-- RJ Nazi Naaz -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-nazi-naaz.jpg"
-                alt="RJ Nazi Naaz">
-
-            <h3>
-                RJ Nazi Naaz
-            </h3>
-
-            <p>
-                Love Beats With
-            </p>
-
-            <button onclick="showRJ('nazi')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Maher Akmal Sial -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-maher-akmal-sial-1.jpg"
-                alt="RJ Maher Akmal Sial">
-
-            <h3>
-                RJ Maher Akmal Sial
-            </h3>
-
-            <p>
-                Maher Diyan Gallan • Aap Aur Hum
-            </p>
-
-            <button onclick="showRJ('maher-akmal')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Latif Khan Qalandrani -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-latif-khan-qalandrani.jpg"
-                alt="RJ Latif Khan Qalandrani">
-
-            <h3>
-                RJ Latif Khan Qalandrani
-            </h3>
-
-            <p>
-                Multiple Programs
-            </p>
-
-            <button onclick="showRJ('latif')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ GN Khan -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-gn-khan.jpg"
-                alt="RJ GN Khan">
-
-            <h3>
-                RJ GN Khan
-            </h3>
-
-            <p>
-                AAN FM 91.60 Khanewal
-            </p>
-
-            <button onclick="showRJ('gn')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Muskaan -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-muskaan.jpg"
-                alt="RJ Muskaan">
-
-            <h3>
-                RJ Muskaan
-            </h3>
-
-            <p>
-                Pothwar Ne Rang
-            </p>
-
-            <button onclick="showRJ('muskaan')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Abdul Razaq Zahid -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-abdul-razaq-zahid.jpg"
-                alt="RJ Abdul Razaq Zahid">
-
-            <h3>
-                RJ Abdul Razaq Zahid
-            </h3>
-
-            <p>
-                Ravi Day Rang
-            </p>
-
-            <button onclick="showRJ('abdul')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Bilal Shaheen -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-bilal-shaheen.jpg"
-                alt="RJ Bilal Shaheen">
-
-            <h3>
-                RJ Bilal Shaheen
-            </h3>
-
-            <p>
-                AAN FM 91.60 Khanewal
-            </p>
-
-            <button onclick="showRJ('bilal')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Khasta Gull -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-khasta-gull.jpg"
-                alt="RJ Khasta Gull">
-
-            <h3>
-                RJ Khasta Gull
-            </h3>
-
-            <p>
-                Gull Di Mehfil
-            </p>
-
-            <button onclick="showRJ('khasta')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Waseem Sajjad -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-waseem-sajjad.jpg"
-                alt="RJ Waseem Sajjad">
-
-            <h3>
-                RJ Waseem Sajjad
-            </h3>
-
-            <p>
-                Zindagi Kay Rang
-            </p>
-
-            <button onclick="showRJ('waseem')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Maher Hafeez -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-maher-hafeez.jpg"
-                alt="RJ Maher Hafeez">
-
-            <h3>
-                RJ Maher Hafeez
-            </h3>
-
-            <p>
-                Mix Music
-            </p>
-
-            <button onclick="showRJ('hafeez')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- RJ Tahir Warsi -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-tahir-warsi.jpg"
-                alt="RJ Tahir Warsi">
-
-            <h3>
-                RJ Tahir Warsi
-            </h3>
-
-            <p>
-                Shab-e-Ghazal
-            </p>
-
-            <button onclick="showRJ('tahir')">
-                View Profile
-            </button>
-
-        </div>
-
-
-        <!-- Saif ur Rehman Hashmi -->
-
-        <div class="aan-rj-card">
-
-            <img
-                src="images/rj-saif-ur-rehman-hashmi.jpg"
-                alt="Saif ur Rehman Hashmi">
-
-            <h3>
-                Saif ur Rehman Hashmi
-            </h3>
-
-            <p>
-                Shabistan
-            </p>
-
-            <button onclick="showRJ('saif')">
-                View Profile
-            </button>
-
-        </div>
-
-
-    </div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Abdul Razaq Zahid</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Ali Imran</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Bilal Shaheen</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Dr Maryem Irfan</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Fatma Khan</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Ghulam Nabi</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Hussain Raaz</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Imaan Ali</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Latif Khan Qalandrani</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Maher Akmal Sial</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Munawar Shehzad</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Muskan Khan</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Nazi Naaz</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Parviaz Ahmad</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Saif ur Rehman Hashmi</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Shafqat Bukhari</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Sheikh Aslam</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Tabbasum Bhatti</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Tahir Warsi</h3><p>AAN FM 91.60 Khanewal</p></div>
+<div class="aan-rj-card rj-text-card"><div class="rj-text-icon" aria-hidden="true">🎙️</div><h3>RJ Wasim Sajjad</h3><p>AAN FM 91.60 Khanewal</p></div>
+</div>/div>
 
 </section>
 
@@ -1418,10 +1134,7 @@ show('Press Start to listen','READY');
         </button>
 
 
-        <img
-            id="rjModalImage"
-            src=""
-            alt="RJ">
+        <div id="rjModalImage" aria-hidden="true" style="display:none"></div>
 
 
         <h2 id="rjModalName"></h2>
