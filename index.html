@@ -120,6 +120,42 @@ body #live.broadcast-hero{background:linear-gradient(90deg,rgba(8,13,21,.92),rgb
 .daypart-controls{display:flex;justify-content:center;align-items:center;gap:22px;padding-top:12px}
 .daypart-controls span{font-size:12px;color:#cbd5df;font-weight:700;letter-spacing:1px}
 @media(max-width:600px){#fpcGalleryGrid{grid-template-columns:1fr!important}.daypart-slide.daypart-compact{padding:17px!important}.daypart-program-item strong{font-size:14px}}
+
+/* Premium colourful broadcast carousel and show explorer */
+.program-air-carousel{border:1px solid #ffffff24;background:#111827;box-shadow:0 22px 55px #0008,0 0 32px #2dd4bf18}
+.air-slide{position:relative;isolation:isolate;border:1px solid #ffffff18}
+.air-slide:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-75px;top:-95px;border-radius:50%;background:radial-gradient(circle,#ffffff28 0%,#ffffff08 48%,transparent 72%);pointer-events:none}
+.air-slide:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;right:14%;bottom:-125px;border-radius:50%;border:1px solid #ffffff24;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff05;pointer-events:none}
+.air-slide.previous{background:linear-gradient(128deg,#182b4b 0%,#354b72 52%,#59406f 100%)}
+.air-slide.current{background:linear-gradient(128deg,#064e50 0%,#087f73 52%,#245c83 100%)}
+.air-slide.next{background:linear-gradient(128deg,#71351f 0%,#9a4a38 48%,#653b70 100%)}
+.air-slide-label{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#ffffff1c;border:1px solid #ffffff38;box-shadow:0 5px 18px #0002;backdrop-filter:blur(8px)}
+.air-slide-kicker{color:#fff!important;font-weight:800;opacity:.86!important}
+.air-slide h2{color:#fff;text-shadow:0 4px 18px #0005;letter-spacing:-.6px}
+.air-slide p{color:#f5fbff!important;text-shadow:0 2px 10px #0003}
+.air-slide strong{display:inline-flex;padding:9px 13px;border-radius:10px;background:#07131c55;border:1px solid #ffffff25;color:#fff!important}
+.air-carousel-controls{background:linear-gradient(90deg,#101827,#172a3a,#101827);border-top:1px solid #ffffff18}
+.air-carousel-controls>button{background:linear-gradient(145deg,#a3e635,#42c98b);box-shadow:0 5px 15px #0004;font-weight:900;transition:transform .2s,filter .2s}
+.air-carousel-controls>button:active{transform:scale(.92)}
+.air-carousel-dots button{width:9px;height:9px;transition:all .25s}
+.air-carousel-dots button.active{width:24px;border-radius:10px;background:linear-gradient(90deg,#a3e635,#2dd4bf);transform:none}
+#daypartSlides .aan-section-heading h2{background:linear-gradient(90deg,#a3e635,#2dd4bf,#60a5fa);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+#daypartSlides .aan-section-heading span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0e7490,#7c3aed);color:#fff;box-shadow:0 8px 22px #0004}
+#daypartTrack{max-width:820px}
+.daypart-slide.daypart-compact{position:relative;overflow:hidden;background:linear-gradient(135deg,#102b43 0%,#174b59 48%,#26345d 100%);border:1px solid #6ee7d855;box-shadow:0 18px 38px #0006,inset 0 1px #ffffff18}
+.daypart-slide.daypart-compact:after{content:"";position:absolute;width:170px;height:170px;right:-55px;top:-70px;border-radius:50%;background:radial-gradient(circle,#a3e63538,transparent 70%);pointer-events:none}
+.daypart-compact h3{font-size:clamp(19px,3vw,24px);font-weight:900;letter-spacing:.3px;text-shadow:0 3px 12px #0005}
+.daypart-slide-number{display:inline-block;width:max-content;max-width:100%;padding:7px 11px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff24;color:#a7f3d0;font-weight:800}
+.daypart-program-item{position:relative;background:linear-gradient(110deg,#ffffff12,#ffffff08);border:1px solid #ffffff20;border-left:3px solid #a3e635;box-shadow:0 5px 14px #0002;transition:transform .2s,border-color .2s}
+.daypart-program-item:nth-child(3n+2){border-left-color:#2dd4bf}
+.daypart-program-item:nth-child(3n){border-left-color:#c084fc}
+.daypart-program-item strong{color:#fff;font-weight:850}
+.daypart-program-item span{color:#d6e5f2}
+.daypart-program-item b{display:inline-flex;width:max-content;max-width:100%;padding:4px 8px;border-radius:7px;background:#facc1520;color:#fde68a;font-weight:800}
+.daypart-controls{padding-top:15px}
+.daypart-controls .slide-arrow{background:linear-gradient(145deg,#a3e635,#2dd4bf);color:#10202a;box-shadow:0 6px 16px #0004;border:1px solid #ffffff40}
+.daypart-controls span{padding:7px 12px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff20;color:#d8f5e8}
+@media(max-width:600px){.air-slide:before{width:190px;height:190px;right:-80px;top:-80px}.daypart-slide.daypart-compact{border-radius:14px}.daypart-program-item{padding:10px 11px}}
 </style></head>
 
 <body>
